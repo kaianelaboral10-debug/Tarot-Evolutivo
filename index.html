@@ -1,0 +1,852 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Tarot Evolutivo | Kaiane Diaz — Lecturas Rider-Waite Reflexivas y Directas</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;0,700;1,500&family=Inter:wght@400;500;600&family=Playfair+Display:ital,wght@0,600;0,700;1,500&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --crema: #F9F6F0;
+      --salvia: #6B7F6D;
+      --salvia-claro: #D4DDD3;
+      --salvia-suave: #EBF0EA;
+      --tierra: #3D291F;
+      --tierra-suave: #5C4336;
+      --terracota: #B45837;
+      --terracota-hover: #964528;
+      --oro: #C29646;
+      --blanco: #FFFFFF;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      background-color: var(--crema);
+      color: var(--tierra);
+      font-family: 'Inter', system-ui, sans-serif;
+      line-height: 1.65;
+    }
+
+    h1, h2, h3, h4 {
+      font-family: 'Playfair Display', Georgia, serif;
+      color: var(--tierra);
+      line-height: 1.25;
+    }
+
+    .container {
+      max-width: 1080px;
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+
+    /* NAV */
+    header {
+      border-bottom: 1px solid var(--salvia-claro);
+      padding: 18px 0;
+      position: sticky;
+      top: 0;
+      background: rgba(249, 246, 240, 0.95);
+      backdrop-filter: blur(6px);
+      z-index: 10;
+    }
+
+    .nav-flex {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    .brand {
+      font-family: 'Cormorant Garamond', serif;
+      font-weight: 700;
+      font-size: 1.35rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--tierra);
+      text-decoration: none;
+    }
+
+    .brand span {
+      color: var(--terracota);
+    }
+
+    nav a {
+      text-decoration: none;
+      color: var(--tierra);
+      font-size: 0.92rem;
+      margin-left: 20px;
+      font-weight: 500;
+    }
+
+    nav a:hover {
+      color: var(--terracota);
+    }
+
+    /* HERO */
+    .hero {
+      padding: 72px 0 64px;
+      text-align: center;
+      background: radial-gradient(circle at top center, #EFECE4 0%, var(--crema) 70%);
+    }
+
+    .eyebrow {
+      display: inline-block;
+      font-family: 'Cormorant Garamond', serif;
+      text-transform: uppercase;
+      letter-spacing: 0.18em;
+      font-size: 0.92rem;
+      font-weight: 700;
+      color: var(--salvia);
+      border: 1px solid var(--salvia-claro);
+      padding: 6px 16px;
+      border-radius: 999px;
+      margin-bottom: 18px;
+      background: var(--blanco);
+    }
+
+    .hero h1 {
+      font-size: clamp(2.1rem, 4.5vw, 3.25rem);
+      max-width: 780px;
+      margin: 0 auto 20px;
+    }
+
+    .hero p {
+      max-width: 650px;
+      margin: 0 auto 30px;
+      font-size: 1.06rem;
+      color: var(--tierra-suave);
+    }
+
+    .hero-actions {
+      display: flex;
+      justify-content: center;
+      gap: 14px;
+      flex-wrap: wrap;
+    }
+
+    .btn {
+      display: inline-block;
+      padding: 14px 26px;
+      border-radius: 6px;
+      font-family: 'Cormorant Garamond', serif;
+      font-weight: 700;
+      font-size: 1.03rem;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      text-decoration: none;
+      cursor: pointer;
+      border: none;
+      transition: all 0.2s ease;
+    }
+
+    .btn-primary {
+      background-color: var(--terracota);
+      color: var(--crema);
+    }
+
+    .btn-primary:hover {
+      background-color: var(--terracota-hover);
+      transform: translateY(-1px);
+    }
+
+    .btn-secondary {
+      background-color: var(--salvia);
+      color: var(--crema);
+    }
+
+    .btn-secondary:hover {
+      background-color: #576A59;
+    }
+
+    .celestial-divider {
+      margin: 40px auto 0;
+      color: var(--oro);
+      letter-spacing: 0.5em;
+      font-size: 1.1rem;
+    }
+
+    /* MANIFIESTO */
+    .manifiesto {
+      background-color: var(--salvia);
+      color: var(--crema);
+      padding: 54px 0;
+      text-align: center;
+    }
+
+    .manifiesto h2 {
+      color: var(--crema);
+      font-size: 1.85rem;
+      margin-bottom: 14px;
+    }
+
+    .manifiesto p {
+      max-width: 740px;
+      margin: 0 auto;
+      font-size: 1.05rem;
+      opacity: 0.97;
+    }
+
+    /* SOBRE MI / HISTORIA */
+    .sobre-mi {
+      padding: 72px 0 36px;
+    }
+
+    .sobre-mi-grid {
+      display: grid;
+      grid-template-columns: minmax(260px, 360px) 1fr;
+      gap: 36px;
+      align-items: start;
+      background: var(--blanco);
+      border: 1px solid var(--salvia-claro);
+      border-radius: 10px;
+      padding: 32px;
+      box-shadow: 0 4px 16px rgba(61, 41, 31, 0.04);
+    }
+
+    .foto-perfil-box {
+      text-align: center;
+    }
+
+    .foto-perfil-box img {
+      width: 100%;
+      max-height: 410px;
+      object-fit: cover;
+      border-radius: 8px;
+      border: 2px solid var(--salvia-claro);
+      display: block;
+      margin-bottom: 12px;
+    }
+
+    .foto-caption {
+      font-size: 0.86rem;
+      color: var(--tierra-suave);
+      font-style: italic;
+    }
+
+    .historia-texto h2 {
+      font-size: 2rem;
+      margin-bottom: 14px;
+    }
+
+    .historia-texto p {
+      margin-bottom: 14px;
+      color: var(--tierra-suave);
+      font-size: 0.98rem;
+    }
+
+    .arcanos-cierre {
+      margin-top: 18px;
+      background: var(--salvia-suave);
+      border-left: 3px solid var(--terracota);
+      padding: 14px 16px;
+      border-radius: 0 6px 6px 0;
+      color: var(--tierra);
+      font-size: 0.95rem;
+    }
+
+    /* FORMATOS DE ENTREGA */
+    .formatos {
+      padding: 56px 0 24px;
+    }
+
+    .section-header {
+      text-align: center;
+      max-width: 680px;
+      margin: 0 auto 38px;
+    }
+
+    .section-header h2 {
+      font-size: 2.05rem;
+      margin-bottom: 10px;
+    }
+
+    .formatos-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 20px;
+    }
+
+    .formato-card {
+      background: var(--blanco);
+      border: 1px solid var(--salvia-claro);
+      border-radius: 8px;
+      padding: 24px;
+    }
+
+    .formato-card .tag {
+      color: var(--terracota);
+      font-weight: 600;
+      font-size: 0.82rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      display: block;
+      margin-bottom: 6px;
+    }
+
+    .formato-card h3 {
+      font-size: 1.25rem;
+      margin-bottom: 8px;
+    }
+
+    /* TIRADAS */
+    .tiradas {
+      padding: 56px 0 76px;
+    }
+
+    .tiradas-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 26px;
+    }
+
+    .tirada-card {
+      background: var(--blanco);
+      border: 1px solid var(--salvia-claro);
+      border-top: 4px solid var(--salvia);
+      border-radius: 8px;
+      padding: 28px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      box-shadow: 0 4px 16px rgba(61, 41, 31, 0.04);
+    }
+
+    .tirada-card.destacada {
+      border-top-color: var(--terracota);
+    }
+
+    .duracion-badge {
+      display: inline-block;
+      background: var(--salvia-suave);
+      color: var(--tierra);
+      font-size: 0.8rem;
+      font-weight: 600;
+      padding: 4px 10px;
+      border-radius: 4px;
+      margin-bottom: 12px;
+    }
+
+    .tirada-card h3 {
+      font-size: 1.42rem;
+      margin-bottom: 10px;
+    }
+
+    .precio-box {
+      background: var(--crema);
+      border: 1px solid var(--salvia-claro);
+      border-radius: 6px;
+      padding: 12px 14px;
+      margin: 12px 0 16px;
+    }
+
+    .precio-ars {
+      font-size: 1.35rem;
+      font-weight: 700;
+      color: var(--terracota);
+      display: block;
+    }
+
+    .precio-usd {
+      font-size: 0.9rem;
+      color: var(--tierra-suave);
+    }
+
+    .descripcion-tirada {
+      font-size: 0.96rem;
+      margin-bottom: 16px;
+    }
+
+    .ejemplo-box {
+      background: var(--salvia-suave);
+      border-left: 3px solid var(--oro);
+      padding: 12px 14px;
+      border-radius: 0 6px 6px 0;
+      font-size: 0.9rem;
+      margin-bottom: 22px;
+    }
+
+    .ejemplo-box strong {
+      display: block;
+      color: var(--tierra);
+      margin-bottom: 4px;
+      font-size: 0.84rem;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+
+    .tirada-card .btn {
+      width: 100%;
+      text-align: center;
+    }
+
+    /* MODAL DE RESERVA Y CONFIRMACION */
+    .modal-backdrop {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(61, 41, 31, 0.65);
+      z-index: 100;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+    }
+
+    .modal-backdrop.active {
+      display: flex;
+    }
+
+    .modal {
+      background: var(--crema);
+      border: 1px solid var(--oro);
+      border-radius: 10px;
+      max-width: 540px;
+      width: 100%;
+      max-height: 92vh;
+      overflow-y: auto;
+      padding: 28px;
+      position: relative;
+      box-shadow: 0 18px 40px rgba(0, 0, 0, 0.22);
+    }
+
+    .close-modal {
+      position: absolute;
+      top: 16px;
+      right: 18px;
+      background: none;
+      border: none;
+      font-size: 1.5rem;
+      cursor: pointer;
+      color: var(--tierra);
+    }
+
+    .form-group {
+      margin-bottom: 16px;
+    }
+
+    .form-group label {
+      display: block;
+      font-weight: 600;
+      font-size: 0.92rem;
+      margin-bottom: 6px;
+    }
+
+    .form-group input,
+    .form-group select,
+    .form-group textarea {
+      width: 100%;
+      padding: 11px 12px;
+      border: 1px solid var(--salvia);
+      border-radius: 6px;
+      background: var(--blanco);
+      font-family: inherit;
+      font-size: 0.95rem;
+      color: var(--tierra);
+    }
+
+    .confirmacion-box {
+      display: none;
+      text-align: center;
+    }
+
+    .check-circle {
+      width: 58px;
+      height: 58px;
+      border-radius: 50%;
+      background: var(--salvia);
+      color: var(--crema);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.7rem;
+      margin: 0 auto 14px;
+    }
+
+    .resumen-ticket {
+      background: var(--blanco);
+      border: 1px dashed var(--salvia);
+      border-radius: 8px;
+      padding: 16px;
+      text-align: left;
+      margin: 18px 0;
+      font-size: 0.93rem;
+    }
+
+    .resumen-ticket p {
+      margin-bottom: 6px;
+    }
+
+    /* FOOTER */
+    footer {
+      background-color: var(--tierra);
+      color: var(--crema);
+      padding: 44px 0;
+      text-align: center;
+    }
+
+    footer p {
+      opacity: 0.9;
+      font-size: 0.95rem;
+      margin-bottom: 8px;
+    }
+
+    footer .small {
+      font-size: 0.82rem;
+      opacity: 0.72;
+    }
+
+    @media (max-width: 780px) {
+      .sobre-mi-grid {
+        grid-template-columns: 1fr;
+        padding: 22px;
+      }
+      nav a {
+        margin-left: 12px;
+        font-size: 0.86rem;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- BARRA SUPERIOR -->
+  <header>
+    <div class="container nav-flex">
+      <a href="#" class="brand">Tarot <span>Evolutivo</span></a>
+      <nav>
+        <a href="#sobre-mi">Sobre mí</a>
+        <a href="#enfoque">Enfoque</a>
+        <a href="#formatos">Entrega</a>
+        <a href="#tiradas">Tiradas</a>
+      </nav>
+    </div>
+  </header>
+
+  <!-- PANTALLA PRINCIPAL (HERO) -->
+  <section class="hero">
+    <div class="container">
+      <span class="eyebrow">Tarot Rider-Waite-Smith • Sin vueltas</span>
+      <h1>Claridad para tu presente y herramientas reales para tu evolución.</h1>
+      <p>
+        Si estás dando tus primeros pasos en el mundo del tarot o necesitás una mirada honesta, cercana y con los pies en la tierra para tomar decisiones y vincularte distinto con tu vida, este espacio es para vos.
+      </p>
+      <div class="hero-actions">
+        <a href="#tiradas" class="btn btn-primary">Ver tiradas y reservar turno</a>
+        <a href="#sobre-mi" class="btn btn-secondary">Conocé quién te lee</a>
+      </div>
+      <div class="celestial-divider">✦ ☾ ✦</div>
+    </div>
+  </section>
+
+  <!-- ENFOQUE / MANIFIESTO -->
+  <section id="enfoque" class="manifiesto">
+    <div class="container">
+      <h2>Reflexivo, directo y cercano</h2>
+      <p>
+        No uso el tarot para adivinar sentencias fijas ni hablarte en difícil. Trabajamos con la simbología clásica del mazo Rider-Waite como un espejo claro y terapéutico: miramos qué atravesaste, qué estás moviendo hoy y qué decisiones podés tomar para avanzar.
+      </p>
+    </div>
+  </section>
+
+  <!-- SOBRE MÍ / HISTORIA PERSONAL -->
+  <section id="sobre-mi" class="sobre-mi">
+    <div class="container">
+      <div class="sobre-mi-grid">
+        <div class="foto-perfil-box">
+          <!-- Reemplazá "kaiane.jpg" por el nombre exacto de tu imagen subida al repositorio -->
+          <img src="kaiane.jpg" alt="Kaiane Diaz, tarotista de Tarot Evolutivo en Argentina" />
+          <p class="foto-caption">Kaiane Diaz • 21 años • Argentina</p>
+        </div>
+
+        <div class="historia-texto">
+          <span class="eyebrow" style="margin-bottom: 10px;">Quién está del otro lado</span>
+          <h2>Hola, soy Kaiane Diaz</h2>
+          <p>
+            Tengo 21 años y vivo en Argentina. Empecé a trabajar desde los 8 años y conozco de cerca el peso de las injusticias, la vulnerabilidad y el dolor cuando uno llega a odiar partes de la vida o se encierra en sí mismo.
+          </p>
+          <p>
+            A los 15 años atravesé una situación muy pesada cuando una mujer que me doblaba la edad me hizo una macumba cargada de odio. Llegar al tarot gracias a una amiga tarotista me permitió entender lo que estaba pasando y marcó un verdadero despertar y salvación en mi camino.
+          </p>
+          <p>
+            Desde entonces, el tarot se volvió para mí una herramienta concreta, casi como una terapia: me ayudó a mirar con más lucidez vínculos que aparentaban buenas intenciones y no las tenían, a discernir qué propuestas laborales podía sostener en el tiempo y a notar cuántas veces me autosaboteaba haciendo del dolor parte de mi identidad. Soltar eso llevó tiempo, y hoy me permite ver también lo luminoso y lo bueno que antes no podía registrar.
+          </p>
+          <p>
+            Por eso te acompaño desde un lugar humano y real: entiendo lo que duele, lo que confunde y lo que cuesta soltar, y mi objetivo es darte claridad, herramientas para elegir distinto y otra manera de vincularte con tu vida.
+          </p>
+          <div class="arcanos-cierre">
+            <strong>Conciencia, impulso y plenitud:</strong> Con el tiempo se va construyendo una conciencia propia para animarnos a dar el salto con la frescura de <strong>El Loco</strong>, pero también para mirar y sostener lo que nos hace bien y prospera, como el <strong>10 de Copas</strong>.
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FORMATOS DE ENTREGA -->
+  <section id="formatos" class="formatos">
+    <div class="container">
+      <div class="section-header">
+        <h2>Al reservar, elegís cómo recibir tu lectura</h2>
+        <p>Todas las sesiones tienen una duración de <strong>1 hora</strong> de trabajo dedicado. Al confirmar tu tirada elegís la modalidad que te quede más cómoda:</p>
+      </div>
+      <div class="formatos-grid">
+        <div class="formato-card">
+          <span class="tag">Opción 1</span>
+          <h3>Videollamada en vivo</h3>
+          <p>Nos encontramos cara a cara durante 1 hora para abrir las cartas en el momento, conversar tus preguntas y profundizar juntos.</p>
+        </div>
+        <div class="formato-card">
+          <span class="tag">Opción 2</span>
+          <h3>Audios por WhatsApp + Fotos</h3>
+          <p>Recibís las fotos nítidas de tu tirada y audios explicativos detallados carta por carta y pregunta por pregunta, para escuchar a tu ritmo.</p>
+        </div>
+        <div class="formato-card">
+          <span class="tag">Opción 3</span>
+          <h3>Informe en PDF guardado</h3>
+          <p>Un documento escrito con la foto de tu lectura, el detalle de tus cartas y la fecha de la sesión para que lo conserves y vuelvas a leer cuando quieras.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- TIRADAS Y PRECIOS -->
+  <section id="tiradas" class="tiradas">
+    <div class="container">
+      <div class="section-header">
+        <h2>Elegí tu tirada</h2>
+        <p>Valores transparentes en pesos argentinos y dólares. Cada opción incluye un ejemplo real para que sepas exactamente qué te llevás.</p>
+      </div>
+
+      <div class="tiradas-grid">
+
+        <!-- TIRADA 1 -->
+        <article class="tirada-card destacada">
+          <div>
+            <span class="duracion-badge">Duración: 1 hora • 5 preguntas</span>
+            <h3>Pasado, Presente y Futuro + 5 preguntas concretas</h3>
+            <div class="precio-box">
+              <span class="precio-ars">$30.000 ARS</span>
+              <span class="precio-usd">Exterior: USD 30 – 35</span>
+            </div>
+            <p class="descripcion-tirada">
+              Lectura enfocada en tu actualidad: qué atravesaste, qué está pasando hoy y qué se proyecta hacia adelante, poniendo el foco en <strong>qué puede evolucionar tanto en el presente como en el futuro</strong>. Incluye 5 preguntas concretas sobre lo que vos quieras consultar.
+            </p>
+            <div class="ejemplo-box">
+              <strong>Ejemplo de cuándo elegirla:</strong>
+              “Estoy atravesando un cambio importante y quiero entender qué vengo arrastrando, qué se está moviendo hoy, cómo puede evolucionar en los próximos meses y hacer 5 preguntas puntuales sobre mi situación.”
+            </div>
+          </div>
+          <button class="btn btn-primary" onclick="abrirReserva('Pasado, Presente y Futuro + 5 preguntas concretas', '$30.000 ARS', 'USD 30 - 35')">
+            Reservar esta tirada
+          </button>
+        </article>
+
+        <!-- TIRADA 2 -->
+        <article class="tirada-card">
+          <div>
+            <span class="duracion-badge">Duración: 1 hora • 5 preguntas</span>
+            <h3>Mandala General de Vos Mismo + 5 preguntas concretas</h3>
+            <div class="precio-box">
+              <span class="precio-ars">$25.000 ARS</span>
+              <span class="precio-usd">Exterior: USD 30</span>
+            </div>
+            <p class="descripcion-tirada">
+              Una mirada interna sobre vos mismo: tus metas actuales, tus deseos reales y <strong>qué es lo que te está trabando en este proceso</strong>. Incluye 5 preguntas concretas para aclarar tus próximos pasos.
+            </p>
+            <div class="ejemplo-box">
+              <strong>Ejemplo de cuándo elegirla:</strong>
+              “Tengo ganas de concretar proyectos o cambios personales, pero siento un freno interno o desorden y quiero ver qué me está trabando hoy y qué ajustar.”
+            </div>
+          </div>
+          <button class="btn btn-secondary" onclick="abrirReserva('Mandala General de Vos Mismo + 5 preguntas concretas', '$25.000 ARS', 'USD 30')">
+            Reservar esta tirada
+          </button>
+        </article>
+
+        <!-- TIRADA 3 -->
+        <article class="tirada-card">
+          <div>
+            <span class="duracion-badge">Duración: 1 hora • 3 preguntas</span>
+            <h3>Lectura Vincular (con vos o con otros) + 3 preguntas</h3>
+            <div class="precio-box">
+              <span class="precio-ars">$25.000 ARS</span>
+              <span class="precio-usd">Exterior: USD 30</span>
+            </div>
+            <p class="descripcion-tirada">
+              Analizamos cómo está la energía entre vos y otra persona (pareja, familiar, amistad) o <strong>entre vos y una situación concreta</strong> (un ámbito laboral, un proyecto o tu propia postura). Incluye 3 preguntas concretas relacionadas al tema.
+            </p>
+            <div class="ejemplo-box">
+              <strong>Ejemplo de cuándo elegirla:</strong>
+              “Quiero entender cómo está la dinámica con un familiar, una pareja o con mi trabajo actual, qué lugar estoy ocupando yo y responder 3 dudas clave sobre ese vínculo.”
+            </div>
+          </div>
+          <button class="btn btn-secondary" onclick="abrirReserva('Lectura Vincular + 3 preguntas concretas', '$25.000 ARS', 'USD 30')">
+            Reservar esta tirada
+          </button>
+        </article>
+
+        <!-- TIRADA 4 -->
+        <article class="tirada-card">
+          <div>
+            <span class="duracion-badge">Duración: 1 hora • 4 preguntas</span>
+            <h3>Lectura de Dos Caminos + 4 preguntas concretas</h3>
+            <div class="precio-box">
+              <span class="precio-ars">$22.000 ARS</span>
+              <span class="precio-usd">Exterior: USD 25</span>
+            </div>
+            <p class="descripcion-tirada">
+              Para momentos de decisión: comparar dos opciones (elegir a otra persona, evaluar una oportunidad laboral o apostar por tu propia evolución y nueva versión de vos mismo) y ver <strong>qué tenés que abandonar para concretar lo que querés</strong>. Incluye 4 preguntas concretas.
+            </p>
+            <div class="ejemplo-box">
+              <strong>Ejemplo de cuándo elegirla:</strong>
+              “Estoy entre dos oportunidades laborales, dos vínculos, o entre quedarme en lo conocido y animarme a crecer, y necesito ver qué implica cada camino y qué tengo que soltar.”
+            </div>
+          </div>
+          <button class="btn btn-secondary" onclick="abrirReserva('Lectura de Dos Caminos + 4 preguntas concretas', '$22.000 ARS', 'USD 25')">
+            Reservar esta tirada
+          </button>
+        </article>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- MODAL: PASO DE RESERVA Y CONFIRMACIÓN -->
+  <div id="modalReserva" class="modal-backdrop">
+    <div class="modal">
+      <button class="close-modal" onclick="cerrarModal()" aria-label="Cerrar">×</button>
+
+      <!-- PASO 1: FORMULARIO -->
+      <div id="pasoFormulario">
+        <span class="eyebrow" style="margin-bottom: 10px;">Turno directo</span>
+        <h3 id="modalTituloTirada" style="font-size: 1.5rem; margin-bottom: 6px;">Tirada</h3>
+        <p id="modalPrecioTirada" style="color: var(--terracota); font-weight: 600; margin-bottom: 18px;"></p>
+
+        <form onsubmit="confirmarCompra(event)">
+          <div class="form-group">
+            <label for="nombreConsultante">Tu nombre</label>
+            <input type="text" id="nombreConsultante" required placeholder="Ej. Camila" />
+          </div>
+
+          <div class="form-group">
+            <label for="monedaPago">Moneda / Ubicación</label>
+            <select id="monedaPago">
+              <option value="ARS">Argentina (Pesos Argentinos - ARS)</option>
+              <option value="USD">Exterior (Dólares - USD)</option>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label for="formatoEntrega">¿Cómo preferís recibir tu lectura? (1 hora)</label>
+            <select id="formatoEntrega">
+              <option value="Videollamada en vivo">Videollamada en vivo</option>
+              <option value="Audios por WhatsApp + fotos de la lectura">Audios por WhatsApp + fotos de la lectura</option>
+              <option value="PDF con foto de la lectura, cartas y fecha">PDF con foto de la lectura, cartas y fecha</option>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label for="notasPrevias">Contame brevemente tu tema o tus preguntas (opcional, podés mandarlas por WhatsApp)</label>
+            <textarea id="notasPrevias" rows="3" placeholder="Escribí acá tus preguntas concretas o el contexto de tu consulta..."></textarea>
+          </div>
+
+          <button type="submit" class="btn btn-primary" style="width: 100%;">
+            Confirmar solicitud y pasar al pago / turno
+          </button>
+        </form>
+      </div>
+
+      <!-- PASO 2: COMPRA / RESERVA CONFIRMADA -->
+      <div id="pasoConfirmado" class="confirmacion-box">
+        <div class="check-circle">✓</div>
+        <h3 style="font-size: 1.65rem; margin-bottom: 8px;">¡Tu solicitud está confirmada!</h3>
+        <p style="font-size: 0.96rem; color: var(--tierra-suave);">
+          Ya quedó registrado el detalle de tu tirada. Hacé clic en el botón de abajo para enviarme este resumen directo a WhatsApp, abonar y coordinar tu turno.
+        </p>
+
+        <div class="resumen-ticket" id="ticketResumen"></div>
+
+        <a id="btnWhatsappFinal" href="#" target="_blank" rel="noopener" class="btn btn-primary" style="width: 100%; margin-bottom: 10px;">
+          Enviar comprobante y coordinar turno por WhatsApp
+        </a>
+        <button type="button" class="btn btn-secondary" style="width: 100%;" onclick="cerrarModal()">
+          Volver a la página
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- PIE DE PÁGINA -->
+  <footer>
+    <div class="container">
+      <p><strong>Tarot Evolutivo</strong> • Kaiane Diaz • Lecturas con mazo Rider-Waite-Smith</p>
+      <p class="small">Espacio de acompañamiento reflexivo, directo y cercano. Sesiones de 1 hora en formato a elección.</p>
+    </div>
+  </footer>
+
+  <script>
+    const TELEFONO_WHATSAPP = "5491127467032";
+
+    let tiradaActual = {
+      nombre: "",
+      ars: "",
+      usd: ""
+    };
+
+    function abrirReserva(nombre, ars, usd) {
+      tiradaActual = { nombre, ars, usd };
+      document.getElementById("modalTituloTirada").textContent = nombre;
+      document.getElementById("modalPrecioTirada").textContent = `${ars} | ${usd}`;
+      document.getElementById("pasoFormulario").style.display = "block";
+      document.getElementById("pasoConfirmado").style.display = "none";
+      document.getElementById("modalReserva").classList.add("active");
+    }
+
+    function cerrarModal() {
+      document.getElementById("modalReserva").classList.remove("active");
+    }
+
+    function confirmarCompra(event) {
+      event.preventDefault();
+
+      const nombre = document.getElementById("nombreConsultante").value.trim();
+      const moneda = document.getElementById("monedaPago").value;
+      const formato = document.getElementById("formatoEntrega").value;
+      const notas = document.getElementById("notasPrevias").value.trim();
+      const valorElegido = moneda === "ARS" ? tiradaActual.ars : tiradaActual.usd;
+
+      document.getElementById("ticketResumen").innerHTML = `
+        <p><strong>Consultante:</strong> ${nombre}</p>
+        <p><strong>Tirada elegida:</strong> ${tiradaActual.nombre}</p>
+        <p><strong>Valor:</strong> ${valorElegido}</p>
+        <p><strong>Formato de entrega:</strong> ${formato}</p>
+        ${notas ? `<p><strong>Preguntas / Contexto:</strong> ${notas}</p>` : ""}
+      `;
+
+      const mensaje = `Hola Kaiane! Soy ${nombre}. Quiero confirmar y abonar mi lectura de Tarot Evolutivo:\n\n` +
+        `• Tirada: ${tiradaActual.nombre}\n` +
+        `• Valor: ${valorElegido}\n` +
+        `• Formato elegido: ${formato}\n` +
+        (notas ? `• Mis preguntas/contexto: ${notas}\n` : "") +
+        `\n¿Me pasás los datos de pago y horarios disponibles para coordinar el turno?`;
+
+      const urlWa = `https://wa.me/${TELEFONO_WHATSAPP}?text=${encodeURIComponent(mensaje)}`;
+      document.getElementById("btnWhatsappFinal").href = urlWa;
+
+      document.getElementById("pasoFormulario").style.display = "none";
+      document.getElementById("pasoConfirmado").style.display = "block";
+    }
+  </script>
+</body>
+</html>
