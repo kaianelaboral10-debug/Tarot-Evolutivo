@@ -1,0 +1,468 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Reseña y Comentario | Tarot Evolutivo — Kaiane Diaz</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;0,700;1,500&family=Inter:wght@400;500;600&family=Playfair+Display:ital,wght@0,600;0,700;1,500&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --crema: #F9F6F0;
+      --salvia: #6B7F6D;
+      --salvia-claro: #D4DDD3;
+      --salvia-suave: #EBF0EA;
+      --tierra: #3D291F;
+      --tierra-suave: #5C4336;
+      --terracota: #B45837;
+      --terracota-hover: #964528;
+      --oro: #C29646;
+      --blanco: #FFFFFF;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      background-color: var(--crema);
+      color: var(--tierra);
+      font-family: 'Inter', system-ui, sans-serif;
+      line-height: 1.65;
+    }
+
+    h1, h2, h3 {
+      font-family: 'Playfair Display', Georgia, serif;
+      color: var(--tierra);
+      line-height: 1.25;
+    }
+
+    .container {
+      max-width: 920px;
+      margin: 0 auto;
+      padding: 28px 20px 64px;
+    }
+
+    header {
+      border-bottom: 1px solid var(--salvia-claro);
+      padding: 16px 0;
+      background: var(--crema);
+      margin-bottom: 24px;
+    }
+
+    .nav-flex {
+      max-width: 920px;
+      margin: 0 auto;
+      padding: 0 20px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    .brand {
+      font-family: 'Cormorant Garamond', serif;
+      font-weight: 700;
+      font-size: 1.3rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--tierra);
+      text-decoration: none;
+    }
+
+    .brand span {
+      color: var(--terracota);
+    }
+
+    .volver-link {
+      text-decoration: none;
+      color: var(--tierra);
+      font-weight: 600;
+      font-size: 0.9rem;
+    }
+
+    .volver-link:hover {
+      color: var(--terracota);
+    }
+
+    /* ENCABEZADO CON FOTO Y CONTACTO VISIBLE APENAS ENTRA */
+    .perfil-cabecera {
+      background: var(--blanco);
+      border: 1px solid var(--salvia-claro);
+      border-top: 4px solid var(--salvia);
+      border-radius: 10px;
+      padding: 22px;
+      display: grid;
+      grid-template-columns: 96px 1fr;
+      gap: 20px;
+      align-items: center;
+      margin-bottom: 24px;
+      box-shadow: 0 4px 16px rgba(61, 41, 31, 0.04);
+    }
+
+    .perfil-cabecera img {
+      width: 96px;
+      height: 96px;
+      object-fit: cover;
+      border-radius: 50%;
+      border: 2px solid var(--oro);
+      display: block;
+    }
+
+    .eyebrow {
+      display: inline-block;
+      font-family: 'Cormorant Garamond', serif;
+      text-transform: uppercase;
+      letter-spacing: 0.14em;
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: var(--salvia);
+      margin-bottom: 4px;
+    }
+
+    .perfil-cabecera h1 {
+      font-size: 1.65rem;
+      margin-bottom: 4px;
+    }
+
+    .contacto-rapido {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      align-items: center;
+      margin-top: 8px;
+      font-size: 0.92rem;
+      color: var(--tierra-suave);
+    }
+
+    .tel-badge {
+      background: var(--salvia-suave);
+      border: 1px solid var(--salvia-claro);
+      color: var(--tierra);
+      font-weight: 600;
+      padding: 4px 10px;
+      border-radius: 6px;
+      text-decoration: none;
+    }
+
+    /* FORMULARIO PRINCIPAL */
+    .form-card {
+      background: var(--blanco);
+      border: 1px solid var(--salvia-claro);
+      border-radius: 10px;
+      padding: 28px;
+      margin-bottom: 32px;
+      box-shadow: 0 4px 16px rgba(61, 41, 31, 0.04);
+    }
+
+    .form-card h2 {
+      font-size: 1.5rem;
+      margin-bottom: 6px;
+    }
+
+    .sub {
+      color: var(--tierra-suave);
+      font-size: 0.94rem;
+      margin-bottom: 20px;
+    }
+
+    .form-group {
+      margin-bottom: 16px;
+    }
+
+    .form-group label {
+      display: block;
+      font-weight: 600;
+      font-size: 0.92rem;
+      margin-bottom: 6px;
+    }
+
+    .form-group input,
+    .form-group select,
+    .form-group textarea {
+      width: 100%;
+      padding: 11px 12px;
+      border: 1px solid var(--salvia);
+      border-radius: 6px;
+      background: var(--crema);
+      font-family: inherit;
+      font-size: 0.95rem;
+      color: var(--tierra);
+    }
+
+    .btn {
+      display: inline-block;
+      padding: 13px 22px;
+      border-radius: 6px;
+      font-family: 'Cormorant Garamond', serif;
+      font-weight: 700;
+      font-size: 1.02rem;
+      letter-spacing: 0.09em;
+      text-transform: uppercase;
+      text-decoration: none;
+      cursor: pointer;
+      border: none;
+      transition: all 0.2s ease;
+    }
+
+    .btn-primary {
+      background-color: var(--terracota);
+      color: var(--crema);
+      width: 100%;
+    }
+
+    .btn-primary:hover {
+      background-color: var(--terracota-hover);
+    }
+
+    .btn-secondary {
+      background-color: var(--salvia);
+      color: var(--crema);
+      width: 100%;
+      margin-top: 10px;
+    }
+
+    .gracias-box {
+      display: none;
+      background: var(--salvia-suave);
+      border: 1px solid var(--oro);
+      border-radius: 8px;
+      padding: 20px;
+      margin-top: 18px;
+    }
+
+    .gracias-box h3 {
+      font-size: 1.35rem;
+      margin-bottom: 8px;
+    }
+
+    /* MURO DE RESEÑAS ABAJO */
+    .muro-titulo {
+      font-size: 1.4rem;
+      margin-bottom: 14px;
+    }
+
+    .resenas-lista {
+      display: grid;
+      gap: 14px;
+    }
+
+    .resena-item {
+      background: var(--blanco);
+      border: 1px solid var(--salvia-claro);
+      border-left: 4px solid var(--oro);
+      border-radius: 8px;
+      padding: 16px 18px;
+    }
+
+    .resena-meta {
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 8px;
+      font-size: 0.88rem;
+      font-weight: 600;
+      color: var(--terracota);
+      margin-bottom: 6px;
+    }
+
+    .resena-extra {
+      margin-top: 8px;
+      font-size: 0.84rem;
+      color: var(--salvia);
+      font-weight: 500;
+    }
+
+    @media (max-width: 600px) {
+      .perfil-cabecera {
+        grid-template-columns: 1fr;
+        text-align: center;
+      }
+      .perfil-cabecera img {
+        margin: 0 auto;
+      }
+      .contacto-rapido {
+        justify-content: center;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="nav-flex">
+      <a href="index.html" class="brand">Tarot <span>Evolutivo</span></a>
+      <a href="index.html" class="volver-link">← Volver a la página principal</a>
+    </div>
+  </header>
+
+  <main class="container">
+
+    <!-- FOTO Y CONTACTO VISIBLE APENAS ENTRA AL FORMULARIO -->
+    <section class="perfil-cabecera">
+      <!-- Reemplazá "kaiane.jpg" por el nombre exacto de tu imagen subida al repositorio -->
+      <img src="kaiane.jpg" alt="Kaiane Diaz — Tarot Evolutivo" />
+      <div>
+        <span class="eyebrow">Kaiane Diaz • Tarot Rider-Waite Reflexivo y Directo</span>
+        <h1>Dejá tu reseña o comentario</h1>
+        <div class="contacto-rapido">
+          <span>Contacto directo / WhatsApp:</span>
+          <a class="tel-badge" href="https://wa.me/5491127467032" target="_blank" rel="noopener">1127467032</a>
+          <span>• Pregunta gratis a cambio de reseña</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- FORMULARIO CORTO -->
+    <section class="form-card">
+      <h2>¡Gracias por sumarte!</h2>
+      <p class="sub">
+        Este formulario es bien cortito: contame cómo te sentiste con esta pregunta o sesión, qué herramienta del tarot sentís que te ayudó y si volverías a consultar.
+      </p>
+
+      <form id="formResena" onsubmit="enviarResena(event)">
+        <div class="form-group">
+          <label for="nombre">1. Tu nombre o apodo</label>
+          <input type="text" id="nombre" required placeholder="Ej. Valen o Inicial" />
+        </div>
+
+        <div class="form-group">
+          <label for="tipoConsulta">2. ¿Qué hiciste?</label>
+          <select id="tipoConsulta">
+            <option value="Pregunta gratis (a cambio de reseña)">Pregunta gratis (a cambio de reseña)</option>
+            <option value="Pasado, Presente y Futuro">Pasado, Presente y Futuro</option>
+            <option value="Mandala General de Vos Mismo">Mandala General de Vos Mismo</option>
+            <option value="Lectura Vincular">Lectura Vincular</option>
+            <option value="Lectura de Dos Caminos">Lectura de Dos Caminos</option>
+          </select>
+        </div>
+
+        <div class="form-group">
+          <label for="comoTeSentiste">3. ¿Cómo te sentiste con esta pregunta o lectura?</label>
+          <textarea id="comoTeSentiste" rows="3" required placeholder="Contame cómo te sentiste y cómo te ayudó..."></textarea>
+        </div>
+
+        <div class="form-group">
+          <label for="herramienta">4. ¿Qué herramienta del tarot sentís que te ayudó?</label>
+          <select id="herramienta">
+            <option value="Ver qué me estaba trabando con claridad">Ver qué me estaba trabando con claridad</option>
+            <option value="Claridad para tomar una decisión">Claridad para tomar una decisión</option>
+            <option value="Mirar un vínculo o situación desde otro ángulo">Mirar un vínculo o situación desde otro ángulo</option>
+            <option value="Una mirada cercana, directa y sin rodeos">Una mirada cercana, directa y sin rodeos</option>
+            <option value="Otra herramienta">Otra herramienta</option>
+          </select>
+        </div>
+
+        <div class="form-group">
+          <label for="volveria">5. ¿Volverías a tener una pregunta o sesión conmigo?</label>
+          <select id="volveria">
+            <option value="Sí, volvería seguro">Sí, volvería seguro</option>
+            <option value="Sí, me gustaría hacer una tirada completa">Sí, me gustaría hacer una tirada completa</option>
+            <option value="Tal vez más adelante">Tal vez más adelante</option>
+          </select>
+        </div>
+
+        <button type="submit" class="btn btn-primary">Guardar reseña y preparar envío por WhatsApp</button>
+      </form>
+
+      <div id="graciasBox" class="gracias-box">
+        <h3>¡Muchísimas gracias por tu punto de vista!</h3>
+        <p style="font-size:0.93rem;color:var(--tierra-suave);margin-bottom:12px;">
+          Tu comentario quedó agregado abajo en este navegador. Si querés, también podés mandármelo directo por WhatsApp al <strong>1127467032</strong> para tenerlo guardado y pedir permiso para publicarlo.
+        </p>
+        <a id="waResenaLink" href="#" target="_blank" rel="noopener" class="btn btn-primary">
+          Enviar mi reseña por WhatsApp (1127467032)
+        </a>
+        <button type="button" class="btn btn-secondary" onclick="nuevaResena()">
+          Escribir otra reseña
+        </button>
+      </div>
+    </section>
+
+    <!-- RESEÑAS VISIBLES -->
+    <section>
+      <h2 class="muro-titulo">Reseñas recientes</h2>
+      <div id="listaResenas" class="resenas-lista">
+        <div class="resena-item">
+          <div class="resena-meta">
+            <span>Sofía</span>
+            <span>Pregunta gratis (a cambio de reseña)</span>
+          </div>
+          <p>“Me sentí súper escuchada y con mucha claridad. Era una duda que venía dando vueltas y me ayudó a ordenarme sin sentir juicio.”</p>
+          <div class="resena-extra">Herramienta: Ver qué me estaba trabando con claridad • ¿Volvería? Sí, volvería seguro.</div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <script>
+    const WHATSAPP_NUMERO = "5491127467032";
+
+    function crearElementoResena(r) {
+      const div = document.createElement("div");
+      div.className = "resena-item";
+      div.innerHTML = `
+        <div class="resena-meta">
+          <span>${r.nombre}</span>
+          <span>${r.tipo}</span>
+        </div>
+        <p>“${r.sentimiento}”</p>
+        <div class="resena-extra">Herramienta: ${r.herramienta} • ¿Volvería? ${r.volveria}</div>
+      `;
+      return div;
+    }
+
+    function cargarGuardadas() {
+      try {
+        const items = JSON.parse(localStorage.getItem("tarotResenasKaiane") || "[]");
+        const lista = document.getElementById("listaResenas");
+        items.forEach((item) => lista.prepend(crearElementoResena(item)));
+      } catch (e) {}
+    }
+
+    function enviarResena(event) {
+      event.preventDefault();
+      const r = {
+        nombre: document.getElementById("nombre").value.trim(),
+        tipo: document.getElementById("tipoConsulta").value,
+        sentimiento: document.getElementById("comoTeSentiste").value.trim(),
+        herramienta: document.getElementById("herramienta").value,
+        volveria: document.getElementById("volveria").value
+      };
+
+      document.getElementById("listaResenas").prepend(crearElementoResena(r));
+
+      try {
+        const actuales = JSON.parse(localStorage.getItem("tarotResenasKaiane") || "[]");
+        actuales.push(r);
+        localStorage.setItem("tarotResenasKaiane", JSON.stringify(actuales));
+      } catch (e) {}
+
+      const textoWa = `Hola Kaiane! Soy ${r.nombre} y te dejo mi reseña:\n\n` +
+        `• Qué hice: ${r.tipo}\n` +
+        `• Cómo me sentí y cómo me ayudó: ${r.sentimiento}\n` +
+        `• Herramienta que me ayudó: ${r.herramienta}\n` +
+        `• ¿Volvería?: ${r.volveria}`;
+
+      document.getElementById("waResenaLink").href =
+        `https://wa.me/${WHATSAPP_NUMERO}?text=${encodeURIComponent(textoWa)}`;
+
+      document.getElementById("formResena").style.display = "none";
+      document.getElementById("graciasBox").style.display = "block";
+    }
+
+    function nuevaResena() {
+      document.getElementById("formResena").reset();
+      document.getElementById("formResena").style.display = "block";
+      document.getElementById("graciasBox").style.display = "none";
+    }
+
+    cargarGuardadas();
+  </script>
+</body>
+</html>
