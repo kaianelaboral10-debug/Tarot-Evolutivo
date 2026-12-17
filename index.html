@@ -1184,7 +1184,8 @@
       document.getElementById('booking-modal').classList.add('open');
     }
     document.querySelectorAll('[data-book]').forEach(b => b.addEventListener('click', () => openBookingModal(b.getAttribute('data-book'))));
-  const GOOGLE_SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbxHr1uaWZm1NJKRg0nbxwXAn6SHtQu3x83nJvKVCmSm-ylwlK7ZHNYZU8YSvN69VGqY/exec'; exec';
+  const GOOGLE_SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbxHr1uaWZm1NJKRg0nbxwXAn6SHtQu3x83nJvKVCmSm-ylwlK7ZHNYZU8YSvN69VGqY/exec';
+    
 
     document.getElementById('booking-form').addEventListener('submit', async e => {
       e.preventDefault();
