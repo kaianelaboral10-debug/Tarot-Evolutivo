@@ -1,0 +1,2374 @@
+&lt;!DOCTYPE html&gt;
+
+&lt;html lang=&quot;es&quot;&gt;
+
+&lt;head&gt;
+
+  &lt;meta charset=&quot;UTF-8&quot; /&gt;
+
+  &lt;meta name=&quot;viewport&quot; content=&quot;width=device-width, initial-scale=1.0&quot; /&gt;
+
+  &lt;title&gt;Tarot Evolutivo&lt;/title&gt;
+
+  &lt;link rel=&quot;preconnect&quot; href=&quot;https://fonts.googleapis.com&quot; /&gt;
+
+  &lt;link rel=&quot;preconnect&quot; href=&quot;https://fonts.gstatic.com&quot; crossorigin /&gt;
+
+  &lt;link href=&quot;https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&amp;family=Inter:wght@300;400;500;600&amp;family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500&amp;display=swap&quot; rel=&quot;stylesheet&quot; /&gt;
+
+  &lt;style&gt;
+
+    :root {
+
+      --crema: #F9F6F0;
+
+      --crema-oscura: #F1ECE1;
+
+      --tierra: #3D291F;
+
+      --tierra-suave: #5C4336;
+
+      --terracota: #B45837;
+
+      --terracota-hover: #964528;
+
+      --salvia: #6B7F6D;
+
+      --salvia-claro: #D4DDD3;
+
+      --salvia-suave: #EBF0EA;
+
+      --oro: #C29646;
+
+      --blanco: #FFFFFF;
+
+      --sombra: 0 12px 30px rgba(61, 41, 31, 0.08);
+
+      --sombra-carta: 0 16px 36px rgba(61, 41, 31, 0.18);
+
+      --radio: 16px;
+
+    }
+
+
+
+    *, *::before, *::after { box-sizing: border-box; }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+
+      margin: 0;
+
+      background-color: var(--crema);
+
+      color: var(--tierra);
+
+      font-family: 'Inter', system-ui, -apple-system, sans-serif;
+
+      line-height: 1.65;
+
+      overflow-x: hidden;
+
+      position: relative;
+
+    }
+
+    h1, h2, h3, h4 {
+
+      font-family: 'Playfair Display', Georgia, serif;
+
+      font-weight: 600;
+
+      line-height: 1.2;
+
+      margin: 0;
+
+      color: var(--tierra);
+
+    }
+
+    img { max-width: 100%; display: block; }
+
+    a { color: inherit; }
+
+
+
+    /* ---- Mini cartas Rider-Waite-Smith cayendo en movimiento ---- */
+
+    #cartas-layer {
+
+      position: fixed;
+
+      inset: 0;
+
+      pointer-events: none;
+
+      overflow: hidden;
+
+      z-index: 1;
+
+      transition: opacity 0.4s ease;
+
+    }
+
+    body.cartas-off #cartas-layer { opacity: 0; visibility: hidden; }
+
+    .mini-carta-float {
+
+      position: absolute;
+
+      top: -115px;
+
+      will-change: transform, opacity;
+
+      animation: caerCarta linear infinite;
+
+      filter: drop-shadow(0 6px 12px rgba(61, 41, 31, 0.18));
+
+    }
+
+    .mini-carta-inner {
+
+      display: block;
+
+      width: 44px;
+
+      background: var(--blanco);
+
+      border: 1.5px solid var(--oro);
+
+      border-radius: 6px;
+
+      padding: 2px;
+
+      animation: balancearCarta ease-in-out infinite alternate;
+
+      transform-origin: top center;
+
+    }
+
+    .mini-carta-inner img {
+
+      width: 100%;
+
+      aspect-ratio: 2 / 3.4;
+
+      object-fit: cover;
+
+      border-radius: 4px;
+
+    }
+
+    @keyframes caerCarta {
+
+      0% { transform: translateY(-12vh) translateX(0px); opacity: 0; }
+
+      10% { opacity: var(--c-op, 0.45); }
+
+      85% { opacity: var(--c-op, 0.45); }
+
+      100% { transform: translateY(115vh) translateX(var(--c-drift, 40px)); opacity: 0; }
+
+    }
+
+    @keyframes balancearCarta {
+
+      0% { transform: rotate(-16deg) rotateY(0deg); }
+
+      100% { transform: rotate(16deg) rotateY(22deg); }
+
+    }
+
+    @keyframes flotarSuave {
+
+      0%, 100% { transform: translateY(0) rotate(var(--tilt, 0deg)); }
+
+      50% { transform: translateY(-8px) rotate(calc(var(--tilt, 0deg) + 1.2deg)); }
+
+    }
+
+    @keyframes aparecerCarta {
+
+      from { opacity: 0; transform: translateY(10px) scale(0.98); }
+
+      to { opacity: 1; transform: translateY(0) scale(1); }
+
+    }
+
+
+
+    header, main, footer { position: relative; z-index: 2; }
+
+    .container { width: 100%; max-width: 1080px; margin: 0 auto; padding: 0 22px; }
+
+
+
+    /* ---- Header ---- */
+
+    .site-header {
+
+      position: sticky;
+
+      top: 0;
+
+      z-index: 40;
+
+      background: rgba(249, 246, 240, 0.92);
+
+      backdrop-filter: blur(8px);
+
+      -webkit-backdrop-filter: blur(8px);
+
+      border-bottom: 1px solid rgba(194, 150, 70, 0.24);
+
+    }
+
+    .header-inner {
+
+      display: flex;
+
+      align-items: center;
+
+      justify-content: space-between;
+
+      gap: 14px;
+
+      padding: 13px 22px;
+
+      max-width: 1080px;
+
+      margin: 0 auto;
+
+      flex-wrap: wrap;
+
+    }
+
+    .brand {
+
+      text-decoration: none;
+
+      font-family: 'Cormorant Garamond', serif;
+
+      font-weight: 700;
+
+      letter-spacing: 0.14em;
+
+      font-size: 1.18rem;
+
+      text-transform: uppercase;
+
+      white-space: nowrap;
+
+    }
+
+    .brand span { color: var(--terracota); }
+
+    .nav-links {
+
+      display: flex;
+
+      align-items: center;
+
+      gap: 16px;
+
+      flex-wrap: wrap;
+
+    }
+
+    .nav-links a {
+
+      text-decoration: none;
+
+      font-family: 'Cormorant Garamond', serif;
+
+      font-size: 0.98rem;
+
+      font-weight: 600;
+
+      letter-spacing: 0.06em;
+
+      text-transform: uppercase;
+
+      color: var(--tierra-suave);
+
+      transition: color 0.2s;
+
+    }
+
+    .nav-links a:hover { color: var(--terracota); }
+
+    .cards-toggle {
+
+      display: inline-flex;
+
+      align-items: center;
+
+      gap: 6px;
+
+      padding: 5px 12px;
+
+      border-radius: 999px;
+
+      border: 1px solid rgba(194, 150, 70, 0.6);
+
+      background: rgba(255, 255, 255, 0.9);
+
+      color: var(--tierra);
+
+      font-size: 0.76rem;
+
+      font-weight: 600;
+
+      cursor: pointer;
+
+    }
+
+    .cards-toggle[aria-pressed="false"] { opacity: 0.65; }
+
+
+
+    /* ---- Botones ---- */
+
+    .btn {
+
+      display: inline-flex;
+
+      align-items: center;
+
+      justify-content: center;
+
+      gap: 8px;
+
+      padding: 12px 22px;
+
+      border-radius: 999px;
+
+      border: none;
+
+      cursor: pointer;
+
+      text-decoration: none;
+
+      font-family: 'Cormorant Garamond', serif;
+
+      font-weight: 700;
+
+      font-size: 0.96rem;
+
+      letter-spacing: 0.1em;
+
+      text-transform: uppercase;
+
+      transition: transform 0.2s, background-color 0.2s;
+
+    }
+
+    .btn:hover { transform: translateY(-2px); }
+
+    .btn-terracota { background: var(--terracota); color: var(--blanco); box-shadow: 0 8px 18px rgba(180, 88, 55, 0.22); }
+
+    .btn-terracota:hover { background: var(--terracota-hover); }
+
+    .btn-salvia { background: var(--salvia); color: var(--blanco); }
+
+    .btn-salvia:hover { background: #586c5a; }
+
+    .btn-oro { background: var(--oro); color: var(--blanco); }
+
+    .btn-oro:hover { background: #ab8235; }
+
+    .btn-outline { background: transparent; color: var(--tierra); border: 1.5px solid var(--tierra); }
+
+    .btn-outline:hover { background: rgba(61, 41, 31, 0.06); }
+
+    .btn-full { width: 100%; }
+
+
+
+    /* ---- Hero ---- */
+
+    .hero {
+
+      padding: 64px 0 54px;
+
+      text-align: center;
+
+      background: radial-gradient(ellipse at 50% 25%, rgba(194, 150, 70, 0.15), transparent 72%);
+
+    }
+
+    .eyebrow {
+
+      font-family: 'Cormorant Garamond', serif;
+
+      font-weight: 700;
+
+      letter-spacing: 0.2em;
+
+      text-transform: uppercase;
+
+      font-size: 0.86rem;
+
+      color: var(--terracota);
+
+      margin-bottom: 12px;
+
+      display: inline-block;
+
+    }
+
+    .hero h1 { font-size: clamp(2.05rem, 4.3vw, 3.25rem); max-width: 820px; margin: 0 auto 16px; }
+
+    .hero-sub { max-width: 650px; margin: 0 auto 28px; font-size: 1.04rem; color: var(--tierra-suave); }
+
+    .hero-actions { display: flex; justify-content: center; gap: 14px; flex-wrap: wrap; margin-bottom: 24px; }
+
+    .ornament { color: var(--oro); font-size: 1.2rem; letter-spacing: 0.55em; margin: 14px 0 22px; }
+
+
+
+    /* Trío visual RWS en portada */
+
+    .hero-fan {
+
+      display: flex;
+
+      justify-content: center;
+
+      align-items: flex-end;
+
+      margin: 6px auto 0;
+
+      max-width: 540px;
+
+    }
+
+    .fan-card {
+
+      width: 140px;
+
+      background: var(--blanco);
+
+      border: 2px solid var(--oro);
+
+      border-radius: 12px;
+
+      padding: 5px;
+
+      box-shadow: var(--sombra-carta);
+
+      cursor: pointer;
+
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+
+      animation: flotarSuave 5.2s ease-in-out infinite;
+
+    }
+
+    .fan-card img {
+
+      width: 100%;
+
+      aspect-ratio: 2 / 3.4;
+
+      object-fit: cover;
+
+      border-radius: 8px;
+
+      background: var(--crema-oscura);
+
+    }
+
+    .fan-label {
+
+      font-family: 'Cormorant Garamond', serif;
+
+      font-size: 0.82rem;
+
+      font-weight: 700;
+
+      letter-spacing: 0.08em;
+
+      text-transform: uppercase;
+
+      color: var(--tierra);
+
+      margin-top: 4px;
+
+    }
+
+    .fan-left { --tilt: -11deg; margin-right: -20px; z-index: 1; }
+
+    .fan-center { --tilt: 0deg; width: 158px; z-index: 3; animation-delay: 0.6s; }
+
+    .fan-right { --tilt: 11deg; margin-left: -20px; z-index: 2; animation-delay: 1.2s; }
+
+    .fan-card:hover { z-index: 10; animation-play-state: paused; transform: translateY(-10px) rotate(0deg) scale(1.06); }
+
+
+
+    /* ---- Secciones ---- */
+
+    section.block { padding: 62px 0; }
+
+    .section-head { text-align: center; max-width: 700px; margin: 0 auto 34px; }
+
+    .section-head h2 { font-size: clamp(1.75rem, 3.1vw, 2.4rem); margin-bottom: 10px; }
+
+    .section-head p { color: var(--tierra-suave); margin: 0; }
+
+
+
+    /* ---- Sobre mí ---- */
+
+    .about-card {
+
+      background: var(--blanco);
+
+      border: 1px solid var(--salvia-claro);
+
+      border-radius: 20px;
+
+      padding: 38px;
+
+      box-shadow: var(--sombra);
+
+      display: grid;
+
+      gap: 18px;
+
+    }
+
+    .badge {
+
+      display: inline-flex;
+
+      background: var(--salvia-suave);
+
+      color: var(--salvia);
+
+      border: 1px solid var(--salvia-claro);
+
+      border-radius: 999px;
+
+      padding: 5px 14px;
+
+      font-size: 0.82rem;
+
+      font-weight: 600;
+
+      width: fit-content;
+
+    }
+
+    .about-quote {
+
+      border-left: 3px solid var(--oro);
+
+      padding: 12px 18px;
+
+      background: rgba(194, 150, 70, 0.08);
+
+      border-radius: 0 10px 10px 0;
+
+      font-style: italic;
+
+      color: var(--tierra);
+
+    }
+
+
+
+    /* ---- Bienvenida ---- */
+
+    .bienvenida-banner { background: var(--salvia); color: var(--blanco); padding: 52px 0; text-align: center; }
+
+    .bienvenida-banner h2 { color: var(--blanco); font-size: clamp(1.7rem, 3vw, 2.3rem); margin-bottom: 10px; }
+
+    .bienvenida-banner .eyebrow { color: #F1E3C1; }
+
+    .bienvenida-banner p { max-width: 720px; margin: 0 auto; color: rgba(255, 255, 255, 0.95); }
+
+
+
+    .free-card {
+
+      background: var(--blanco);
+
+      border: 2px solid var(--oro);
+
+      border-radius: 20px;
+
+      padding: 28px 30px;
+
+      box-shadow: var(--sombra);
+
+      display: grid;
+
+      grid-template-columns: 1.5fr 1fr;
+
+      gap: 22px;
+
+      align-items: center;
+
+      margin-bottom: 32px;
+
+    }
+
+    .free-price { font-family: 'Playfair Display', serif; font-size: 2.2rem; font-weight: 700; color: var(--terracota); }
+
+    .free-side { background: rgba(194, 150, 70, 0.08); border-radius: 14px; padding: 20px; text-align: center; }
+
+
+
+    .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+
+    .grid-2 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 20px; margin-top: 20px; }
+
+    .info-card { background: var(--blanco); border: 1px solid var(--salvia-claro); border-radius: var(--radio); padding: 24px; box-shadow: var(--sombra); }
+
+    .step-tag { font-family: 'Cormorant Garamond', serif; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; font-size: 0.8rem; color: var(--terracota); margin-bottom: 6px; display: block; }
+
+    .info-card h3 { font-size: 1.22rem; margin-bottom: 8px; }
+
+    .info-card p { margin: 0; font-size: 0.94rem; color: var(--tierra-suave); }
+
+    .info-soft { background: var(--salvia-suave); border: 1px solid var(--salvia-claro); border-radius: var(--radio); padding: 18px 22px; }
+
+
+
+    /* ---- Lecturas ---- */
+
+    .lecturas-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 22px; }
+
+    .lectura-card {
+
+      background: var(--blanco);
+
+      border: 1px solid var(--salvia-claro);
+
+      border-radius: 18px;
+
+      padding: 26px;
+
+      box-shadow: var(--sombra);
+
+      display: flex;
+
+      flex-direction: column;
+
+      gap: 14px;
+
+    }
+
+    .lectura-card.featured { border-top: 4px solid var(--terracota); }
+
+    .pill { display: inline-block; background: var(--salvia-suave); color: var(--salvia); border-radius: 999px; padding: 4px 12px; font-size: 0.78rem; font-weight: 600; width: fit-content; }
+
+    .price-box { background: var(--crema); border: 1px solid rgba(194, 150, 70, 0.3); border-radius: 12px; padding: 14px 16px; }
+
+    .price-main { font-family: 'Playfair Display', serif; font-size: 1.65rem; font-weight: 700; color: var(--terracota); }
+
+    .price-meta { font-size: 0.84rem; color: var(--tierra-suave); margin-top: 2px; }
+
+    .example-box { border-left: 3px solid var(--oro); padding: 10px 14px; background: rgba(194, 150, 70, 0.07); border-radius: 0 10px 10px 0; font-size: 0.9rem; font-style: italic; color: var(--tierra-suave); }
+
+    .lectura-card .btn { margin-top: auto; }
+
+
+
+    /* ---- Tu mensaje de hoy ---- */
+
+    .mensaje-section {
+
+      background: linear-gradient(180deg, rgba(194, 150, 70, 0.12) 0%, rgba(235, 240, 234, 0.6) 100%);
+
+      border-top: 1px solid rgba(194, 150, 70, 0.25);
+
+      border-bottom: 1px solid rgba(194, 150, 70, 0.25);
+
+    }
+
+    .mensaje-box {
+
+      max-width: 800px;
+
+      margin: 0 auto;
+
+      background: var(--blanco);
+
+      border: 2px solid var(--oro);
+
+      border-radius: 20px;
+
+      padding: 28px;
+
+      box-shadow: var(--sombra-carta);
+
+      text-align: center;
+
+    }
+
+    .deck-status { font-size: 0.84rem; color: var(--salvia); font-weight: 600; margin: 12px 0 0; }
+
+    .drawn-result {
+
+      display: none;
+
+      margin-top: 24px;
+
+      padding-top: 22px;
+
+      border-top: 1px solid var(--salvia-claro);
+
+      grid-template-columns: 175px 1fr;
+
+      gap: 24px;
+
+      align-items: center;
+
+      text-align: left;
+
+      animation: aparecerCarta 0.4s ease;
+
+    }
+
+    .drawn-result.active { display: grid; }
+
+    .rws-frame {
+
+      background: var(--blanco);
+
+      border: 2px solid var(--oro);
+
+      border-radius: 12px;
+
+      padding: 6px;
+
+      box-shadow: var(--sombra-carta);
+
+    }
+
+    .rws-frame img {
+
+      width: 100%;
+
+      aspect-ratio: 2 / 3.4;
+
+      object-fit: cover;
+
+      border-radius: 8px;
+
+      background: var(--crema-oscura);
+
+    }
+
+
+
+    /* ---- Galería completa de Arcanos RWS ---- */
+
+    .arcanos-grid {
+
+      display: grid;
+
+      grid-template-columns: repeat(auto-fill, minmax(156px, 1fr));
+
+      gap: 18px;
+
+    }
+
+    .arcano-card {
+
+      background: var(--blanco);
+
+      border: 1.5px solid rgba(194, 150, 70, 0.5);
+
+      border-radius: 14px;
+
+      padding: 9px;
+
+      box-shadow: var(--sombra);
+
+      text-align: center;
+
+      cursor: pointer;
+
+      display: flex;
+
+      flex-direction: column;
+
+      gap: 7px;
+
+      transition: transform 0.28s ease, border-color 0.28s ease, box-shadow 0.28s ease;
+
+    }
+
+    .arcano-card:hover {
+
+      transform: translateY(-6px);
+
+      border-color: var(--terracota);
+
+      box-shadow: var(--sombra-carta);
+
+    }
+
+    .arcano-card img {
+
+      width: 100%;
+
+      aspect-ratio: 2 / 3.4;
+
+      object-fit: cover;
+
+      border-radius: 8px;
+
+      border: 1px solid rgba(194, 150, 70, 0.35);
+
+      background: var(--crema-oscura);
+
+    }
+
+    .tf-num { font-family: 'Cormorant Garamond', serif; font-size: 0.76rem; font-weight: 700; letter-spacing: 0.14em; color: var(--terracota); }
+
+    .arcano-card h3 { font-size: 0.98rem; margin: 0; }
+
+    .tf-kw { font-size: 0.76rem; color: var(--tierra-suave); line-height: 1.25; }
+
+
+
+    /* ---- Reseñas ---- */
+
+    .reviews-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 20px; margin-bottom: 26px; }
+
+    .review-card { background: var(--blanco); border: 1px solid var(--salvia-claro); border-radius: 16px; padding: 22px 24px; box-shadow: var(--sombra); }
+
+    .review-head { display: flex; justify-content: space-between; align-items: baseline; gap: 10px; margin-bottom: 8px; flex-wrap: wrap; }
+
+    .review-name { font-family: 'Playfair Display', serif; font-weight: 700; font-size: 1.1rem; }
+
+    .review-type { font-size: 0.78rem; color: var(--terracota); font-weight: 600; }
+
+    .review-foot { margin-top: 10px; font-size: 0.82rem; color: var(--salvia); font-weight: 500; }
+
+    .form-card { background: var(--blanco); border: 1px solid var(--salvia-claro); border-radius: 18px; padding: 28px; box-shadow: var(--sombra); }
+
+    .form-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px; margin-top: 16px; }
+
+    .field { display: flex; flex-direction: column; gap: 6px; }
+
+    .field.full { grid-column: 1 / -1; }
+
+    label { font-size: 0.86rem; font-weight: 600; }
+
+    input, select, textarea {
+
+      font-family: 'Inter', sans-serif;
+
+      font-size: 0.95rem;
+
+      padding: 11px 14px;
+
+      border-radius: 10px;
+
+      border: 1px solid var(--salvia-claro);
+
+      background: var(--crema);
+
+      color: var(--tierra);
+
+      outline: none;
+
+    }
+
+    input:focus, select:focus, textarea:focus { border-color: var(--terracota); background: var(--blanco); }
+
+
+
+    footer { border-top: 1px solid rgba(194, 150, 70, 0.25); padding: 34px 0 40px; text-align: center; color: var(--tierra-suave); font-size: 0.9rem; }
+
+
+
+    /* ---- Modales ---- */
+
+    .modal-backdrop {
+
+      display: none;
+
+      position: fixed;
+
+      inset: 0;
+
+      z-index: 90;
+
+      background: rgba(61, 41, 31, 0.56);
+
+      backdrop-filter: blur(4px);
+
+      align-items: center;
+
+      justify-content: center;
+
+      padding: 18px;
+
+    }
+
+    .modal-backdrop.open { display: flex; }
+
+    .modal-box {
+
+      background: var(--crema);
+
+      border: 2px solid var(--oro);
+
+      border-radius: 22px;
+
+      width: 100%;
+
+      max-width: 660px;
+
+      max-height: 92vh;
+
+      overflow-y: auto;
+
+      padding: 28px;
+
+      position: relative;
+
+      animation: aparecerCarta 0.25s ease;
+
+    }
+
+    .modal-close {
+
+      position: absolute;
+
+      top: 14px;
+
+      right: 14px;
+
+      width: 34px;
+
+      height: 34px;
+
+      border-radius: 999px;
+
+      border: 1px solid var(--salvia-claro);
+
+      background: var(--blanco);
+
+      font-size: 1.2rem;
+
+      cursor: pointer;
+
+    }
+
+    .arcano-modal-layout { display: grid; grid-template-columns: 200px 1fr; gap: 22px; align-items: start; }
+
+    .symbol-list { display: flex; flex-wrap: wrap; gap: 8px; margin: 10px 0; padding: 0; list-style: none; }
+
+    .symbol-list li { background: var(--salvia-suave); border: 1px solid var(--salvia-claro); border-radius: 999px; padding: 4px 11px; font-size: 0.78rem; }
+
+    .booking-summary { background: var(--blanco); border: 1px solid var(--salvia-claro); border-radius: 12px; padding: 14px; font-size: 0.9rem; white-space: pre-wrap; margin-top: 14px; display: none; }
+
+    .booking-summary.show { display: block; }
+
+    .toast {
+
+      position: fixed;
+
+      bottom: 22px;
+
+      left: 50%;
+
+      transform: translateX(-50%) translateY(16px);
+
+      background: var(--tierra);
+
+      color: var(--blanco);
+
+      padding: 10px 20px;
+
+      border-radius: 999px;
+
+      font-size: 0.88rem;
+
+      z-index: 120;
+
+      opacity: 0;
+
+      pointer-events: none;
+
+      transition: all 0.25s ease;
+
+    }
+
+    .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+
+
+
+    @media (max-width: 860px) {
+
+      .grid-3, .free-card, .lecturas-grid, .reviews-grid, .arcano-modal-layout { grid-template-columns: 1fr; }
+
+      .drawn-result { grid-template-columns: 1fr; justify-items: center; text-align: center; }
+
+      .drawn-result .rws-frame, .arcano-modal-layout .rws-frame { max-width: 210px; margin: 0 auto; }
+
+    }
+
+    @media (max-width: 640px) {
+
+      .grid-2, .form-grid { grid-template-columns: 1fr; }
+
+      .about-card { padding: 24px 20px; }
+
+      .fan-card { width: 104px; }
+
+      .fan-center { width: 120px; }
+
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+
+      .mini-carta-float, .mini-carta-inner, .fan-card { animation: none !important; }
+
+    }
+
+  &lt;/style&gt;
+
+&lt;/head&gt;
+
+&lt;body&gt;
+
+  &lt;div id=&quot;cartas-layer&quot; aria-hidden=&quot;true&quot;&gt;&lt;/div&gt;
+
+
+
+  &lt;header class=&quot;site-header&quot;&gt;
+
+    &lt;div class=&quot;header-inner&quot;&gt;
+
+      &lt;a href=&quot;#inicio&quot; class=&quot;brand&quot;&gt;TAROT &lt;span&gt;EVOLUTIVO&lt;/span&gt;&lt;/a&gt;
+
+      &lt;nav class=&quot;nav-links&quot; aria-label=&quot;Navegación principal&quot;&gt;
+
+        &lt;a href=&quot;#sobre-mi&quot;&gt;Sobre mí&lt;/a&gt;
+
+        &lt;a href=&quot;#bienvenida&quot;&gt;Bienvenida&lt;/a&gt;
+
+        &lt;a href=&quot;#lecturas&quot;&gt;Lecturas&lt;/a&gt;
+
+        &lt;a href=&quot;#mensaje-de-hoy&quot;&gt;Tu mensaje&lt;/a&gt;
+
+        &lt;a href=&quot;#arcanos&quot;&gt;Arcanos&lt;/a&gt;
+
+        &lt;a href=&quot;#resenas&quot;&gt;Reseñas&lt;/a&gt;
+
+        &lt;button type=&quot;button&quot; id=&quot;toggle-cartas&quot; class=&quot;cards-toggle&quot; aria-pressed=&quot;true&quot;&gt;
+
+          &lt;span&gt;Cartas&lt;/span&gt;
+
+          &lt;strong id=&quot;cartas-state&quot;&gt;ON&lt;/strong&gt;
+
+        &lt;/button&gt;
+
+      &lt;/nav&gt;
+
+    &lt;/div&gt;
+
+  &lt;/header&gt;
+
+
+
+  &lt;main&gt;
+
+    &lt;!-- Hero --&gt;
+
+    &lt;section id=&quot;inicio&quot; class=&quot;hero&quot;&gt;
+
+      &lt;div class=&quot;container&quot;&gt;
+
+        &lt;span class=&quot;eyebrow&quot;&gt;Tarot Rider-Waite-Smith • Sin vueltas&lt;/span&gt;
+
+        &lt;h1&gt;Claridad para tu presente y herramientas reales para tu evolución.&lt;/h1&gt;
+
+        &lt;p class=&quot;hero-sub&quot;&gt;
+
+          Si estás dando tus primeros pasos en el mundo del tarot o necesitás una mirada honesta, cercana y con los pies en la tierra para tomar decisiones y vincularte distinto con tu vida, este espacio es para vos.
+
+        &lt;/p&gt;
+
+        &lt;div class=&quot;hero-actions&quot;&gt;
+
+          &lt;a href=&quot;#lecturas&quot; class=&quot;btn btn-terracota&quot;&gt;Ver lecturas&lt;/a&gt;
+
+          &lt;a href=&quot;#resenas&quot; class=&quot;btn btn-outline&quot;&gt;Leer y dejar reseñas&lt;/a&gt;
+
+        &lt;/div&gt;
+
+        &lt;div class=&quot;ornament&quot; aria-hidden=&quot;true&quot;&gt;✦ ☾ ✦&lt;/div&gt;
+
+
+
+        <div class="hero-fan" aria-label="Cartas Rider-Waite-Smith destacadas">
+
+          <div class="fan-card fan-left" role="button" tabindex="0" data-arcano="0">
+
+            <img src="https://upload.wikimedia.org/wikipedia/commons/9/90/RWS_Tarot_00_Fool.jpg" alt="El Loco — Rider-Waite-Smith" />
+
+            <div class="fan-label">El Loco</div>
+
+          </div>
+
+          <div class="fan-card fan-center" role="button" tabindex="0" data-arcano="III">
+
+            <img src="https://upload.wikimedia.org/wikipedia/commons/d/d2/RWS_Tarot_03_Empress.jpg" alt="La Emperatriz — Rider-Waite-Smith" />
+
+            <div class="fan-label">La Emperatriz</div>
+
+          </div>
+
+          <div class="fan-card fan-right" role="button" tabindex="0" data-arcano="XIX">
+
+            <img src="https://upload.wikimedia.org/wikipedia/commons/1/17/RWS_Tarot_19_Sun.jpg" alt="El Sol — Rider-Waite-Smith" />
+
+            <div class="fan-label">El Sol</div>
+
+          </div>
+
+        </div>
+
+      </div>
+
+    </section>
+
+
+
+    <!-- 1. SOBRE MÍ -->
+
+    <section id="sobre-mi" class="block">
+
+      <div class="container">
+
+        <div class="about-card">
+
+          <span class="badge">Kaiane Diaz • 21 años • Argentina</span>
+
+          <div>
+
+            <span class="eyebrow" style="margin-bottom:6px;">Quién está del otro lado</span>
+
+            <h2 style="font-size: clamp(1.7rem, 3vw, 2.3rem); margin-bottom:14px;">Hola, soy Kaiane Diaz</h2>
+
+            <p style="margin:0 0 12px; color:var(--tierra-suave);">
+
+              Empecé a trabajar a los 8 años y a los 15 atravesé una situación muy pesada relacionada con una macumba. En ese momento llegué al tarot gracias a una amiga tarotista, y se convirtió en un verdadero despertar y una salvación en mi camino.
+
+            </p>
+
+            <p style="margin:0 0 12px; color:var(--tierra-suave);">
+
+              Con el tiempo, el tarot dejó de ser algo misterioso o lejano para transformarse en una herramienta concreta, casi terapéutica: un espacio para mirar vínculos con lucidez, discernir propuestas laborales y dejar de autosabotearme.
+
+            </p>
+
+            <div class="about-quote">
+
+              “Conciencia, impulso y plenitud: con el tiempo se va construyendo una conciencia propia para animarnos a dar el salto con la frescura de El Loco, pero también para mirar y sostener lo que nos hace bien y prospera, como el 10 de Copas.”
+
+            </div>
+
+          </div>
+
+        </div>
+
+      </div>
+
+    </section>
+
+
+
+    <!-- 2. BIENVENIDA -->
+
+    <section id="bienvenida">
+
+      <div class="bienvenida-banner">
+
+        <div class="container">
+
+          <span class="eyebrow">Bienvenida a Tarot Evolutivo</span>
+
+          <h2>Reflexivo, directo y cercano</h2>
+
+          <p>
+
+            No uso el tarot para adivinar sentencias fijas ni hablarte en difícil. Trabajamos con la simbología clásica del mazo Rider-Waite como un espejo claro y reflexivo: miramos qué atravesaste, qué estás moviendo hoy y qué decisiones podés tomar para avanzar.
+
+          </p>
+
+        </div>
+
+      </div>
+
+
+
+      <div class="block" style="padding-bottom:44px;">
+
+        <div class="container">
+
+          <article class="free-card">
+
+            <div>
+
+              <span class="eyebrow" style="margin-bottom:6px;">Primera experiencia • Intercambio por reseña</span>
+
+              <h3 style="font-size:1.65rem; margin-bottom:10px;">Te invito a probar tu Pregunta Gratis</h3>
+
+              <p style="margin:0; color:var(--tierra-suave); font-size:0.96rem;">
+
+                Antes de elegir una lectura completa, podés comenzar con 1 pregunta gratuita para conocer mi manera de trabajar y recibir una respuesta clara. Al terminar, te comparto el enlace para que dejes tu reseña honesta.
+
+              </p>
+
+            </div>
+
+            <div class="free-side">
+
+              <div class="free-price">$0</div>
+
+              <div style="font-size:0.86rem; color:var(--tierra-suave); margin:4px 0 14px;">1 pregunta • A cambio de reseña</div>
+
+              <button type="button" class="btn btn-terracota btn-full" data-book="Pregunta Gratis de Tarot Evolutivo ($0 - a cambio de reseña)">Pedir mi pregunta gratis</button>
+
+            </div>
+
+          </article>
+
+
+
+          <div class="section-head" style="margin-bottom:26px;">
+
+            <h3 style="font-size: clamp(1.45rem, 2.5vw, 1.9rem); margin-bottom:8px;">Cómo recibís tus respuestas</h3>
+
+            <p>Las sesiones completas duran 1 hora y se reservan con el 50% de seña. Elegís el formato que más te guste:</p>
+
+          </div>
+
+          <div class="grid-3">
+
+            <article class="info-card">
+
+              <span class="step-tag">Opción 1</span>
+
+              <h3>Videollamada en vivo</h3>
+
+              <p>Nos encontramos durante 1 hora para abrir las cartas en el momento, conversar tus preguntas y profundizar juntos.</p>
+
+            </article>
+
+            <article class="info-card">
+
+              <span class="step-tag">Opción 2</span>
+
+              <h3>Audios por WhatsApp + Fotos</h3>
+
+              <p>Recibís las fotos nítidas de tu lectura y audios explicativos detallados carta por carta y pregunta por pregunta, para escuchar a tu ritmo.</p>
+
+            </article>
+
+            <article class="info-card">
+
+              <span class="step-tag">Opción 3</span>
+
+              <h3>Informe en PDF guardado</h3>
+
+              <p>Un documento escrito con la foto de tu lectura, el detalle de tus cartas y la fecha de la sesión para que lo conserves y vuelvas a leer cuando quieras.</p>
+
+            </article>
+
+          </div>
+
+          <div class="grid-2">
+
+            <div class="info-soft">
+
+              <h4 style="margin-bottom:6px;">Disponibilidad de agenda</h4>
+
+              <p style="margin:0; font-size:0.93rem; color:var(--tierra-suave);">De lunes a domingo, de <strong>8:00 a 20:00 hs</strong>. Elegís día y franja horaria al pedir el turno y terminamos de confirmar por WhatsApp.</p>
+
+            </div>
+
+            <div class="info-soft">
+
+              <h4 style="margin-bottom:6px;">Seña del 50% y beneficio mensual</h4>
+
+              <p style="margin:0; font-size:0.93rem; color:var(--tierra-suave);">Se reserva con el 50%. Si ya realizaste 3 sesiones en el mes, tenés <strong>10% de descuento en la 4.ª sesión del mes</strong>.</p>
+
+            </div>
+
+          </div>
+
+        </div>
+
+      </div>
+
+    </section>
+
+
+
+    <!-- 3. LECTURAS (con precios) -->
+
+    <section id="lecturas" class="block" style="padding-top:34px;">
+
+      <div class="container">
+
+        <div class="section-head">
+
+          <span class="eyebrow">Elegí tu espacio</span>
+
+          <h2>Lecturas evolutivas</h2>
+
+          <p>Cuatro opciones pensadas para mirar con claridad tu presente, tus vínculos o tus próximas decisiones.</p>
+
+        </div>
+
+
+
+        <div class="lecturas-grid">
+
+          <article class="lectura-card featured">
+
+            <span class="pill">Duración: 1 hora • 5 preguntas</span>
+
+            <h3>Pasado, Presente y Futuro + 5 preguntas concretas</h3>
+
+            <div class="price-box">
+
+              <div class="price-main">$30.000 ARS</div>
+
+              <div class="price-meta">Seña 50%: $15.000 • Exterior: USD 30 – 35</div>
+
+              <div class="price-meta">10% off en tu 4.ª sesión del mes</div>
+
+            </div>
+
+            <p style="margin:0; font-size:0.94rem; color:var(--tierra-suave);">
+
+              Lectura enfocada en la actualidad: qué atravesaste, qué pasa hoy y qué se proyecta hacia adelante, con foco en qué puede evolucionar en el presente y futuro, más 5 preguntas concretas.
+
+            </p>
+
+            <div class="example-box">
+
+              “Estoy atravesando un cambio importante y quiero entender qué vengo arrastrando, qué se está moviendo hoy, cómo puede evolucionar en los próximos meses y hacer 5 preguntas puntuales.”
+
+            </div>
+
+            <button type="button" class="btn btn-terracota btn-full" data-book="Lectura Pasado, Presente y Futuro + 5 preguntas ($30.000 ARS / Seña $15.000)">Reservar con 50% de seña</button>
+
+          </article>
+
+
+
+          <article class="lectura-card">
+
+            <span class="pill">Duración: 1 hora • 5 preguntas</span>
+
+            <h3>Mandala General de Vos Mismo + 5 preguntas concretas</h3>
+
+            <div class="price-box">
+
+              <div class="price-main">$25.000 ARS</div>
+
+              <div class="price-meta">Seña 50%: $12.500 • Exterior: USD 30</div>
+
+              <div class="price-meta">10% off en tu 4.ª sesión del mes</div>
+
+            </div>
+
+            <p style="margin:0; font-size:0.94rem; color:var(--tierra-suave);">
+
+              Mirada interna sobre metas actuales, deseos reales y qué te está trabando en el proceso, más 5 preguntas concretas.
+
+            </p>
+
+            <div class="example-box">
+
+              “Tengo ganas de concretar proyectos o cambios personales, pero siento un freno interno o desorden y quiero ver qué me está trabando hoy y qué ajustar.”
+
+            </div>
+
+            <button type="button" class="btn btn-salvia btn-full" data-book="Lectura Mandala General de Vos Mismo + 5 preguntas ($25.000 ARS / Seña $12.500)">Reservar con 50% de seña</button>
+
+          </article>
+
+
+
+          <article class="lectura-card">
+
+            <span class="pill">Duración: 1 hora • 3 preguntas</span>
+
+            <h3>Lectura Vincular (con vos o con otros) + 3 preguntas</h3>
+
+            <div class="price-box">
+
+              <div class="price-main">$25.000 ARS</div>
+
+              <div class="price-meta">Seña 50%: $12.500 • Exterior: USD 30</div>
+
+              <div class="price-meta">10% off en tu 4.ª sesión del mes</div>
+
+            </div>
+
+            <p style="margin:0; font-size:0.94rem; color:var(--tierra-suave);">
+
+              Analiza cómo está la energía entre vos y otra persona (pareja, familiar, amistad) o entre vos y una situación concreta (ámbito laboral, proyecto o postura personal), más 3 preguntas concretas.
+
+            </p>
+
+            <div class="example-box">
+
+              “Quiero entender cómo está la dinámica con un familiar, una pareja o con mi trabajo actual, qué lugar estoy ocupando yo y responder 3 dudas clave sobre ese vínculo.”
+
+            </div>
+
+            <button type="button" class="btn btn-salvia btn-full" data-book="Lectura Vincular + 3 preguntas ($25.000 ARS / Seña $12.500)">Reservar con 50% de seña</button>
+
+          </article>
+
+
+
+          <article class="lectura-card">
+
+            <span class="pill">Duración: 1 hora • 4 preguntas</span>
+
+            <h3>Lectura de Dos Caminos + 4 preguntas concretas</h3>
+
+            <div class="price-box">
+
+              <div class="price-main">$22.000 ARS</div>
+
+              <div class="price-meta">Seña 50%: $11.000 • Exterior: USD 25</div>
+
+              <div class="price-meta">10% off en tu 4.ª sesión del mes</div>
+
+            </div>
+
+            <p style="margin:0; font-size:0.94rem; color:var(--tierra-suave);">
+
+              Para momentos de decisión: comparar dos opciones (otra persona, oportunidad laboral o apostar por tu evolución) y ver qué tenés que abandonar para concretar lo que querés, más 4 preguntas concretas.
+
+            </p>
+
+            <div class="example-box">
+
+              “Estoy entre dos oportunidades laborales, dos vínculos, o entre quedarme en lo conocido y animarme a crecer, y necesito ver qué implica cada camino y qué tengo que soltar.”
+
+            </div>
+
+            <button type="button" class="btn btn-salvia btn-full" data-book="Lectura de Dos Caminos + 4 preguntas ($22.000 ARS / Seña $11.000)">Reservar con 50% de seña</button>
+
+          </article>
+
+        </div>
+
+      </div>
+
+    </section>
+
+
+
+    <!-- 4. TU MENSAJE DE HOY (abajo de precios de lectura y antes de Arcanos) -->
+
+    <section id="mensaje-de-hoy" class="block mensaje-section">
+
+      <div class="container">
+
+        <div class="section-head">
+
+          <span class="eyebrow">Mazo Rider-Waite-Smith sin repeticiones</span>
+
+          <h2>Tu mensaje de hoy</h2>
+
+          <p>Elegí una carta de los 22 Arcanos Mayores y la Reina de Bastos. Cada vez que sacás una carta, sale una diferente hasta recorrer todo el mazo.</p>
+
+        </div>
+
+
+
+        <div class="mensaje-box">
+
+          <div style="display:flex; gap:12px; justify-content:center; flex-wrap:wrap;">
+
+            <button type="button" id="btn-sacar-carta" class="btn btn-oro">Sacar mi carta</button>
+
+            <button type="button" id="btn-remezclar" class="btn btn-outline">Volver a mezclar</button>
+
+          </div>
+
+          <p id="deck-status" class="deck-status"></p>
+
+
+
+          <div id="drawn-result" class="drawn-result" role="region" aria-live="polite">
+
+            <div class="rws-frame">
+
+              <img id="drawn-img" src="https://upload.wikimedia.org/wikipedia/commons/9/90/RWS_Tarot_00_Fool.jpg" alt="" />
+
+            </div>
+
+            <div>
+
+              <span id="drawn-num" class="eyebrow" style="margin-bottom:4px;"></span>
+
+              <h3 id="drawn-title" style="font-size:1.7rem; margin-bottom:6px;"></h3>
+
+              <p id="drawn-kw" style="margin:0 0 10px; font-weight:600; color:var(--salvia); font-size:0.9rem;"></p>
+
+              <p id="drawn-text" style="margin:0 0 10px; color:var(--tierra-suave); font-size:0.95rem;"></p>
+
+              <div class="about-quote" id="drawn-q" style="margin:10px 0 16px; font-size:0.93rem;"></div>
+
+              <button type="button" id="drawn-book" class="btn btn-terracota" style="padding:10px 18px; font-size:0.86rem;">Consultar sobre esta carta</button>
+
+            </div>
+
+          </div>
+
+        </div>
+
+      </div>
+
+    </section>
+
+
+
+    <!-- 5. ARCANOS (ilustraciones auténticas Rider-Waite-Smith 1909) -->
+
+    <section id="arcanos" class="block">
+
+      <div class="container">
+
+        <div class="section-head">
+
+          <span class="eyebrow">Mazo clásico Rider-Waite-Smith</span>
+
+          <h2>Arcanos</h2>
+
+          <p>Explorá los 22 Arcanos Mayores y la Reina de Bastos con el arte clásico original de 1909. Hacé clic en cualquier carta para abrir su mirada evolutiva.</p>
+
+        </div>
+
+        <div id="arcanos-grid" class="arcanos-grid"></div>
+
+      </div>
+
+    </section>
+
+
+
+    <!-- 6. RESEÑAS -->
+
+    <section id="resenas" class="block" style="padding-top:20px;">
+
+      <div class="container">
+
+        <div class="section-head">
+
+          <h2>Reseñas de la comunidad</h2>
+
+          <p>Experiencias reales de quienes ya pasaron por su pregunta gratis o lectura evolutiva.</p>
+
+        </div>
+
+        <div id="reviews-list" class="reviews-grid"></div>
+
+
+
+        <div class="form-card">
+
+          <h3 style="font-size:1.45rem;">Dejá tu reseña</h3>
+
+          <form id="review-form" class="form-grid">
+
+            <div class="field">
+
+              <label for="rev-name">Tu nombre o inicial</label>
+
+              <input id="rev-name" type="text" required placeholder="Ej: Lucía o M." />
+
+            </div>
+
+            <div class="field">
+
+              <label for="rev-type">¿Qué lectura hiciste?</label>
+
+              <select id="rev-type">
+
+                <option value="Pregunta Gratis • Reseña">Pregunta Gratis</option>
+
+                <option value="Pasado, Presente y Futuro • Reseña">Pasado, Presente y Futuro</option>
+
+                <option value="Mandala General • Reseña">Mandala General</option>
+
+                <option value="Lectura Vincular • Reseña">Lectura Vincular</option>
+
+                <option value="Dos Caminos • Reseña">Dos Caminos</option>
+
+              </select>
+
+            </div>
+
+            <div class="field">
+
+              <label for="rev-tool">¿Qué herramienta sentís que te ayudó del tarot?</label>
+
+              <input id="rev-tool" type="text" required placeholder="Ej: ver el bloqueo con claridad" />
+
+            </div>
+
+            <div class="field">
+
+              <label for="rev-return">¿Volverías a tener una pregunta o sesión conmigo?</label>
+
+              <select id="rev-return">
+
+                <option value="Sí, volvería a consultar">Sí, volvería a consultar</option>
+
+                <option value="Sí, quiero hacer una lectura completa">Sí, quiero hacer una lectura completa</option>
+
+                <option value="Tal vez más adelante">Tal vez más adelante</option>
+
+              </select>
+
+            </div>
+
+            <div class="field full">
+
+              <label for="rev-text">¿Cómo te sentiste y cómo te ayudó la lectura?</label>
+
+              <textarea id="rev-text" rows="3" required placeholder="Contá brevemente tu experiencia..."></textarea>
+
+            </div>
+
+            <div class="field full">
+
+              <button type="submit" class="btn btn-terracota">Publicar reseña</button>
+
+            </div>
+
+          </form>
+
+        </div>
+
+      </div>
+
+    </section>
+
+  &lt;/main&gt;
+
+
+
+  &lt;footer&gt;
+
+    &lt;div class=&quot;container&quot;&gt;
+
+      &lt;p style=&quot;margin:0 0 6px;&quot;&gt;&lt;strong&gt;Tarot Evolutivo&lt;/strong&gt; • Kaiane Diaz • Lecturas con mazo Rider-Waite-Smith&lt;/p&gt;
+
+      &lt;p style=&quot;margin:0;&quot;&gt;Disponibilidad Lun a Dom de 8:00 a 20:00 hs • Pregunta gratis a cambio de reseña • Seña 50% en lecturas completas • 10% off en la 4.ª sesión del mes.&lt;/p&gt;
+
+    &lt;/div&gt;
+
+  &lt;/footer&gt;
+
+
+
+  &lt;!-- Modal Arcano --&gt;
+
+  &lt;div id=&quot;arcano-modal&quot; class=&quot;modal-backdrop&quot; role=&quot;dialog&quot; aria-modal=&quot;true&quot;&gt;
+
+    &lt;div class=&quot;modal-box&quot;&gt;
+
+      &lt;button type=&quot;button&quot; class=&quot;modal-close&quot; data-close=&quot;arcano-modal&quot; aria-label=&quot;Cerrar&quot;&gt;&amp;times;&lt;/button&gt;
+
+      &lt;div class=&quot;arcano-modal-layout&quot;&gt;
+
+        &lt;div class=&quot;rws-frame&quot;&gt;
+
+          &lt;img id=&quot;modal-arcano-img&quot; src=&quot;https://upload.wikimedia.org/wikipedia/commons/9/90/RWS_Tarot_00_Fool.jpg&quot; alt=&quot;&quot; /&gt;
+
+        &lt;/div&gt;
+
+        &lt;div&gt;
+
+          &lt;span id=&quot;modal-arcano-num&quot; class=&quot;eyebrow&quot; style=&quot;margin-bottom:4px;&quot;&gt;&lt;/span&gt;
+
+          &lt;h3 id=&quot;modal-arcano-title&quot; style=&quot;font-size:1.75rem; margin-bottom:6px;&quot;&gt;&lt;/h3&gt;
+
+          &lt;p id=&quot;modal-arcano-kw&quot; style=&quot;margin:0 0 10px; font-weight:600; color:var(--salvia); font-size:0.9rem;&quot;&gt;&lt;/p&gt;
+
+          &lt;p id=&quot;modal-arcano-text&quot; style=&quot;margin:0 0 10px; color:var(--tierra-suave); font-size:0.94rem;&quot;&gt;&lt;/p&gt;
+
+          &lt;ul id=&quot;modal-arcano-symbols&quot; class=&quot;symbol-list&quot;&gt;&lt;/ul&gt;
+
+          &lt;div class=&quot;about-quote&quot; id=&quot;modal-arcano-q&quot; style=&quot;margin:12px 0 16px; font-size:0.92rem;&quot;&gt;&lt;/div&gt;
+
+          &lt;button type=&quot;button&quot; id=&quot;modal-arcano-book&quot; class=&quot;btn btn-terracota&quot;&gt;Consultar sobre esta energía&lt;/button&gt;
+
+        &lt;/div&gt;
+
+      &lt;/div&gt;
+
+    &lt;/div&gt;
+
+  &lt;/div&gt;
+
+
+
+  &lt;!-- Modal Reserva --&gt;
+
+  &lt;div id=&quot;booking-modal&quot; class=&quot;modal-backdrop&quot; role=&quot;dialog&quot; aria-modal=&quot;true&quot;&gt;
+
+    &lt;div class=&quot;modal-box&quot; style=&quot;max-width:540px;&quot;&gt;
+
+      &lt;button type=&quot;button&quot; class=&quot;modal-close&quot; data-close=&quot;booking-modal&quot; aria-label=&quot;Cerrar&quot;&gt;&amp;times;&lt;/button&gt;
+
+      &lt;span class=&quot;eyebrow&quot; style=&quot;margin-bottom:4px;&quot;&gt;Reserva tu espacio&lt;/span&gt;
+
+      &lt;h3 style=&quot;font-size:1.55rem; margin-bottom:8px;&quot;&gt;Armá tu solicitud&lt;/h3&gt;
+
+      &lt;p id=&quot;booking-selected&quot; style=&quot;margin:0 0 14px; font-size:0.92rem; color:var(--terracota); font-weight:600;&quot;&gt;&lt;/p&gt;
+
+      &lt;form id=&quot;booking-form&quot; class=&quot;form-grid&quot; style=&quot;margin-top:0;&quot;&gt;
+
+        &lt;div class=&quot;field&quot;&gt;
+
+          &lt;label for=&quot;book-name&quot;&gt;Tu nombre&lt;/label&gt;
+
+          &lt;input id=&quot;book-name&quot; type=&quot;text&quot; required placeholder=&quot;Ej: Sofía&quot; /&gt;
+
+        &lt;/div&gt;
+
+        &lt;div class=&quot;field&quot;&gt;
+
+          &lt;label for=&quot;book-format&quot;&gt;Formato&lt;/label&gt;
+
+          &lt;select id=&quot;book-format&quot;&gt;
+
+            &lt;option value=&quot;Videollamada en vivo&quot;&gt;Videollamada en vivo&lt;/option&gt;
+
+            &lt;option value=&quot;Audios por WhatsApp + Fotos&quot;&gt;Audios por WhatsApp + Fotos&lt;/option&gt;
+
+            &lt;option value=&quot;Informe en PDF guardado&quot;&gt;Informe en PDF guardado&lt;/option&gt;
+
+          &lt;/select&gt;
+
+        &lt;/div&gt;
+
+        &lt;div class=&quot;field&quot;&gt;
+
+          &lt;label for=&quot;book-day&quot;&gt;Día preferido&lt;/label&gt;
+
+          &lt;select id=&quot;book-day&quot;&gt;
+
+            &lt;option&gt;Lunes&lt;/option&gt;&lt;option&gt;Martes&lt;/option&gt;&lt;option&gt;Miércoles&lt;/option&gt;
+
+            &lt;option&gt;Jueves&lt;/option&gt;&lt;option&gt;Viernes&lt;/option&gt;&lt;option&gt;Sábado&lt;/option&gt;&lt;option&gt;Domingo&lt;/option&gt;
+
+          &lt;/select&gt;
+
+        &lt;/div&gt;
+
+        &lt;div class=&quot;field&quot;&gt;
+
+          &lt;label for=&quot;book-time&quot;&gt;Franja horaria (8 a 20 hs)&lt;/label&gt;
+
+          &lt;select id=&quot;book-time&quot;&gt;
+
+            &lt;option&gt;Mañana (8:00 a 12:00 hs)&lt;/option&gt;
+
+            &lt;option&gt;Mediodía / Tarde (12:00 a 16:00 hs)&lt;/option&gt;
+
+            &lt;option&gt;Tarde / Noche (16:00 a 20:00 hs)&lt;/option&gt;
+
+          &lt;/select&gt;
+
+        &lt;/div&gt;
+
+        &lt;div class=&quot;field full&quot;&gt;
+
+          &lt;label for=&quot;book-note&quot;&gt;Tu consulta o carta que te resonó (opcional)&lt;/label&gt;
+
+          &lt;textarea id=&quot;book-note&quot; rows=&quot;2&quot; placeholder=&quot;Contame brevemente qué te gustaría mirar...&quot;&gt;&lt;/textarea&gt;
+
+        &lt;/div&gt;
+
+        &lt;div class=&quot;field full&quot;&gt;
+
+          &lt;button type=&quot;submit&quot; class=&quot;btn btn-terracota btn-full&quot;&gt;Generar mensaje para WhatsApp&lt;/button&gt;
+
+        &lt;/div&gt;
+
+      &lt;/form&gt;
+
+      &lt;div id=&quot;booking-summary&quot; class=&quot;booking-summary&quot;&gt;&lt;/div&gt;
+
+      &lt;div id=&quot;booking-copy-row&quot; style=&quot;display:none; gap:10px; margin-top:12px; flex-wrap:wrap;&quot;&gt;
+
+        &lt;button type=&quot;button&quot; id=&quot;copy-booking-btn&quot; class=&quot;btn btn-salvia&quot; style=&quot;padding:10px 18px; font-size:0.86rem;&quot;&gt;Copiar mensaje&lt;/button&gt;
+
+        &lt;button type=&quot;button&quot; class=&quot;btn btn-outline&quot; data-close=&quot;booking-modal&quot; style=&quot;padding:10px 18px; font-size:0.86rem;&quot;&gt;Volver&lt;/button&gt;
+
+      &lt;/div&gt;
+
+    &lt;/div&gt;
+
+  &lt;/div&gt;
+
+
+
+  &lt;div id=&quot;toast&quot; class=&quot;toast&quot; role=&quot;status&quot; aria-live=&quot;polite&quot;&gt;&lt;/div&gt;
+
+
+
+  &lt;script&gt;
+
+    const RWS_BASE = &#39;https://upload.wikimedia.org/wikipedia/commons/&#39;;
+
+    const ARCANOS = [
+
+      { id: &#39;0&#39;, img: RWS_BASE + &#39;9/90/RWS_Tarot_00_Fool.jpg&#39;, name: &#39;El Loco&#39;, kw: &#39;Salto de fe e inicio&#39;, text: &#39;Animarte a empezar sin tener todas las garantías cerradas, confiando en tu liviandad y soltando el miedo al error.&#39;, syms: [&#39;Bolso liviano&#39;, &#39;Rosa blanca&#39;, &#39;Perro&#39;, &#39;Sol&#39;], q: &#39;¿Qué paso venís postergando por esperar sentirte 100% listo/a?&#39; },
+
+      { id: &#39;I&#39;, img: RWS_BASE + &#39;d/de/RWS_Tarot_01_Magician.jpg&#39;, name: &#39;El Mago&#39;, kw: &#39;Recursos y acción&#39;, text: &#39;Todo lo que necesitás ya está sobre tu mesa: es hora de alinear intención, palabras y recursos concretos.&#39;, syms: [&#39;Infinito&#39;, &#39;Cuatro palos&#39;, &#39;Vara en alto&#39;, &#39;Rosas&#39;], q: &#39;¿Qué talento que ya tenés estás subestimando hoy?&#39; },
+
+      { id: &#39;II&#39;, img: RWS_BASE + &#39;8/88/RWS_Tarot_02_High_Priestess.jpg&#39;, name: &#39;La Sacerdotisa&#39;, kw: &#39;Intuición y pausa&#39;, text: &#39;Escuchar en silencio lo que ya sabés por dentro antes de reaccionar hacia afuera.&#39;, syms: [&#39;Dos pilares&#39;, &#39;Velo de granadas&#39;, &#39;Luna&#39;, &#39;Pergamino&#39;], q: &#39;¿Qué señal sutil venís percibiendo y todavía no validás?&#39; },
+
+      { id: &#39;III&#39;, img: RWS_BASE + &#39;d/d2/RWS_Tarot_03_Empress.jpg&#39;, name: &#39;La Emperatriz&#39;, kw: &#39;Abundancia y creación&#39;, text: &#39;Nutrir tus proyectos, cuerpo y vínculos con paciencia, placer y confianza en tus frutos.&#39;, syms: [&#39;Trigo&#39;, &#39;Granadas&#39;, &#39;Corona estrellada&#39;, &#39;Río&#39;], q: &#39;¿Dónde necesitás nutrirte con más ternura en lugar de exigirte?&#39; },
+
+      { id: &#39;IV&#39;, img: RWS_BASE + &#39;c/c3/RWS_Tarot_04_Emperor.jpg&#39;, name: &#39;El Emperador&#39;, kw: &#39;Orden y límites&#39;, text: &#39;Construir bases firmes, sostener tus acuerdos y poner límites claros para proteger tu energía.&#39;, syms: [&#39;Trono de piedra&#39;, &#39;Orbe&#39;, &#39;Montañas&#39;, &#39;Armadura&#39;], q: &#39;¿Qué estructura o límite te daría más paz hoy?&#39; },
+
+      { id: &#39;V&#39;, img: RWS_BASE + &#39;8/8d/RWS_Tarot_05_Hierophant.jpg&#39;, name: &#39;El Sumo Sacerdote&#39;, kw: &#39;Aprendizaje y valores&#39;, text: &#39;Revisar qué enseñanzas, hábitos o creencias siguen teniendo sentido y cuáles merecen actualizarse.&#39;, syms: [&#39;Dos llaves&#39;, &#39;Columnas&#39;, &#39;Báculo&#39;, &#39;Bendición&#39;], q: &#39;¿Qué valor propio querés honrar con hechos esta semana?&#39; },
+
+      { id: &#39;VI&#39;, img: RWS_BASE + &#39;3/3a/TheLovers.jpg&#39;, name: &#39;Los Enamorados&#39;, kw: &#39;Elección coherente&#39;, text: &#39;Más allá del romance, invita a elegir desde el corazón alineado con quién sos hoy.&#39;, syms: [&#39;Dos caminos&#39;, &#39;Árboles&#39;, &#39;Sol&#39;, &#39;Encuentro&#39;], q: &#39;¿Qué decisión pide hoy coherencia entre lo que sentís y hacés?&#39; },
+
+      { id: &#39;VII&#39;, img: RWS_BASE + &#39;9/9b/RWS_Tarot_07_Chariot.jpg&#39;, name: &#39;El Carro&#39;, kw: &#39;Dirección y avance&#39;, text: &#39;Tomar las riendas con foco, integrando emociones opuestas para avanzar sin dispersarte.&#39;, syms: [&#39;Dos esfinges&#39;, &#39;Corona&#39;, &#39;Dosel estrellado&#39;, &#39;Muralla&#39;], q: &#39;¿Hacia dónde querés dirigir realmente tu energía este mes?&#39; },
+
+      { id: &#39;VIII&#39;, img: RWS_BASE + &#39;f/f5/RWS_Tarot_08_Strength.jpg&#39;, name: &#39;La Fuerza&#39;, kw: &#39;Calma y coraje&#39;, text: &#39;Domar el impulso o el miedo con presencia amable, constancia y confianza serena.&#39;, syms: [&#39;León&#39;, &#39;Infinito&#39;, &#39;Flores&#39;, &#39;Túnica blanca&#39;], q: &#39;¿Qué emoción intensa pide ser escuchada con calma hoy?&#39; },
+
+      { id: &#39;IX&#39;, img: RWS_BASE + &#39;4/4d/RWS_Tarot_09_Hermit.jpg&#39;, name: &#39;El Ermitaño&#39;, kw: &#39;Pausa y claridad&#39;, text: &#39;Retirarte un momento del ruido para encender tu propia lámpara y escuchar tu criterio.&#39;, syms: [&#39;Lámpara&#39;, &#39;Bastón&#39;, &#39;Cima&#39;, &#39;Nieve&#39;], q: &#39;¿Qué pregunta necesita silencio para responderse sola?&#39; },
+
+      { id: &#39;X&#39;, img: RWS_BASE + &#39;3/3c/RWS_Tarot_10_Wheel_of_Fortune.jpg&#39;, name: &#39;La Rueda de la Fortuna&#39;, kw: &#39;Ciclos y cambio&#39;, text: &#39;Todo movimiento abre una nueva oportunidad: soltar el control rígido y aprovechar el giro.&#39;, syms: [&#39;Rueda&#39;, &#39;Cuatro esquinas&#39;, &#39;Ejes&#39;, &#39;Nubes&#39;], q: &#39;¿Qué ciclo ya se está moviendo a tu favor y pide que acompañes?&#39; },
+
+      { id: &#39;XI&#39;, img: RWS_BASE + &#39;e/e0/RWS_Tarot_11_Justice.jpg&#39;, name: &#39;La Justicia&#39;, kw: &#39;Equilibrio y verdad&#39;, text: &#39;Mirar las causas y efectos con honestidad, tomando decisiones justas para vos y los demás.&#39;, syms: [&#39;Balanza&#39;, &#39;Espada&#39;, &#39;Columnas&#39;, &#39;Velo&#39;], q: &#39;¿Dónde necesitás recuperar equilibrio entre dar y recibir?&#39; },
+
+      { id: &#39;XII&#39;, img: RWS_BASE + &#39;2/2b/RWS_Tarot_12_Hanged_Man.jpg&#39;, name: &#39;El Colgado&#39;, kw: &#39;Nueva perspectiva&#39;, text: &#39;Una pausa voluntaria que permite ver la situación desde otro ángulo antes de actuar.&#39;, syms: [&#39;Halo&#39;, &#39;Cuerda&#39;, &#39;Quietud&#39;, &#39;Rama viva&#39;], q: &#39;¿Qué cambia si dejás de forzar la situación unos días?&#39; },
+
+      { id: &#39;XIII&#39;, img: RWS_BASE + &#39;d/d7/RWS_Tarot_13_Death.jpg&#39;, name: &#39;La Muerte&#39;, kw: &#39;Cierre y renacer&#39;, text: &#39;Cerrar definitivamente una etapa agotada para habilitar espacio fértil a lo nuevo.&#39;, syms: [&#39;Sol naciente&#39;, &#39;Rosa blanca&#39;, &#39;Río&#39;, &#39;Bandera&#39;], q: &#39;¿Qué estás listo/a para soltar con respeto y seguir liviano/a?&#39; },
+
+      { id: &#39;XIV&#39;, img: RWS_BASE + &#39;f/f8/RWS_Tarot_14_Temperance.jpg&#39;, name: &#39;La Templanza&#39;, kw: &#39;Armonía y medida&#39;, text: &#39;Integrar tiempos, emociones y acciones sin extremos; el punto justo llega con paciencia.&#39;, syms: [&#39;Dos copas&#39;, &#39;Sendero&#39;, &#39;Agua y tierra&#39;, &#39;Luz&#39;], q: &#39;¿Qué áreas de tu vida piden un ritmo más amable y equilibrado?&#39; },
+
+      { id: &#39;XV&#39;, img: RWS_BASE + &#39;5/55/RWS_Tarot_15_Devil.jpg&#39;, name: &#39;El Diablo&#39;, kw: &#39;Apegos y lucidez&#39;, text: &#39;Reconocer qué hábitos, miedos o ataduras te restan libertad para poder soltarlos.&#39;, syms: [&#39;Cadenas flojas&#39;, &#39;Antorcha&#39;, &#39;Sombra&#39;, &#39;Elección&#39;], q: &#39;¿Qué cadena invisible podrías quitarte hoy mismo?&#39; },
+
+      { id: &#39;XVI&#39;, img: RWS_BASE + &#39;5/53/RWS_Tarot_16_Tower.jpg&#39;, name: &#39;La Torre&#39;, kw: &#39;Verdad liberadora&#39;, text: &#39;Cuando algo sostenido en falsas bases cae, se abre espacio para reconstruir de verdad.&#39;, syms: [&#39;Rayo&#39;, &#39;Corona&#39;, &#39;Chispas&#39;, &#39;Cielo abierto&#39;], q: &#39;¿Qué verdad incómoda te libera si la aceptás de frente?&#39; },
+
+      { id: &#39;XVII&#39;, img: RWS_BASE + &#39;d/db/RWS_Tarot_17_Star.jpg&#39;, name: &#39;La Estrella&#39;, kw: &#39;Esperanza y sanación&#39;, text: &#39;Alivio, renovación y fe serena: volver a regar tus sueños con calma después de la tormenta.&#39;, syms: [&#39;Ocho estrellas&#39;, &#39;Dos cántaros&#39;, &#39;Lago&#39;, &#39;Ave&#39;], q: &#39;¿Qué pequeño gesto te devuelve calma y esperanza hoy?&#39; },
+
+      { id: &#39;XVIII&#39;, img: RWS_BASE + &#39;7/7f/RWS_Tarot_18_Moon.jpg&#39;, name: &#39;La Luna&#39;, kw: &#39;Emoción e inconsciente&#39;, text: &#39;No todo está claro todavía: atravesar la niebla emocional con paciencia y sin conclusiones apuradas.&#39;, syms: [&#39;Luna llena&#39;, &#39;Sendero&#39;, &#39;Agua&#39;, &#39;Torres&#39;], q: &#39;¿Qué miedo o fantasía conviene observar antes de darle crédito?&#39; },
+
+      { id: &#39;XIX&#39;, img: RWS_BASE + &#39;1/17/RWS_Tarot_19_Sun.jpg&#39;, name: &#39;El Sol&#39;, kw: &#39;Claridad y plenitud&#39;, text: &#39;Luz directa, vitalidad y alegría simple: reconocer y disfrutar lo que ya está floreciendo.&#39;, syms: [&#39;Sol radiante&#39;, &#39;Girasoles&#39;, &#39;Caballo blanco&#39;, &#39;Bandera&#39;], q: &#39;¿Qué logro o bienestar merece que lo celebres hoy?&#39; },
+
+      { id: &#39;XX&#39;, img: RWS_BASE + &#39;d/dd/RWS_Tarot_20_Judgement.jpg&#39;, name: &#39;El Juicio&#39;, kw: &#39;Llamado y despertar&#39;, text: &#39;Responder al llamado de tu evolución, perdonando el pasado para asumir tu nueva versión.&#39;, syms: [&#39;Trompeta&#39;, &#39;Renacimiento&#39;, &#39;Montañas&#39;, &#39;Bandera&#39;], q: &#39;¿Qué cambio interior ya no podés seguir posponiendo?&#39; },
+
+      { id: &#39;XXI&#39;, img: RWS_BASE + &#39;f/ff/RWS_Tarot_21_World.jpg&#39;, name: &#39;El Mundo&#39;, kw: &#39;Integración y cierre&#39;, text: &#39;Cierre de ciclo con aprendizaje completo y apertura a un nuevo nivel de expansión.&#39;, syms: [&#39;Guirnalda&#39;, &#39;Equilibrio&#39;, &#39;Vara&#39;, &#39;Plenitud&#39;], q: &#39;¿Qué etapa estás cerrando con orgullo y gratitud?&#39; },
+
+      { id: &#39;QB&#39;, img: RWS_BASE + &#39;0/0d/Wands13.jpg&#39;, name: &#39;La Reina de Bastos&#39;, kw: &#39;Magnetismo y valentía&#39;, text: &#39;Cálida, decidida y auténtica: sostener tu luz propia, poner límites firmes y crear con entusiasmo.&#39;, syms: [&#39;Girasol&#39;, &#39;Vara florecida&#39;, &#39;Gato negro&#39;, &#39;Corona solar&#39;], q: &#39;¿Dónde te toca liderar hoy desde tu propia luz sin achicarte?&#39; }
+
+    ];
+
+
+
+    const DEFAULT_REVIEWS = [
+
+      { name: &#39;Valeria&#39;, type: &#39;Pregunta Gratis • Reseña&#39;, text: &#39;Pedí la pregunta gratis con dudas sobre un cambio laboral. Kaiane fue súper clara y cercana; me ayudó a mirar qué estaba postergando y me dio ganas de hacer una lectura completa.&#39;, tool: &#39;ver el bloqueo con claridad&#39;, ret: &#39;Sí, totalmente.&#39; },
+
+      { name: &#39;Martín&#39;, type: &#39;Dos Caminos • Reseña&#39;, text: &#39;Era mi primera vez consultando tarot y me sentí súper cómodo. Directo, sin vueltas y con los pies en la tierra para decidir.&#39;, tool: &#39;ordenar las opciones sin miedo&#39;, ret: &#39;Sí.&#39; }
+
+    ];
+
+
+
+    function showToast(msg) {
+
+      const t = document.getElementById(&#39;toast&#39;);
+
+      t.textContent = msg;
+
+      t.classList.add(&#39;show&#39;);
+
+      setTimeout(() =&gt; t.classList.remove(&#39;show&#39;), 2500);
+
+    }
+
+
+
+    /* ---- Mini cartas Rider-Waite-Smith cayendo en movimiento ---- */
+
+    function initMiniCartas() {
+
+      const layer = document.getElementById(&#39;cartas-layer&#39;);
+
+      layer.innerHTML = &#39;&#39;;
+
+      const total = 16;
+
+      for (let i = 0; i &lt; total; i++) {
+
+        const c = ARCANOS[(i * 3) % ARCANOS.length];
+
+        const wrap = document.createElement(&#39;div&#39;);
+
+        wrap.className = &#39;mini-carta-float&#39;;
+
+        wrap.style.left = ((i * 6.1 + (i % 3) * 2.2) % 94) + &#39;vw&#39;;
+
+        wrap.style.animationDuration = (16 + (i % 5) * 4) + &#39;s&#39;;
+
+        wrap.style.animationDelay = -(i * 2.3) + &#39;s&#39;;
+
+        wrap.style.setProperty(&#39;--c-drift&#39;, ((i % 2 === 0 ? 1 : -1) * (20 + (i % 3) * 16)) + &#39;px&#39;);
+
+        wrap.style.setProperty(&#39;--c-op&#39;, (0.28 + (i % 3) * 0.1).toFixed(2));
+
+        wrap.innerHTML = `&lt;span class=&quot;mini-carta-inner&quot; style=&quot;animation-duration:${2.9 + (i % 4) * 0.65}s&quot;&gt;&lt;img src=&quot;${c.img}&quot; alt=&quot;&quot; loading=&quot;lazy&quot; /&gt;&lt;/span&gt;`;
+
+        layer.appendChild(wrap);
+
+      }
+
+    }
+
+
+
+    document.getElementById(&#39;toggle-cartas&#39;).addEventListener(&#39;click&#39;, () =&gt; {
+
+      const isOff = document.body.classList.toggle(&#39;cartas-off&#39;);
+
+      document.getElementById(&#39;toggle-cartas&#39;).setAttribute(&#39;aria-pressed&#39;, String(!isOff));
+
+      document.getElementById(&#39;cartas-state&#39;).textContent = isOff ? &#39;OFF&#39; : &#39;ON&#39;;
+
+    });
+
+
+
+    /* ---- Mazo mezclado sin repeticiones (Fisher-Yates + localStorage) ---- */
+
+    const DECK_KEY = &#39;tarot_evolutivo_rws_deck_v1&#39;;
+
+    function shuffleIds() {
+
+      const ids = ARCANOS.map(c =&gt; c.id);
+
+      for (let i = ids.length - 1; i &gt; 0; i--) {
+
+        const j = Math.floor(Math.random() * (i + 1));
+
+        [ids[i], ids[j]] = [ids[j], ids[i]];
+
+      }
+
+      return ids;
+
+    }
+
+    function loadDeckState() {
+
+      try {
+
+        const raw = JSON.parse(localStorage.getItem(DECK_KEY) || &#39;null&#39;);
+
+        if (raw &amp;&amp; Array.isArray(raw.queue) &amp;&amp; typeof raw.drawn === &#39;number&#39;) return raw;
+
+      } catch (e) {}
+
+      return { queue: shuffleIds(), drawn: 0, lastId: null };
+
+    }
+
+    function saveDeckState(state) {
+
+      try { localStorage.setItem(DECK_KEY, JSON.stringify(state)); } catch (e) {}
+
+    }
+
+    let deckState = loadDeckState();
+
+    let drawnActual = null;
+
+
+
+    function updateDeckStatus() {
+
+      document.getElementById(&#39;deck-status&#39;).textContent =
+
+        `Cartas vistas en este ciclo: ${deckState.drawn} de ${ARCANOS.length} (no se repiten hasta completar el mazo)`;
+
+    }
+
+
+
+    function drawNextCard() {
+
+      if (!deckState.queue.length) {
+
+        deckState.queue = shuffleIds();
+
+        deckState.drawn = 0;
+
+        if (deckState.lastId &amp;&amp; deckState.queue[deckState.queue.length - 1] === deckState.lastId) {
+
+          const first = deckState.queue.shift();
+
+          deckState.queue.push(first);
+
+        }
+
+        showToast(&#39;Se completó el mazo: volvimos a mezclar los 23 arcanos&#39;);
+
+      }
+
+      const nextId = deckState.queue.pop();
+
+      deckState.drawn += 1;
+
+      deckState.lastId = nextId;
+
+      saveDeckState(deckState);
+
+
+
+      const c = ARCANOS.find(x =&gt; x.id === nextId);
+
+      drawnActual = c;
+
+      const imgEl = document.getElementById(&#39;drawn-img&#39;);
+
+      imgEl.src = c.img;
+
+      imgEl.alt = c.name + &#39; — Rider-Waite-Smith&#39;;
+
+      document.getElementById(&#39;drawn-num&#39;).textContent = c.id === &#39;QB&#39; ? &#39;Arcano de Corte • Fuego&#39; : `Arcano Mayor • ${c.id}`;
+
+      document.getElementById(&#39;drawn-title&#39;).textContent = c.name;
+
+      document.getElementById(&#39;drawn-kw&#39;).textContent = c.kw;
+
+      document.getElementById(&#39;drawn-text&#39;).textContent = c.text;
+
+      document.getElementById(&#39;drawn-q&#39;).textContent = &#39;Pregunta para vos: &#39; + c.q;
+
+
+
+      const res = document.getElementById(&#39;drawn-result&#39;);
+
+      res.classList.remove(&#39;active&#39;);
+
+      void res.offsetWidth;
+
+      res.classList.add(&#39;active&#39;);
+
+      updateDeckStatus();
+
+    }
+
+
+
+    document.getElementById(&#39;btn-sacar-carta&#39;).addEventListener(&#39;click&#39;, drawNextCard);
+
+    document.getElementById(&#39;btn-remezclar&#39;).addEventListener(&#39;click&#39;, () =&gt; {
+
+      deckState = { queue: shuffleIds(), drawn: 0, lastId: null };
+
+      saveDeckState(deckState);
+
+      updateDeckStatus();
+
+      showToast(&#39;Mazo remezclado: listo para una nueva carta&#39;);
+
+    });
+
+    document.getElementById(&#39;drawn-book&#39;).addEventListener(&#39;click&#39;, () =&gt; {
+
+      if (drawnActual) openBookingModal(&#39;Lectura sobre &#39; + drawnActual.name);
+
+    });
+
+
+
+    /* ---- Galería completa de Arcanos RWS ---- */
+
+    function renderArcanos() {
+
+      const grid = document.getElementById(&#39;arcanos-grid&#39;);
+
+      grid.innerHTML = ARCANOS.map(c =&gt;
+
+        `&lt;article class=&quot;arcano-card&quot; role=&quot;button&quot; tabindex=&quot;0&quot; data-arcano=&quot;${c.id}&quot; aria-label=&quot;Ver ${c.name}&quot;&gt;
+
+          &lt;img src=&quot;${c.img}&quot; alt=&quot;${c.name} — Rider-Waite-Smith&quot; loading=&quot;lazy&quot; /&gt;
+
+          &lt;span class=&quot;tf-num&quot;&gt;${c.id === &#39;QB&#39; ? &#39;Corte • Fuego&#39; : c.id}&lt;/span&gt;
+
+          &lt;h3&gt;${c.name}&lt;/h3&gt;
+
+          &lt;span class=&quot;tf-kw&quot;&gt;${c.kw}&lt;/span&gt;
+
+        &lt;/article&gt;`
+
+      ).join(&#39;&#39;);
+
+      document.querySelectorAll(&#39;[data-arcano]&#39;).forEach(el =&gt; {
+
+        const open = () =&gt; openArcanoModal(el.getAttribute(&#39;data-arcano&#39;));
+
+        el.addEventListener(&#39;click&#39;, open);
+
+        el.addEventListener(&#39;keydown&#39;, e =&gt; { if (e.key === &#39;Enter&#39; || e.key === &#39; &#39;) { e.preventDefault(); open(); } });
+
+      });
+
+    }
+
+
+
+    let modalArcano = null;
+
+    function openArcanoModal(id) {
+
+      const c = ARCANOS.find(x =&gt; x.id === id);
+
+      if (!c) return;
+
+      modalArcano = c;
+
+      const imgEl = document.getElementById(&#39;modal-arcano-img&#39;);
+
+      imgEl.src = c.img;
+
+      imgEl.alt = c.name + &#39; — Rider-Waite-Smith&#39;;
+
+      document.getElementById(&#39;modal-arcano-num&#39;).textContent = c.id === &#39;QB&#39; ? &#39;Arcano de Corte • Fuego&#39; : `Arcano Mayor • ${c.id}`;
+
+      document.getElementById(&#39;modal-arcano-title&#39;).textContent = c.name;
+
+      document.getElementById(&#39;modal-arcano-kw&#39;).textContent = c.kw;
+
+      document.getElementById(&#39;modal-arcano-text&#39;).textContent = c.text;
+
+      document.getElementById(&#39;modal-arcano-symbols&#39;).innerHTML = c.syms.map(s =&gt; `&lt;li&gt;${s}&lt;/li&gt;`).join(&#39;&#39;);
+
+      document.getElementById(&#39;modal-arcano-q&#39;).textContent = &#39;Pregunta para vos: &#39; + c.q;
+
+      document.getElementById(&#39;arcano-modal&#39;).classList.add(&#39;open&#39;);
+
+    }
+
+    document.getElementById(&#39;modal-arcano-book&#39;).addEventListener(&#39;click&#39;, () =&gt; {
+
+      document.getElementById(&#39;arcano-modal&#39;).classList.remove(&#39;open&#39;);
+
+      openBookingModal(&#39;Lectura inspirada en &#39; + (modalArcano ? modalArcano.name : &#39;Tarot Evolutivo&#39;));
+
+    });
+
+
+
+    /* ---- Reserva ---- */
+
+    let currentBooking = &#39;&#39;;
+
+    function openBookingModal(label) {
+
+      currentBooking = label;
+
+      document.getElementById(&#39;booking-selected&#39;).textContent = label;
+
+      document.getElementById(&#39;booking-summary&#39;).classList.remove(&#39;show&#39;);
+
+      document.getElementById(&#39;booking-copy-row&#39;).style.display = &#39;none&#39;;
+
+      document.getElementById(&#39;booking-modal&#39;).classList.add(&#39;open&#39;);
+
+    }
+
+    document.querySelectorAll(&#39;[data-book]&#39;).forEach(b =&gt; b.addEventListener(&#39;click&#39;, () =&gt; openBookingModal(b.getAttribute(&#39;data-book&#39;))));
+
+    document.getElementById(&#39;booking-form&#39;).addEventListener(&#39;submit&#39;, e =&gt; {
+
+      e.preventDefault();
+
+      const note = document.getElementById(&#39;book-note&#39;).value.trim();
+
+      const msg = [
+
+        `Hola Kaiane! Soy ${document.getElementById(&#39;book-name&#39;).value.trim()}.`,
+
+        `Quiero consultar por: ${currentBooking}.`,
+
+        `Formato elegido: ${document.getElementById(&#39;book-format&#39;).value}.`,
+
+        `Disponibilidad preferida: ${document.getElementById(&#39;book-day&#39;).value} — ${document.getElementById(&#39;book-time&#39;).value}.`,
+
+        note ? `Mi consulta: ${note}` : &#39;&#39;
+
+      ].filter(Boolean).join(&#39;\n&#39;);
+
+      const s = document.getElementById(&#39;booking-summary&#39;);
+
+      s.textContent = msg;
+
+      s.classList.add(&#39;show&#39;);
+
+      document.getElementById(&#39;booking-copy-row&#39;).style.display = &#39;flex&#39;;
+
+      showToast(&#39;Mensaje listo para copiar y enviar por WhatsApp&#39;);
+
+    });
+
+    document.getElementById(&#39;copy-booking-btn&#39;).addEventListener(&#39;click&#39;, () =&gt; {
+
+      const text = document.getElementById(&#39;booking-summary&#39;).textContent;
+
+      if (navigator.clipboard &amp;&amp; navigator.clipboard.writeText) {
+
+        navigator.clipboard.writeText(text).then(() =&gt; showToast(&#39;Mensaje copiado&#39;)).catch(() =&gt; fallbackCopy(text));
+
+      } else { fallbackCopy(text); }
+
+    });
+
+    function fallbackCopy(text) {
+
+      const ta = document.createElement(&#39;textarea&#39;);
+
+      ta.value = text;
+
+      document.body.appendChild(ta);
+
+      ta.select();
+
+      try { document.execCommand(&#39;copy&#39;); showToast(&#39;Mensaje copiado&#39;); } catch (e) {}
+
+      document.body.removeChild(ta);
+
+    }
+
+
+
+    /* ---- Cierre modales ---- */
+
+    document.querySelectorAll(&#39;[data-close]&#39;).forEach(b =&gt; b.addEventListener(&#39;click&#39;, () =&gt; document.getElementById(b.getAttribute(&#39;data-close&#39;)).classList.remove(&#39;open&#39;)));
+
+    document.querySelectorAll(&#39;.modal-backdrop&#39;).forEach(m =&gt; m.addEventListener(&#39;click&#39;, e =&gt; { if (e.target === m) m.classList.remove(&#39;open&#39;); }));
+
+    document.addEventListener(&#39;keydown&#39;, e =&gt; { if (e.key === &#39;Escape&#39;) document.querySelectorAll(&#39;.modal-backdrop.open&#39;).forEach(m =&gt; m.classList.remove(&#39;open&#39;)); });
+
+
+
+    /* ---- Reseñas ---- */
+
+    function loadReviews() {
+
+      try {
+
+        const saved = JSON.parse(localStorage.getItem(&#39;tarot_evolutivo_reviews&#39;) || &#39;[]&#39;);
+
+        return Array.isArray(saved) &amp;&amp; saved.length ? [...DEFAULT_REVIEWS, ...saved] : DEFAULT_REVIEWS;
+
+      } catch (e) { return DEFAULT_REVIEWS; }
+
+    }
+
+    function renderReviews() {
+
+      const list = document.getElementById(&#39;reviews-list&#39;);
+
+      const reviews = loadReviews();
+
+      list.innerHTML = reviews.map(() =&gt;
+
+        `&lt;article class=&quot;review-card&quot;&gt;&lt;div class=&quot;review-head&quot;&gt;&lt;span class=&quot;review-name&quot;&gt;&lt;/span&gt;&lt;span class=&quot;review-type&quot;&gt;&lt;/span&gt;&lt;/div&gt;&lt;p class=&quot;review-body&quot; style=&quot;margin:0;font-size:0.95rem;color:var(--tierra-suave);&quot;&gt;&lt;/p&gt;&lt;div class=&quot;review-foot&quot;&gt;&lt;/div&gt;&lt;/article&gt;`
+
+      ).join(&#39;&#39;);
+
+      const cards = list.querySelectorAll(&#39;.review-card&#39;);
+
+      reviews.forEach((r, i) =&gt; {
+
+        cards[i].querySelector(&#39;.review-name&#39;).textContent = r.name;
+
+        cards[i].querySelector(&#39;.review-type&#39;).textContent = r.type;
+
+        cards[i].querySelector(&#39;.review-body&#39;).textContent = &#39;“&#39; + r.text + &#39;”&#39;;
+
+        cards[i].querySelector(&#39;.review-foot&#39;).textContent = `Herramienta que me ayudó: ${r.tool} • ¿Volvería? ${r.ret}`;
+
+      });
+
+    }
+
+    document.getElementById(&#39;review-form&#39;).addEventListener(&#39;submit&#39;, e =&gt; {
+
+      e.preventDefault();
+
+      const item = {
+
+        name: document.getElementById(&#39;rev-name&#39;).value.trim(),
+
+        type: document.getElementById(&#39;rev-type&#39;).value,
+
+        tool: document.getElementById(&#39;rev-tool&#39;).value.trim(),
+
+        ret: document.getElementById(&#39;rev-return&#39;).value,
+
+        text: document.getElementById(&#39;rev-text&#39;).value.trim()
+
+      };
+
+      try {
+
+        const saved = JSON.parse(localStorage.getItem(&#39;tarot_evolutivo_reviews&#39;) || &#39;[]&#39;);
+
+        saved.push(item);
+
+        localStorage.setItem(&#39;tarot_evolutivo_reviews&#39;, JSON.stringify(saved));
+
+      } catch (err) {}
+
+      e.target.reset();
+
+      renderReviews();
+
+      showToast(&#39;¡Gracias! Tu reseña ya quedó visible&#39;);
+
+    });
+
+
+
+    initMiniCartas();
+
+    updateDeckStatus();
+
+    renderArcanos();
+
+    renderReviews();
+
+  &lt;/script&gt;
+
+&lt;/body&gt;
+
+&lt;/html&gt;
+
