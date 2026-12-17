@@ -977,8 +977,16 @@
           <label for="book-note">Tu consulta o carta que te resonó (opcional)</label>
           <textarea id="book-note" rows="2" placeholder="Contame brevemente qué te gustaría mirar..."></textarea>
         </div>
+        <div class="field">
+          <label for="book-email">Tu Gmail (opcional)</label>
+          <input type="email" id="book-email" placeholder="Ej: minombre@gmail.com" />
+        </div>
+        <div class="field">
+          <label for="book-phone">Tu WhatsApp o teléfono (opcional)</label>
+          <input type="tel" id="book-phone" placeholder="Ej: +54 9 11 1234-5678" />
+        </div>
         <div class="field full">
-          <button type="submit" class="btn btn-terracota btn-full">Generar mensaje para WhatsApp</button>
+          <button type="submit" class="btn btn-terracota btn-full">Enviar consulta</button>
         </div>
       </form>
       <div id="booking-summary" class="booking-summary"></div>
@@ -1176,21 +1184,68 @@
       document.getElementById('booking-modal').classList.add('open');
     }
     document.querySelectorAll('[data-book]').forEach(b => b.addEventListener('click', () => openBookingModal(b.getAttribute('data-book'))));
-    document.getElementById('booking-form').addEventListener('submit', e => {
+   const GOOGLE_SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbzDwf_8WW4BJm92dtsGi7FwoPDlA2ARlUGiJYugRgtmri1MuKEop8KcBg9OpEW9ep_i/exec';
+
+    document.getElementById('booking-form').addEventListener('submit', async e => {
       e.preventDefault();
+
+      const nombre = document.getElementById('book-name').value.trim();
+      const email = document.getElementById('book-email')?.value.trim() || '';
+      const telefono = document.getElementById('book-phone')?.value.trim() || '';
+      const formato = document.getElementById('book-format').value;
+      const dia = document.getElementById('book-day').value;
+      const hora = document.getElementById('book-time').value;
       const note = document.getElementById('book-note').value.trim();
+
       const msg = [
-        `Hola Kaiane! Soy ${document.getElementById('book-name').value.trim()}.`,
+        `Hola Kaiane! Soy ${nombre}.`,
         `Quiero consultar por: ${currentBooking}.`,
-        `Formato elegido: ${document.getElementById('book-format').value}.`,
-        `Disponibilidad preferida: ${document.getElementById('book-day').value} — ${document.getElementById('book-time').value}.`,
+        `Formato elegido: ${formato}.`,
+        `Disponibilidad preferida: ${dia} — ${hora}.`,
+        email ? `Mi Gmail: ${email}.` : '',
+        telefono ? `Mi teléfono / WhatsApp: ${telefono}.` : '',
         note ? `Mi consulta: ${note}` : ''
       ].filter(Boolean).join('\n');
+
       const s = document.getElementById('booking-summary');
-      s.textContent = msg;
-      s.classList.add('show');
-      document.getElementById('booking-copy-row').style.display = 'flex';
-      showToast('Mensaje listo para copiar y enviar por WhatsApp');
+      const submitBtn = e.target.querySelector('button[type="submit"]');
+      if (submitBtn) {
+        submitBtn.disabled = true;
+        submitBtn.textContent = 'Enviando...';
+      }
+
+      try {
+        await fetch(GOOGLE_SCRIPT_URL, {
+          method: 'POST',
+          mode: 'no-cors',
+          headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+          body: JSON.stringify({
+            nombre,
+            consulta_tipo: currentBooking,
+            formato,
+            dia,
+            franja_horaria: hora,
+            email,
+            telefono,
+            nota: note
+          })
+        });
+
+        s.textContent = `¡Listo, ${nombre}! Tu consulta fue registrada.\n\n${msg}`;
+        s.classList.add('show');
+        document.getElementById('booking-copy-row').style.display = 'flex';
+        showToast('Consulta enviada y guardada');
+      } catch (err) {
+        s.textContent = `No se pudo enviar automáticamente. Copiá el mensaje:\n\n${msg}`;
+        s.classList.add('show');
+        document.getElementById('booking-copy-row').style.display = 'flex';
+        showToast('Hubo un error, copiá el mensaje');
+      } finally {
+        if (submitBtn) {
+          submitBtn.disabled = false;
+          submitBtn.textContent = 'Enviar consulta';
+        }
+      }
     });
     document.getElementById('copy-booking-btn').addEventListener('click', () => {
       const text = document.getElementById('booking-summary').textContent;
