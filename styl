@@ -577,7 +577,47 @@
     @media (prefers-reduced-motion: reduce) {
       .mini-carta-float, .mini-carta-inner, .fan-card { animation: none !important; }
     }
-  </style>
+  </style>.legal-checks {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      margin: 4px 0 6px;
+      font-size: 0.82rem;
+      line-height: 1.4;
+      color: var(--tierra-suave);
+    }
+    .legal-checks label {
+      display: flex;
+      align-items: flex-start;
+      gap: 8px;
+      font-weight: 400;
+      cursor: pointer;
+    }
+    .legal-checks input[type="checkbox"] {
+      margin-top: 3px;
+      flex-shrink: 0;
+    }
+    .wa-confirm-box {
+      display: none;
+      margin-top: 14px;
+      padding: 16px;
+      border-radius: 14px;
+      background: rgba(37, 211, 102, 0.12);
+      border: 1px solid rgba(37, 211, 102, 0.4);
+      text-align: center;
+    }
+    .wa-confirm-box.show { display: block; }
+    .wa-confirm-btn {
+      display: inline-block;
+      margin-top: 10px;
+      padding: 11px 20px;
+      border-radius: 999px;
+      background: #25D366;
+      color: #111;
+      font-weight: 600;
+      text-decoration: none;
+    }
+	
 </head>
 <body>
   <div id="cartas-layer" aria-hidden="true"></div>
@@ -813,7 +853,7 @@
         </div>
       </div>
     </section>
-
+<p>Hacé clic en cualquier carta para abrir su mirada evolutiva.</p>
     <!-- 4. TU MENSAJE DE HOY (abajo de precios de lectura y antes de Arcanos) -->
     <section id="mensaje-de-hoy" class="block mensaje-section">
       <div class="container">
@@ -937,15 +977,40 @@
       </div>
     </div>
   </div>
-
-  <!-- Modal Reserva -->
-  <div id="booking-modal" class="modal-backdrop" role="dialog" aria-modal="true">
-    <div class="modal-box" style="max-width:540px;">
-      <button type="button" class="modal-close" data-close="booking-modal" aria-label="Cerrar">&times;</button>
-      <span class="eyebrow" style="margin-bottom:4px;">Reserva tu espacio</span>
-      <h3 style="font-size:1.55rem; margin-bottom:8px;">Armá tu solicitud</h3>
-      <p id="booking-selected" style="margin:0 0 14px; font-size:0.92rem; color:var(--terracota); font-weight:600;"></p>
-      <form id="booking-form" class="form-grid" style="margin-top:0;">
+<div class="field">
+          <label for="book-email">Tu correo electrónico</label>
+          <input id="book-email" type="email" required placeholder="tu@email.com" />
+        </div>
+        <div class="field">
+          <label for="book-phone">Tu WhatsApp (con código de área)</label>
+          <input id="book-phone" type="tel" required placeholder="Ej: 11 1234 5678" />
+        </div>
+        <div class="field full legal-checks">
+          <label>
+            <input type="checkbox" id="chk-alcance" required />
+            <span>Entiendo que el tarot evolutivo es una herramienta de acompañamiento y no reemplaza atención médica, psicológica, legal ni financiera.</span>
+          </label>
+          <label>
+            <input type="checkbox" id="chk-privacidad" required />
+            <span>Autorizo a usar mi WhatsApp y correo únicamente para coordinar esta consulta.</span>
+          </label>
+          <label>
+            <input type="checkbox" id="chk-sena" required />
+            <span>Comprendo que las lecturas pagas se reservan con una seña del 50% y que la pregunta gratuita tiene una duración máxima de 30 minutos.</span>
+          </label>
+        </div>
+        <div class="field full">
+          <button type="submit" class="btn btn-terracota btn-full">Confirmar y abrir WhatsApp</button>
+        </div>
+      </form>
+      <div id="booking-confirm-wa" class="wa-confirm-box" role="status" aria-live="polite">
+        <p style="margin:0;"><strong>¡Gracias, nos vemos pronto en tu turno!</strong></p>
+        <p style="margin:6px 0 0; font-size:0.88rem; color:var(--tierra-suave);">Tus datos quedaron registrados. Tocá el botón para enviarme tu consulta por WhatsApp:</p>
+        <a id="wa-direct-link" class="wa-confirm-btn" href="#" target="_blank" rel="noopener noreferrer">Enviar mi consulta por WhatsApp</a>
+        <div style="margin-top:10px;">
+          <button type="button" class="btn btn-outline" data-close="booking-modal" style="padding:8px 16px; font-size:0.82rem;">Volver</button>
+        </div>
+      </div>
         <div class="field">
           <label for="book-name">Tu nombre</label>
           <input id="book-name" type="text" required placeholder="Ej: Sofía" />
@@ -1101,41 +1166,73 @@
         }
         showToast('Se completó el mazo: volvimos a mezclar los 22 Arcanos Mayores');
       }
-      const nextId = deckState.queue.pop();
-      deckState.drawn += 1;
-      deckState.lastId = nextId;
-      saveDeckState(deckState);
+   /* ---- Reserva ---- */
+    const GOOGLE_SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbxHr1uaWZm1NJKRg0nbxwXAn6SHtQu3x83nJvKVCmSm-ylwlK7ZHNYZU8YSvN69VGqY/exec';
+    const WHATSAPP_NUMERO = '5491127467032';
+    let currentBooking = '';
 
-      const c = ARCANOS.find(x => x.id === nextId);
-      drawnActual = c;
-      const imgEl = document.getElementById('drawn-img');
-      imgEl.src = c.img;
-      imgEl.alt = c.name + ' — Rider-Waite-Smith';
-      document.getElementById('drawn-num').textContent = `Arcano Mayor • ${c.id}`;
-      document.getElementById('drawn-title').textContent = c.name;
-      document.getElementById('drawn-kw').textContent = c.kw;
-      document.getElementById('drawn-text').textContent = c.text;
-      document.getElementById('drawn-q').textContent = 'Pregunta para vos: ' + c.q;
-
-      const res = document.getElementById('drawn-result');
-      res.classList.remove('active');
-      void res.offsetWidth;
-      res.classList.add('active');
-      updateDeckStatus();
+    function openBookingModal(label) {
+      currentBooking = label;
+      document.getElementById('booking-selected').textContent = label;
+      document.getElementById('booking-confirm-wa').classList.remove('show');
+      document.getElementById('booking-modal').classList.add('open');
     }
 
-    document.getElementById('btn-sacar-carta').addEventListener('click', drawNextCard);
-    document.getElementById('btn-remezclar').addEventListener('click', () => {
-      deckState = { queue: shuffleIds(), drawn: 0, lastId: null };
-      saveDeckState(deckState);
-      updateDeckStatus();
-      showToast('Mazo remezclado: listo para una nueva carta');
-    });
-    document.getElementById('drawn-book').addEventListener('click', () => {
-      if (drawnActual) openBookingModal('Lectura sobre ' + drawnActual.name);
-    });
+    document.querySelectorAll('[data-book]').forEach(b =>
+      b.addEventListener('click', () => openBookingModal(b.getAttribute('data-book')))
+    );
 
-    /* ---- Galería completa de Arcanos RWS ---- */
+    document.getElementById('booking-form').addEventListener('submit', e => {
+      e.preventDefault();
+      const nombre = document.getElementById('book-name').value.trim();
+      const formato = document.getElementById('book-format').value;
+      const dia = document.getElementById('book-day').value;
+      const hora = document.getElementById('book-time').value;
+      const email = document.getElementById('book-email').value.trim();
+      const phone = document.getElementById('book-phone').value.trim();
+      const note = document.getElementById('book-note').value.trim();
+      const consentimientosLegales = (
+        document.getElementById('chk-alcance').checked &&
+        document.getElementById('chk-privacidad').checked &&
+        document.getElementById('chk-sena').checked
+      ) ? 'Aceptado' : 'No aceptado';
+
+      const payload = {
+        tipo: 'reserva',
+        nombre,
+        lectura: currentBooking,
+        formato,
+        dia,
+        hora,
+        email,
+        telefono: phone,
+        consulta: note,
+        consentimientosLegales,
+        fechaRegistro: new Date().toLocaleString('es-AR')
+      };
+
+      fetch(GOOGLE_SCRIPT_URL, {
+        method: 'POST',
+        mode: 'no-cors',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(payload)
+      }).catch(() => {});
+
+      const msg = [
+        `Hola Kaiane! Soy ${nombre}.`,
+        `Quiero consultar por: ${currentBooking}.`,
+        `Formato elegido: ${formato}.`,
+        `Disponibilidad preferida: ${dia} — ${hora}.`,
+        `Email: ${email} | Tel: ${phone}.`,
+        note ? `Mi consulta: ${note}` : '',
+        `Consentimientos legales: ${consentimientosLegales}.`
+      ].filter(Boolean).join('\n');
+
+      const urlWa = `https://wa.me/${WHATSAPP_NUMERO}?text=${encodeURIComponent(msg)}`;
+      document.getElementById('wa-direct-link').href = urlWa;
+      document.getElementById('booking-confirm-wa').classList.add('show');
+      showToast('¡Listo! Tocá el botón verde para abrir WhatsApp');
+    });  
     function renderArcanos() {
       const grid = document.getElementById('arcanos-grid');
       grid.innerHTML = ARCANOS.map(c =>
