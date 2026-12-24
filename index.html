@@ -3,7 +3,13 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Tarot Evolutivo</title>
+  <title>Tarot Evolutivo | Kaiane Diaz — Lecturas Rider-Waite-Smith</title>
+  <meta name="description" content="Lecturas de tarot evolutivo con mazo Rider-Waite-Smith para claridad, vínculos y decisiones. Turnos online y pregunta gratuita semanal de 30 min.">
+  <meta property="og:title" content="Tarot Evolutivo | Kaiane Diaz — Lecturas Rider-Waite-Smith">
+  <meta property="og:description" content="Lecturas de tarot evolutivo con mazo Rider-Waite-Smith para claridad, vínculos y decisiones. Turnos online y pregunta gratuita semanal de 30 min.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://kaianelaboral10-debug.github.io/Tarot-Evolutivo/">
+  <meta property="og:image" content="https://kaianelaboral10-debug.github.io/Tarot-Evolutivo/assets/lecturas/mandala-general.jpeg">
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Inter:wght@300;400;500;600&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500&display=swap" rel="stylesheet" />
@@ -52,7 +58,7 @@
       inset: 0;
       pointer-events: none;
       overflow: hidden;
-      z-index: 1;
+      z-index: 0;
       transition: opacity 0.4s ease;
     }
     body.cartas-off #cartas-layer { opacity: 0; visibility: hidden; }
@@ -81,8 +87,8 @@
     }
     @keyframes caerCarta {
       0% { transform: translateY(-12vh) translateX(0px); opacity: 0; }
-      10% { opacity: var(--c-op, 0.45); }
-      85% { opacity: var(--c-op, 0.45); }
+      10% { opacity: var(--c-op, 0.22); }
+      85% { opacity: var(--c-op, 0.22); }
       100% { transform: translateY(115vh) translateX(var(--c-drift, 40px)); opacity: 0; }
     }
     @keyframes balancearCarta {
@@ -186,8 +192,8 @@
     .btn-terracota:hover { background: var(--terracota-hover); }
     .btn-salvia { background: var(--salvia); color: var(--blanco); }
     .btn-salvia:hover { background: #586c5a; }
-    .btn-oro { background: var(--oro); color: var(--blanco); }
-    .btn-oro:hover { background: #ab8235; }
+    .btn-oro { background: var(--oro); color: var(--tierra); }
+    .btn-oro:hover { background: #CBA052; color: var(--tierra); }
     .btn-outline { background: transparent; color: var(--tierra); border: 1.5px solid var(--tierra); }
     .btn-outline:hover { background: rgba(61, 41, 31, 0.06); }
     .btn-full { width: 100%; }
@@ -348,6 +354,7 @@
       font-style: italic;
       color: var(--tierra);
     }
+    .social-link { color: var(--terracota); font-weight: 600; text-decoration-thickness: 1px; text-underline-offset: 3px; }
 
     /* ---- Bienvenida ---- */
     .bienvenida-banner { background: var(--salvia); color: var(--blanco); padding: 52px 0; text-align: center; }
@@ -544,6 +551,16 @@
 
     /* ---- Reseñas ---- */
     .reviews-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 20px; margin-bottom: 26px; }
+    .reviews-grid.is-empty { display: block; }
+    .reviews-empty {
+      margin: 0;
+      padding: 22px 24px;
+      border: 1px solid var(--salvia-claro);
+      border-radius: 16px;
+      background: var(--salvia-suave);
+      color: var(--tierra-suave);
+      text-align: center;
+    }
     .review-card { background: var(--blanco); border: 1px solid var(--salvia-claro); border-radius: 16px; padding: 22px 24px; box-shadow: var(--sombra); }
     .review-head { display: flex; justify-content: space-between; align-items: baseline; gap: 10px; margin-bottom: 8px; flex-wrap: wrap; }
     .review-name { font-family: 'Playfair Display', serif; font-weight: 700; font-size: 1.1rem; }
@@ -819,6 +836,8 @@
             <div class="about-quote">
               “Conciencia, impulso y plenitud: con el tiempo se va construyendo una conciencia propia para animarnos a dar el salto con la frescura de El Loco, pero también para mirar y sostener lo que nos hace bien y prospera, como el 10 de Copas.”
             </div>
+            <p style="margin:0; color:var(--tierra-suave);">Me formé en Tarot Rider-Waite-Smith con <strong>20 clases · 44 horas de formación</strong>. Sigo aprendiendo y compartiendo esta herramienta con una mirada cercana, evolutiva y con los pies en la tierra.</p>
+            <a class="social-link" href="https://www.instagram.com/tarotkai10/" target="_blank" rel="noopener noreferrer">Seguime en Instagram · @tarotkai10</a>
           </div>
           </div>
         </div>
@@ -867,7 +886,7 @@
             </div>
             <div class="info-soft">
               <h4 style="margin-bottom:6px;">Seña del 50%</h4>
-              <p style="margin:0; font-size:0.93rem; color:var(--tierra-suave);">Las lecturas completas se reservan con el <strong>50% de seña</strong>. Una vez que enviás tu solicitud, te confirmamos disponibilidad y te pasamos los datos de pago por WhatsApp.</p>
+              <p style="margin:0; font-size:0.93rem; color:var(--tierra-suave);">Antes de señar, coordinamos por WhatsApp y confirmamos el horario exacto, el formato de entrega y el plazo estimado para tu lectura. Una vez acordados esos detalles, te paso los datos para la seña del <strong>50%</strong>.</p>
             </div>
           </div>
         </div>
@@ -882,7 +901,7 @@
             <span class="eyebrow" style="margin-bottom:6px;">Un encuentro para la comunidad</span>
             <h2 style="font-size:clamp(1.55rem, 2.8vw, 2rem); margin-bottom:10px;">Lectura / Pregunta Gratuita</h2>
             <p style="margin:0; color:var(--tierra-suave); font-size:0.96rem;">
-              Te invito a compartir una pregunta en un espacio de hasta 30 minutos. Es un intercambio con cupos semanales limitados: después de la lectura, podés dejar una reseña honesta sobre tu experiencia.
+              Te invito a compartir una pregunta en un espacio de hasta 30 minutos con el mazo Rider-Waite-Smith. Es un intercambio con cupos semanales limitados: después de la lectura, podés dejar una reseña honesta sobre tu experiencia.
             </p>
           </div>
           <div class="free-side">
@@ -1051,6 +1070,7 @@
     <div class="container">
       <p style="margin:0 0 6px;"><strong>Tarot Evolutivo</strong> • Kaiane Diaz • Lecturas con mazo Rider-Waite-Smith</p>
       <p style="margin:0;">Disponibilidad Lun a Dom de 8:00 a 20:00 hs • Pregunta gratuita semanal de 30 min • Seña 50% en lecturas completas.</p>
+      <p style="margin:8px 0 0;"><a class="social-link" href="https://www.instagram.com/tarotkai10/" target="_blank" rel="noopener noreferrer">Instagram · @tarotkai10</a></p>
     </div>
   </footer>
 
@@ -1178,7 +1198,7 @@
   <div id="reading-image-modal" class="modal-backdrop" role="dialog" aria-modal="true" aria-label="Imagen ampliada de la lectura">
     <div class="modal-box reading-image-modal-box">
       <button type="button" class="modal-close" data-close="reading-image-modal" aria-label="Cerrar">&times;</button>
-      <img id="reading-modal-img" src="" alt="" />
+      <img id="reading-modal-img" alt="" />
     </div>
   </div>
 
@@ -1211,11 +1231,6 @@
       { id: 'XX', img: RWS_BASE + 'd/dd/RWS_Tarot_20_Judgement.jpg', name: 'El Juicio', kw: 'Llamado y despertar', text: 'Responder al llamado de tu evolución, perdonando el pasado para asumir tu nueva versión.', syms: ['Trompeta', 'Renacimiento', 'Montañas', 'Bandera'], q: '¿Qué cambio interior ya no podés seguir posponiendo?' },
       { id: 'XXI', img: RWS_BASE + 'f/ff/RWS_Tarot_21_World.jpg', name: 'El Mundo', kw: 'Integración y cierre', text: 'Cierre de ciclo con aprendizaje completo y apertura a un nuevo nivel de expansión.', syms: ['Guirnalda', 'Equilibrio', 'Vara', 'Plenitud'], q: '¿Qué etapa estás cerrando con orgullo y gratitud?' }
     ];
-    const EXAMPLE_REVIEWS = [
-      { name: 'Ejemplo 1', type: 'Ejemplo ficticio · no es una reseña real', text: 'La lectura me invitó a mirar mi situación desde otro lugar y ordenar lo que estaba sintiendo.' },
-      { name: 'Ejemplo 2', type: 'Ejemplo ficticio · no es una reseña real', text: 'Me llevé preguntas nuevas para reflexionar y más claridad para escucharme.' }
-    ];
-
     function showToast(msg) {
       const t = document.getElementById('toast');
       t.textContent = msg;
@@ -1236,7 +1251,7 @@
         wrap.style.animationDuration = (16 + (i % 5) * 4) + 's';
         wrap.style.animationDelay = -(i * 2.3) + 's';
         wrap.style.setProperty('--c-drift', ((i % 2 === 0 ? 1 : -1) * (20 + (i % 3) * 16)) + 'px');
-        wrap.style.setProperty('--c-op', (0.28 + (i % 3) * 0.1).toFixed(2));
+        wrap.style.setProperty('--c-op', (0.16 + (i % 3) * 0.05).toFixed(2));
         wrap.innerHTML = `<span class="mini-carta-inner" style="animation-duration:${2.9 + (i % 4) * 0.65}s"><img src="${c.img}" alt="" loading="lazy" referrerpolicy="no-referrer" /></span>`;
         layer.appendChild(wrap);
       }
@@ -1382,8 +1397,13 @@
     document.querySelectorAll('[data-book]').forEach(b => b.addEventListener('click', () => openBookingModal(b.getAttribute('data-book'))));
     document.querySelectorAll('[data-reading-image]').forEach(button => {
       button.addEventListener('click', () => {
+        const imageUrl = button.getAttribute('data-reading-image');
+        if (!imageUrl) {
+          showToast('No se pudo cargar la imagen de esta lectura');
+          return;
+        }
         const image = document.getElementById('reading-modal-img');
-        image.src = button.getAttribute('data-reading-image');
+        image.src = imageUrl;
         image.alt = button.querySelector('img').alt;
         document.getElementById('reading-image-modal').classList.add('open');
       });
@@ -1475,12 +1495,18 @@
     function loadReviews() {
       try {
         const saved = JSON.parse(localStorage.getItem('tarot_evolutivo_reviews') || '[]');
-        return Array.isArray(saved) ? [...EXAMPLE_REVIEWS, ...saved] : EXAMPLE_REVIEWS;
-      } catch (e) { return EXAMPLE_REVIEWS; }
+        return Array.isArray(saved) ? saved : [];
+      } catch (e) { return []; }
     }
     function renderReviews() {
       const list = document.getElementById('reviews-list');
       const reviews = loadReviews();
+      if (!reviews.length) {
+        list.classList.add('is-empty');
+        list.innerHTML = '<p class="reviews-empty">Este espacio se está estrenando con las primeras lecturas. Si ya tuviste tu sesión, dejá tu experiencia abajo.</p>';
+        return;
+      }
+      list.classList.remove('is-empty');
       list.innerHTML = reviews.map(() =>
         `<article class="review-card"><div class="review-head"><span class="review-name"></span><span class="review-type"></span></div><p class="review-body" style="margin:0;font-size:0.95rem;color:var(--tierra-suave);"></p></article>`
       ).join('');
