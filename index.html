@@ -379,24 +379,86 @@
     .info-soft { background: var(--salvia-suave); border: 1px solid var(--salvia-claro); border-radius: var(--radio); padding: 18px 22px; }
 
     /* ---- Lecturas ---- */
-    .lecturas-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 22px; }
+    .lecturas-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 22px; }
+    .lecturas-divider {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      margin: 30px 0 22px;
+      color: var(--terracota);
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.2rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-align: center;
+    }
+    .lecturas-divider::before, .lecturas-divider::after {
+      content: "";
+      height: 1px;
+      flex: 1;
+      background: rgba(194, 150, 70, 0.5);
+    }
     .lectura-card {
       background: var(--blanco);
       border: 1px solid var(--salvia-claro);
       border-radius: 18px;
-      padding: 26px;
+      padding: 12px 18px 18px;
       box-shadow: var(--sombra);
       display: flex;
       flex-direction: column;
       gap: 14px;
+      min-width: 0;
     }
-    .lectura-card.featured { border-top: 4px solid var(--terracota); }
+    .lectura-card.featured { border: 2px solid var(--terracota); }
+    .reading-photo-button {
+      position: relative;
+      display: block;
+      width: calc(100% + 12px);
+      margin: -6px -6px 0;
+      padding: 0;
+      aspect-ratio: 4 / 3;
+      overflow: hidden;
+      border: 0;
+      border-radius: 12px;
+      background: var(--crema-oscura);
+      cursor: zoom-in;
+    }
+    .reading-photo-button img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.35s ease;
+    }
+    .reading-photo-button:hover img { transform: scale(1.04); }
+    .reading-photo-badges {
+      position: absolute;
+      inset: auto 10px 10px;
+      display: flex;
+      justify-content: space-between;
+      gap: 8px;
+      pointer-events: none;
+    }
+    .reading-photo-badges span {
+      max-width: 70%;
+      padding: 5px 10px;
+      border: 1px solid rgba(255, 255, 255, 0.72);
+      border-radius: 999px;
+      background: rgba(61, 41, 31, 0.78);
+      color: var(--blanco);
+      font-size: 0.7rem;
+      line-height: 1.2;
+      text-align: center;
+    }
+    .reading-card-topline { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
+    .reading-card-topline .pill { margin-left: auto; }
+    .reading-card-title { font-size: 1.3rem; }
+    .reading-card-copy { margin: 0; color: var(--tierra-suave); font-family: 'Cormorant Garamond', serif; font-size: 1.12rem; line-height: 1.4; }
     .pill { display: inline-block; background: var(--salvia-suave); color: var(--salvia); border-radius: 999px; padding: 4px 12px; font-size: 0.78rem; font-weight: 600; width: fit-content; }
     .price-box { background: var(--crema); border: 1px solid rgba(194, 150, 70, 0.3); border-radius: 12px; padding: 14px 16px; }
     .price-main { font-family: 'Playfair Display', serif; font-size: 1.65rem; font-weight: 700; color: var(--terracota); }
     .price-meta { font-size: 0.84rem; color: var(--tierra-suave); margin-top: 2px; }
-    .example-box { border-left: 3px solid var(--oro); padding: 10px 14px; background: rgba(194, 150, 70, 0.07); border-radius: 0 10px 10px 0; font-size: 0.9rem; font-style: italic; color: var(--tierra-suave); }
     .lectura-card .btn { margin-top: auto; }
+    .booking-form-cta { display: flex; justify-content: center; margin-top: 26px; }
 
     /* ---- Tu mensaje de hoy ---- */
     .mensaje-section {
@@ -405,8 +467,10 @@
       border-bottom: 1px solid rgba(194, 150, 70, 0.25);
     }
     .mensaje-box {
+      width: 100%;
       max-width: 800px;
       margin: 0 auto;
+      position: relative;
       background: var(--blanco);
       border: 2px solid var(--oro);
       border-radius: 20px;
@@ -518,6 +582,7 @@
       align-items: center;
       justify-content: center;
       padding: 18px;
+      overflow-y: auto;
     }
     .modal-backdrop.open { display: flex; }
     .modal-box {
@@ -525,15 +590,21 @@
       border: 2px solid var(--oro);
       border-radius: 22px;
       width: 100%;
-      max-width: min(680px, 94vw);
-      max-height: 90vh;
+      width: min(680px, 100%);
+      max-width: 100%;
+      max-height: calc(100vh - 36px);
+      max-height: calc(100dvh - 36px);
       overflow-y: auto;
       overflow-x: hidden;
       padding: 28px;
       box-sizing: border-box;
       position: relative;
       animation: aparecerCarta 0.25s ease;
+      min-width: 0;
     }
+    .reading-image-modal-box { width: min(760px, 100%); max-width: 100%; padding: 12px; }
+    .reading-image-modal-box img { width: 100%; max-height: calc(100dvh - 72px); object-fit: contain; border-radius: 14px; }
+    .reading-image-modal-box .modal-close { z-index: 1; }
     .modal-close {
       position: absolute;
       top: 14px;
@@ -569,15 +640,21 @@
     .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
 
     @media (max-width: 860px) {
-      .about-card, .grid-3, .free-card, .lecturas-grid, .reviews-grid, .arcano-modal-layout { grid-template-columns: 1fr; }
+      .about-card, .grid-3, .free-card, .reviews-grid, .arcano-modal-layout { grid-template-columns: 1fr; }
       .drawn-result { grid-template-columns: 1fr; justify-items: center; text-align: center; }
       .drawn-result .rws-frame, .arcano-modal-layout .rws-frame { max-width: 210px; margin: 0 auto; }
     }
     @media (max-width: 640px) {
-      .grid-2, .form-grid { grid-template-columns: 1fr; }
+      .grid-2, .form-grid, .lecturas-grid { grid-template-columns: minmax(0, 1fr); }
       .about-card { padding: 24px 20px; }
       .fan-card { width: 104px; }
       .fan-center { width: 120px; }
+      .mensaje-box { padding: 20px 16px; }
+      .lectura-card { padding: 10px 14px 16px; }
+      .modal-backdrop { align-items: flex-start; padding: 10px; }
+      .modal-box { max-height: calc(100vh - 20px); max-height: calc(100dvh - 20px); padding: 24px 16px; border-radius: 18px; }
+      .reading-image-modal-box { padding: 10px; }
+      .choice-chip { max-width: 100%; white-space: normal; }
     }
     @media (prefers-reduced-motion: reduce) {
       .mini-carta-float, .mini-carta-inner, .fan-card { animation: none !important; }
@@ -762,21 +839,6 @@
 
       <div class="block" style="padding-bottom:44px;">
         <div class="container">
-          <article class="free-card">
-            <div>
-              <span class="eyebrow" style="margin-bottom:6px;">Primera experiencia • Intercambio por reseña</span>
-              <h3 style="font-size:1.65rem; margin-bottom:10px;">Te invito a probar tu Pregunta Gratis</h3>
-              <p style="margin:0; color:var(--tierra-suave); font-size:0.96rem;">
-                Antes de elegir una lectura completa, podés comenzar con 1 pregunta gratuita para conocer mi manera de trabajar y recibir una respuesta clara. Al terminar, te comparto el enlace para que dejes tu reseña honesta.
-              </p>
-            </div>
-            <div class="free-side">
-              <div class="free-price">$0</div>
-              <div style="font-size:0.86rem; color:var(--tierra-suave); margin:4px 0 14px;">1 pregunta (máx. 30 min) • A cambio de reseña</div>
-              <button type="button" class="btn btn-terracota btn-full" data-book="Pregunta Gratis de Tarot Evolutivo ($0 - a cambio de reseña)">Pedir mi pregunta gratis</button>
-            </div>
-          </article>
-
           <div class="section-head" style="margin-bottom:26px;">
             <h3 style="font-size: clamp(1.45rem, 2.5vw, 1.9rem); margin-bottom:8px;">Cómo recibís tus respuestas</h3>
             <p>Las sesiones completas duran 1 hora y se reservan con el 50% de seña. Elegís el formato que más te guste:</p>
@@ -812,79 +874,81 @@
       </div>
     </section>
 
-    <!-- 3. LECTURAS (con precios) -->
+    <!-- 3. LECTURAS -->
     <section id="lecturas" class="block" style="padding-top:34px;">
       <div class="container">
         <div class="section-head">
           <span class="eyebrow">Elegí tu espacio</span>
           <h2>Lecturas evolutivas</h2>
-          <p>Cuatro opciones pensadas para mirar con claridad tu presente, tus vínculos o tus próximas decisiones.</p>
+          <p>Un primer encuentro gratuito y cuatro caminos para explorar lo que las cartas traen a tu presente.</p>
         </div>
 
+        <article class="lectura-card featured" style="max-width:720px; margin:0 auto;">
+          <button type="button" class="reading-photo-button" data-reading-image="https://upload.wikimedia.org/wikipedia/commons/9/90/RWS_Tarot_00_Fool.jpg" aria-label="Ampliar imagen de la Lectura / Pregunta Gratuita">
+            <img src="https://upload.wikimedia.org/wikipedia/commons/9/90/RWS_Tarot_00_Fool.jpg" alt="Carta El Loco del mazo Rider-Waite-Smith" loading="lazy" />
+            <span class="reading-photo-badges"><span>30 min · cupo semanal limitado</span><span>Rider-Waite-Smith</span></span>
+          </button>
+          <div class="reading-card-topline">
+            <span class="pill">Empezá por acá</span>
+          </div>
+          <h3 class="reading-card-title">Lectura / Pregunta Gratuita</h3>
+          <p class="reading-card-copy">Una primera mirada amable para abrir espacio a lo que hoy busca claridad.</p>
+          <div class="price-box">
+            <div class="price-main">$0 ARS</div>
+            <div class="price-meta">30 min · cupo semanal limitado</div>
+          </div>
+          <a class="btn btn-terracota btn-full" href="https://wa.me/5491127467032?text=Hola%20Kaiane%2C%20quiero%20pedir%20turno%20para%20la%20Lectura%20%2F%20Pregunta%20Gratuita%20(%240%20ARS)." target="_blank" rel="noopener noreferrer">Pedir turno</a>
+        </article>
+
+        <div class="lecturas-divider">Otras lecturas disponibles</div>
         <div class="lecturas-grid">
           <article class="lectura-card featured">
-            <span class="pill">Duración: 1 hora • 5 preguntas</span>
-            <h3>Pasado, Presente y Futuro + 5 preguntas concretas</h3>
-            <div class="price-box">
-              <div class="price-main">$30.000 ARS</div>
-              <div class="price-meta">Seña 50%: $15.000 • Exterior: USD 30 – 35</div>
-            </div>
-            <p style="margin:0; font-size:0.94rem; color:var(--tierra-suave);">
-              Lectura enfocada en la actualidad: qué atravesaste, qué pasa hoy y qué se proyecta hacia adelante, con foco en qué puede evolucionar en el presente y futuro, más 5 preguntas concretas.
-            </p>
-            <div class="example-box">
-              “Estoy atravesando un cambio importante y quiero entender qué vengo arrastrando, qué se está moviendo hoy, cómo puede evolucionar en los próximos meses y hacer 5 preguntas puntuales.”
-            </div>
-            <button type="button" class="btn btn-terracota btn-full" data-book="Lectura Pasado, Presente y Futuro + 5 preguntas ($30.000 ARS / Seña $15.000)">Reservar con 50% de seña</button>
+            <button type="button" class="reading-photo-button" data-reading-image="assets/lecturas/pasado-presente-futuro.jpeg" aria-label="Ampliar imagen de Pasado, Presente y Futuro">
+              <img src="assets/lecturas/pasado-presente-futuro.jpeg" alt="Disposición de nueve cartas de la lectura Pasado, Presente y Futuro" loading="lazy" />
+              <span class="reading-photo-badges"><span>9 cartas · Mazo completo (Arcanos Mayores y Menores)</span><span>Rider-Waite-Smith</span></span>
+            </button>
+            <div class="reading-card-topline"><span class="pill">Más elegida</span></div>
+            <h3 class="reading-card-title">Pasado, Presente y Futuro</h3>
+            <p class="reading-card-copy">Cartas que enlazan lo que venís transitando, tu energía hoy y lo que empieza a abrirse.</p>
+            <div class="price-box"><div class="price-main">$35.000 ARS</div><div class="price-meta">Seña 50% · $17.500</div></div>
+            <a class="btn btn-terracota btn-full" href="https://wa.me/5491127467032?text=Hola%20Kaiane%2C%20quiero%20reservar%20Pasado%2C%20Presente%20y%20Futuro%20(%2435.000%20ARS)." target="_blank" rel="noopener noreferrer">RESERVAR</a>
           </article>
 
           <article class="lectura-card">
-            <span class="pill">Duración: 1 hora • 5 preguntas</span>
-            <h3>Mandala General de Vos Mismo + 5 preguntas concretas</h3>
-            <div class="price-box">
-              <div class="price-main">$25.000 ARS</div>
-              <div class="price-meta">Seña 50%: $12.500 • Exterior: USD 30</div>
-            </div>
-            <p style="margin:0; font-size:0.94rem; color:var(--tierra-suave);">
-              Mirada interna sobre metas actuales, deseos reales y qué te está trabando en el proceso, más 5 preguntas concretas.
-            </p>
-            <div class="example-box">
-              “Tengo ganas de concretar proyectos o cambios personales, pero siento un freno interno o desorden y quiero ver qué me está trabando hoy y qué ajustar.”
-            </div>
-            <button type="button" class="btn btn-salvia btn-full" data-book="Lectura Mandala General de Vos Mismo + 5 preguntas ($25.000 ARS / Seña $12.500)">Reservar con 50% de seña</button>
+            <button type="button" class="reading-photo-button" data-reading-image="assets/lecturas/mandala-general.jpeg" aria-label="Ampliar imagen de Mandala General">
+              <img src="assets/lecturas/mandala-general.jpeg" alt="Disposición circular de nueve cartas para Mandala General" loading="lazy" />
+              <span class="reading-photo-badges"><span>9 cartas · SOLO Arcanos Mayores</span><span>Rider-Waite-Smith</span></span>
+            </button>
+            <h3 class="reading-card-title">Mandala General</h3>
+            <p class="reading-card-copy">Un círculo simbólico que refleja tus deseos, fuerzas y movimientos del momento actual.</p>
+            <div class="price-box"><div class="price-main">$30.000 ARS</div><div class="price-meta">Seña 50% · $15.000</div></div>
+            <a class="btn btn-salvia btn-full" href="https://wa.me/5491127467032?text=Hola%20Kaiane%2C%20quiero%20reservar%20Mandala%20General%20(%2430.000%20ARS)." target="_blank" rel="noopener noreferrer">RESERVAR</a>
           </article>
 
           <article class="lectura-card">
-            <span class="pill">Duración: 1 hora • 3 preguntas</span>
-            <h3>Lectura Vincular (con vos o con otros) + 3 preguntas</h3>
-            <div class="price-box">
-              <div class="price-main">$25.000 ARS</div>
-              <div class="price-meta">Seña 50%: $12.500 • Exterior: USD 30</div>
-            </div>
-            <p style="margin:0; font-size:0.94rem; color:var(--tierra-suave);">
-              Analiza cómo está la energía entre vos y otra persona (pareja, familiar, amistad) o entre vos y una situación concreta (ámbito laboral, proyecto o postura personal), más 3 preguntas concretas.
-            </p>
-            <div class="example-box">
-              “Quiero entender cómo está la dinámica con un familiar, una pareja o con mi trabajo actual, qué lugar estoy ocupando yo y responder 3 dudas clave sobre ese vínculo.”
-            </div>
-            <button type="button" class="btn btn-salvia btn-full" data-book="Lectura Vincular + 3 preguntas ($25.000 ARS / Seña $12.500)">Reservar con 50% de seña</button>
+            <button type="button" class="reading-photo-button" data-reading-image="assets/lecturas/lectura-vincular.jpeg" aria-label="Ampliar imagen de Lectura Vincular">
+              <img src="assets/lecturas/lectura-vincular.jpeg" alt="Disposición de nueve cartas para la Lectura Vincular" loading="lazy" />
+              <span class="reading-photo-badges"><span>9 cartas · Mazo completo (Arcanos Mayores y Menores)</span><span>Rider-Waite-Smith</span></span>
+            </button>
+            <h3 class="reading-card-title">Lectura Vincular</h3>
+            <p class="reading-card-copy">Espejos y energías compartidas en la forma de conectar con vos o con otra persona.</p>
+            <div class="price-box"><div class="price-main">$28.000 ARS</div><div class="price-meta">Seña 50% · $14.000</div></div>
+            <a class="btn btn-salvia btn-full" href="https://wa.me/5491127467032?text=Hola%20Kaiane%2C%20quiero%20reservar%20Lectura%20Vincular%20(%2428.000%20ARS)." target="_blank" rel="noopener noreferrer">RESERVAR</a>
           </article>
 
           <article class="lectura-card">
-            <span class="pill">Duración: 1 hora • 4 preguntas</span>
-            <h3>Lectura de Dos Caminos + 4 preguntas concretas</h3>
-            <div class="price-box">
-              <div class="price-main">$22.000 ARS</div>
-              <div class="price-meta">Seña 50%: $11.000 • Exterior: USD 25</div>
-            </div>
-            <p style="margin:0; font-size:0.94rem; color:var(--tierra-suave);">
-              Para momentos de decisión: comparar dos opciones (otra persona, oportunidad laboral o apostar por tu evolución) y ver qué tenés que abandonar para concretar lo que querés, más 4 preguntas concretas.
-            </p>
-            <div class="example-box">
-              “Estoy entre dos oportunidades laborales, dos vínculos, o entre quedarme en lo conocido y animarme a crecer, y necesito ver qué implica cada camino y qué tengo que soltar.”
-            </div>
-            <button type="button" class="btn btn-salvia btn-full" data-book="Lectura de Dos Caminos + 4 preguntas ($22.000 ARS / Seña $11.000)">Reservar con 50% de seña</button>
+            <button type="button" class="reading-photo-button" data-reading-image="assets/lecturas/dos-caminos.jpeg" aria-label="Ampliar imagen de Lectura de Dos Caminos">
+              <img src="assets/lecturas/dos-caminos.jpeg" alt="Disposición de siete cartas para la Lectura de Dos Caminos" loading="lazy" />
+              <span class="reading-photo-badges"><span>7 cartas · Mazo completo (Arcanos Mayores y Menores)</span><span>Rider-Waite-Smith</span></span>
+            </button>
+            <h3 class="reading-card-title">Lectura de Dos Caminos</h3>
+            <p class="reading-card-copy">Cartas que iluminan contrastes, matices y aprendizajes frente a una decisión.</p>
+            <div class="price-box"><div class="price-main">$25.000 ARS</div><div class="price-meta">Seña 50% · $12.500</div></div>
+            <a class="btn btn-salvia btn-full" href="https://wa.me/5491127467032?text=Hola%20Kaiane%2C%20quiero%20reservar%20Lectura%20de%20Dos%20Caminos%20(%2425.000%20ARS)." target="_blank" rel="noopener noreferrer">RESERVAR</a>
           </article>
+        </div>
+        <div class="booking-form-cta">
+          <button type="button" class="btn btn-outline" data-book="Pasado, Presente y Futuro ($35.000 ARS)">Completar formulario de reserva</button>
         </div>
       </div>
     </section>
@@ -939,7 +1003,7 @@
       <div class="container">
         <div class="section-head">
           <h2>Reseñas de la comunidad</h2>
-          <p>Experiencias reales de quienes ya pasaron por su pregunta gratis o lectura evolutiva.</p>
+          <p>Si ya tuviste una sesión, podés compartir qué te dejó esta experiencia.</p>
         </div>
         <div id="reviews-list" class="reviews-grid"></div>
 
@@ -947,33 +1011,21 @@
           <h3 style="font-size:1.45rem;">Dejá tu reseña</h3>
           <form id="review-form" class="form-grid">
             <div class="field">
-              <label for="rev-name">Tu nombre o inicial</label>
-              <input id="rev-name" type="text" required placeholder="Ej: Lucía o M." />
+              <label for="rev-name">Tu nombre</label>
+              <input id="rev-name" type="text" required placeholder="Ej: Lucía o L." />
             </div>
             <div class="field">
               <label for="rev-type">¿Qué lectura hiciste?</label>
               <select id="rev-type">
-                <option value="Pregunta Gratis • Reseña">Pregunta Gratis</option>
-                <option value="Pasado, Presente y Futuro • Reseña">Pasado, Presente y Futuro</option>
-                <option value="Mandala General • Reseña">Mandala General</option>
-                <option value="Lectura Vincular • Reseña">Lectura Vincular</option>
-                <option value="Dos Caminos • Reseña">Dos Caminos</option>
-              </select>
-            </div>
-            <div class="field">
-              <label for="rev-tool">¿Qué herramienta sentís que te ayudó del tarot?</label>
-              <input id="rev-tool" type="text" required placeholder="Ej: ver el bloqueo con claridad" />
-            </div>
-            <div class="field">
-              <label for="rev-return">¿Volverías a tener una pregunta o sesión conmigo?</label>
-              <select id="rev-return">
-                <option value="Sí, volvería a consultar">Sí, volvería a consultar</option>
-                <option value="Sí, quiero hacer una lectura completa">Sí, quiero hacer una lectura completa</option>
-                <option value="Tal vez más adelante">Tal vez más adelante</option>
+                <option value="Lectura / Pregunta Gratuita">Lectura / Pregunta Gratuita ($0)</option>
+                <option value="Pasado, Presente y Futuro">Pasado, Presente y Futuro ($35.000)</option>
+                <option value="Mandala General">Mandala General ($30.000)</option>
+                <option value="Lectura Vincular">Lectura Vincular ($28.000)</option>
+                <option value="Lectura de Dos Caminos">Lectura de Dos Caminos ($25.000)</option>
               </select>
             </div>
             <div class="field full">
-              <label for="rev-text">¿Cómo te sentiste y cómo te ayudó la lectura?</label>
+              <label for="rev-text">¿Qué te ayudó a ver o sentir esta sesión?</label>
               <textarea id="rev-text" rows="3" required placeholder="Contá brevemente tu experiencia..."></textarea>
             </div>
             <div class="field full legal-checks">
@@ -994,7 +1046,7 @@
   <footer>
     <div class="container">
       <p style="margin:0 0 6px;"><strong>Tarot Evolutivo</strong> • Kaiane Diaz • Lecturas con mazo Rider-Waite-Smith</p>
-      <p style="margin:0;">Disponibilidad Lun a Dom de 8:00 a 20:00 hs • Pregunta gratis a cambio de reseña • Seña 50% en lecturas completas.</p>
+      <p style="margin:0;">Disponibilidad Lun a Dom de 8:00 a 20:00 hs • Pregunta gratuita semanal de 30 min • Seña 50% en lecturas completas.</p>
     </div>
   </footer>
 
@@ -1021,7 +1073,7 @@
 
   <!-- Modal Reserva -->
   <div id="booking-modal" class="modal-backdrop" role="dialog" aria-modal="true">
-    <div class="modal-box" style="max-width:min(680px, 94vw);">
+    <div class="modal-box">
       <button type="button" class="modal-close" data-close="booking-modal" aria-label="Cerrar">&times;</button>
       <span class="eyebrow" style="margin-bottom:4px;">Reserva tu espacio</span>
       <h3 style="font-size:1.55rem; margin-bottom:8px;">Armá tu solicitud</h3>
@@ -1030,12 +1082,11 @@
         <div class="field full">
           <label for="book-tipo">Tipo de consulta</label>
           <select id="book-tipo">
-            <option value="Pregunta Gratis de Tarot Evolutivo ($0 - a cambio de reseña)">Pregunta Gratis ($0 • máx. 30 min • a cambio de reseña)</option>
-            <option value="Lectura Pasado, Presente y Futuro + 5 preguntas ($30.000 ARS / Seña $15.000)">Pasado, Presente y Futuro + 5 preguntas ($30.000 ARS)</option>
-            <option value="Lectura Mandala General de Vos Mismo + 5 preguntas ($25.000 ARS / Seña $12.500)">Mandala General de Vos Mismo + 5 preguntas ($25.000 ARS)</option>
-            <option value="Lectura Vincular + 3 preguntas ($25.000 ARS / Seña $12.500)">Lectura Vincular + 3 preguntas ($25.000 ARS)</option>
-            <option value="Lectura de Dos Caminos + 4 preguntas ($22.000 ARS / Seña $11.000)">Lectura de Dos Caminos + 4 preguntas ($22.000 ARS)</option>
-            <option value="Otra consulta personalizada">Otra consulta / Carta que me resonó</option>
+            <option value="Lectura / Pregunta Gratuita ($0 ARS)">Lectura / Pregunta Gratuita ($0 ARS)</option>
+            <option value="Pasado, Presente y Futuro ($35.000 ARS)">Pasado, Presente y Futuro ($35.000 ARS)</option>
+            <option value="Mandala General ($30.000 ARS)">Mandala General ($30.000 ARS)</option>
+            <option value="Lectura Vincular ($28.000 ARS)">Lectura Vincular ($28.000 ARS)</option>
+            <option value="Lectura de Dos Caminos ($25.000 ARS)">Lectura de Dos Caminos ($25.000 ARS)</option>
           </select>
         </div>
         <div class="field full">
@@ -1111,7 +1162,7 @@
       </form>
       <div id="booking-confirm-wa" class="wa-confirm-box" role="status" aria-live="polite">
         <p style="margin:0;"><strong>¡Gracias, nos vemos pronto en tu turno!</strong></p>
-        <p style="margin:6px 0 0; font-size:0.88rem; color:var(--tierra-suave);">Tus datos quedaron registrados. Tocá el botón para enviarme tu consulta por WhatsApp:</p>
+        <p id="booking-send-status" style="margin:6px 0 0; font-size:0.88rem; color:var(--tierra-suave);"></p>
         <a id="wa-direct-link" class="wa-confirm-btn" href="#" target="_blank" rel="noopener noreferrer">Enviar mi consulta por WhatsApp</a>
         <div style="margin-top:10px;">
           <button type="button" class="btn btn-outline" data-close="booking-modal" style="padding:8px 16px; font-size:0.82rem;">Volver</button>
@@ -1120,9 +1171,17 @@
     </div>
   </div>
 
+  <div id="reading-image-modal" class="modal-backdrop" role="dialog" aria-modal="true" aria-label="Imagen ampliada de la lectura">
+    <div class="modal-box reading-image-modal-box">
+      <button type="button" class="modal-close" data-close="reading-image-modal" aria-label="Cerrar">&times;</button>
+      <img id="reading-modal-img" src="" alt="" />
+    </div>
+  </div>
+
   <div id="toast" class="toast" role="status" aria-live="polite"></div>
 
   <script>
+    const APPS_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbzbhrpx_dfrDJwTlZpyTqjtQv1NGjI46gSYzPGfLJzPWjb_yDKDjyMAg0WxX-OgKs6v/exec";
     const RWS_BASE = 'https://upload.wikimedia.org/wikipedia/commons/';
     const ARCANOS = [
       { id: '0', img: RWS_BASE + '9/90/RWS_Tarot_00_Fool.jpg', name: 'El Loco', kw: 'Salto de fe e inicio', text: 'Animarte a empezar sin tener todas las garantías cerradas, confiando en tu liviandad y soltando el miedo al error.', syms: ['Bolso liviano', 'Rosa blanca', 'Perro', 'Sol'], q: '¿Qué paso venís postergando por esperar sentirte 100% listo/a?' },
@@ -1147,11 +1206,6 @@
       { id: 'XIX', img: RWS_BASE + '1/17/RWS_Tarot_19_Sun.jpg', name: 'El Sol', kw: 'Claridad y plenitud', text: 'Luz directa, vitalidad y alegría simple: reconocer y disfrutar lo que ya está floreciendo.', syms: ['Sol radiante', 'Girasoles', 'Caballo blanco', 'Bandera'], q: '¿Qué logro o bienestar merece que lo celebres hoy?' },
       { id: 'XX', img: RWS_BASE + 'd/dd/RWS_Tarot_20_Judgement.jpg', name: 'El Juicio', kw: 'Llamado y despertar', text: 'Responder al llamado de tu evolución, perdonando el pasado para asumir tu nueva versión.', syms: ['Trompeta', 'Renacimiento', 'Montañas', 'Bandera'], q: '¿Qué cambio interior ya no podés seguir posponiendo?' },
       { id: 'XXI', img: RWS_BASE + 'f/ff/RWS_Tarot_21_World.jpg', name: 'El Mundo', kw: 'Integración y cierre', text: 'Cierre de ciclo con aprendizaje completo y apertura a un nuevo nivel de expansión.', syms: ['Guirnalda', 'Equilibrio', 'Vara', 'Plenitud'], q: '¿Qué etapa estás cerrando con orgullo y gratitud?' }
-    ];
-
-    const DEFAULT_REVIEWS = [
-      { name: 'Valeria', type: 'Pregunta Gratis • Reseña', text: 'Pedí la pregunta gratis con dudas sobre un cambio laboral. Kaiane fue súper clara y cercana; me ayudó a mirar qué estaba postergando y me dio ganas de hacer una lectura completa.', tool: 'ver el bloqueo con claridad', ret: 'Sí, totalmente.' },
-      { name: 'Martín', type: 'Dos Caminos • Reseña', text: 'Era mi primera vez consultando tarot y me sentí súper cómodo. Directo, sin vueltas y con los pies en la tierra para decidir.', tool: 'ordenar las opciones sin miedo', ret: 'Sí.' }
     ];
 
     function showToast(msg) {
@@ -1187,7 +1241,6 @@
     });
 
     /* ---- Mazo mezclado sin repeticiones (Fisher-Yates + localStorage) ---- */
-    const DECK_KEY = 'tarot_evolutivo_rws_deck_v2';
     function shuffleIds() {
       const ids = ARCANOS.map(c => c.id);
       for (let i = ids.length - 1; i > 0; i--) {
@@ -1196,22 +1249,12 @@
       }
       return ids;
     }
-    function loadDeckState() {
-      try {
-        const raw = JSON.parse(localStorage.getItem(DECK_KEY) || 'null');
-        if (raw && Array.isArray(raw.queue) && typeof raw.drawn === 'number') return raw;
-      } catch (e) {}
-      return { queue: shuffleIds(), drawn: 0, lastId: null };
-    }
-    function saveDeckState(state) {
-      try { localStorage.setItem(DECK_KEY, JSON.stringify(state)); } catch (e) {}
-    }
-    let deckState = loadDeckState();
+    let deckState = { queue: shuffleIds(), drawn: 0, lastId: null };
     let drawnActual = null;
 
     function updateDeckStatus() {
       document.getElementById('deck-status').textContent =
-        `Cartas vistas en este ciclo: ${deckState.drawn} de ${ARCANOS.length} (no se repiten hasta completar el mazo)`;
+        `${deckState.drawn} de ${ARCANOS.length} arcanos descubiertos (no se repiten hasta completar el mazo)`;
     }
 
     function drawNextCard() {
@@ -1227,7 +1270,6 @@
       const nextId = deckState.queue.pop();
       deckState.drawn += 1;
       deckState.lastId = nextId;
-      saveDeckState(deckState);
 
       const c = ARCANOS.find(x => x.id === nextId);
       drawnActual = c;
@@ -1250,7 +1292,6 @@
     document.getElementById('btn-sacar-carta').addEventListener('click', drawNextCard);
     document.getElementById('btn-remezclar').addEventListener('click', () => {
       deckState = { queue: shuffleIds(), drawn: 0, lastId: null };
-      saveDeckState(deckState);
       updateDeckStatus();
       showToast('Mazo remezclado: listo para una nueva carta');
     });
@@ -1294,11 +1335,10 @@
     }
     document.getElementById('modal-arcano-book').addEventListener('click', () => {
       document.getElementById('arcano-modal').classList.remove('open');
-      openBookingModal('Lectura inspirada en ' + (modalArcano ? modalArcano.name : 'Tarot Evolutivo'));
+      openBookingModal('Pasado, Presente y Futuro ($35.000 ARS)');
     });
 
     /* ---- Reserva ---- */
-const GOOGLE_SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbzbhrpx_dfrDJwTlZpyTqjtQv1NGjI46gSYzPGfLJzPWjb_yDKDjyMAg0WxX-OgKs6v/exec';
     const WHATSAPP_NUMERO = '5491127467032';
     let currentBooking = '';
 
@@ -1315,30 +1355,39 @@ const GOOGLE_SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbzbhrpx_dfrDJ
     });
 
     document.getElementById('book-tipo').addEventListener('change', e => {
-      if (e.target.value !== 'Otra consulta personalizada') {
-        currentBooking = e.target.value;
-        document.getElementById('booking-selected').textContent = currentBooking;
-      }
+      currentBooking = e.target.value;
+      document.getElementById('booking-selected').textContent = currentBooking;
     });
 
     function openBookingModal(label) {
-      currentBooking = label;
-      document.getElementById('booking-selected').textContent = label;
       const tipoSel = document.getElementById('book-tipo');
       const matched = Array.from(tipoSel.options).find(opt => opt.value === label);
-      tipoSel.value = matched ? matched.value : 'Otra consulta personalizada';
+      tipoSel.value = matched ? matched.value : tipoSel.options[1].value;
+      currentBooking = tipoSel.value;
+      document.getElementById('booking-selected').textContent = currentBooking;
       document.getElementById('booking-form').style.display = '';
+      document.querySelector('#booking-form button[type="submit"]').disabled = false;
       document.getElementById('booking-confirm-wa').classList.remove('show');
       document.getElementById('booking-modal').classList.add('open');
     }
 
-    document.querySelectorAll('[data-book]').forEach(b =>
-      b.addEventListener('click', () => openBookingModal(b.getAttribute('data-book')))
-    );
+    document.querySelectorAll('[data-book]').forEach(b => b.addEventListener('click', () => openBookingModal(b.getAttribute('data-book'))));
+    document.querySelectorAll('[data-reading-image]').forEach(button => {
+      button.addEventListener('click', () => {
+        const image = document.getElementById('reading-modal-img');
+        image.src = button.getAttribute('data-reading-image');
+        image.alt = button.querySelector('img').alt;
+        document.getElementById('reading-image-modal').classList.add('open');
+      });
+    });
 
-    document.getElementById('booking-form').addEventListener('submit', e => {
+    document.getElementById('booking-form').addEventListener('submit', async e => {
       e.preventDefault();
+      const form = e.currentTarget;
+      const submitButton = form.querySelector('button[type="submit"]');
+      submitButton.disabled = true;
       const nombre = document.getElementById('book-name').value.trim();
+      currentBooking = document.getElementById('book-tipo').value;
       const formato = document.getElementById('book-format').value;
       const dia = document.getElementById('book-day').value;
       const hora = document.getElementById('book-time').value;
@@ -1369,13 +1418,6 @@ const GOOGLE_SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbzbhrpx_dfrDJ
         fechaRegistro: new Date().toLocaleString('es-AR')
       };
 
-      fetch(GOOGLE_SCRIPT_URL, {
-        method: 'POST',
-        mode: 'no-cors',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify(payload)
-      }).catch(() => {});
-
       const msg = [
         `Hola Kaiane! Soy ${nombre}.`,
         `Quiero consultar por: ${currentBooking}.`,
@@ -1390,9 +1432,30 @@ const GOOGLE_SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbzbhrpx_dfrDJ
 
       const urlWa = `https://wa.me/${WHATSAPP_NUMERO}?text=${encodeURIComponent(msg)}`;
       document.getElementById('wa-direct-link').href = urlWa;
-      document.getElementById('booking-form').style.display = 'none';
-      document.getElementById('booking-confirm-wa').classList.add('show');
-      showToast('¡Listo! Tocá el botón verde para abrir WhatsApp');
+      const sendStatus = document.getElementById('booking-send-status');
+      let confirmed = false;
+      const controller = new AbortController();
+      const timeout = setTimeout(() => controller.abort(), 8000);
+      try {
+        const response = await fetch(APPS_SCRIPT_URL, {
+          method: 'POST',
+          headers: { 'Content-Type': 'text/plain;charset=UTF-8' },
+          body: JSON.stringify(payload),
+          signal: controller.signal
+        });
+        if (!response.ok || response.type === 'opaque') throw new Error(`Apps Script respondió con estado ${response.status}`);
+        confirmed = true;
+      } catch (error) {
+        console.error('No se pudo confirmar el registro en Google Sheets; se ofrece continuar por WhatsApp.', error);
+      } finally {
+        clearTimeout(timeout);
+        sendStatus.textContent = confirmed
+          ? 'Tus datos quedaron registrados. Tocá el botón verde para enviarme tu consulta por WhatsApp:'
+          : 'No pudimos confirmar el registro automático. Podés continuar por WhatsApp para que no se pierda tu consulta:';
+        form.style.display = 'none';
+        document.getElementById('booking-confirm-wa').classList.add('show');
+        showToast('¡Gracias! Podés continuar por WhatsApp');
+      }
     });
 
     /* ---- Cierre modales ---- */
@@ -1404,21 +1467,20 @@ const GOOGLE_SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbzbhrpx_dfrDJ
     function loadReviews() {
       try {
         const saved = JSON.parse(localStorage.getItem('tarot_evolutivo_reviews') || '[]');
-        return Array.isArray(saved) && saved.length ? [...DEFAULT_REVIEWS, ...saved] : DEFAULT_REVIEWS;
-      } catch (e) { return DEFAULT_REVIEWS; }
+        return Array.isArray(saved) ? saved : [];
+      } catch (e) { return []; }
     }
     function renderReviews() {
       const list = document.getElementById('reviews-list');
       const reviews = loadReviews();
       list.innerHTML = reviews.map(() =>
-        `<article class="review-card"><div class="review-head"><span class="review-name"></span><span class="review-type"></span></div><p class="review-body" style="margin:0;font-size:0.95rem;color:var(--tierra-suave);"></p><div class="review-foot"></div></article>`
+        `<article class="review-card"><div class="review-head"><span class="review-name"></span><span class="review-type"></span></div><p class="review-body" style="margin:0;font-size:0.95rem;color:var(--tierra-suave);"></p></article>`
       ).join('');
       const cards = list.querySelectorAll('.review-card');
       reviews.forEach((r, i) => {
         cards[i].querySelector('.review-name').textContent = r.name;
         cards[i].querySelector('.review-type').textContent = r.type;
         cards[i].querySelector('.review-body').textContent = '“' + r.text + '”';
-        cards[i].querySelector('.review-foot').textContent = `Herramienta que me ayudó: ${r.tool} • ¿Volvería? ${r.ret}`;
       });
     }
     document.getElementById('review-form').addEventListener('submit', e => {
@@ -1426,8 +1488,6 @@ const GOOGLE_SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbzbhrpx_dfrDJ
       const item = {
         name: document.getElementById('rev-name').value.trim(),
         type: document.getElementById('rev-type').value,
-        tool: document.getElementById('rev-tool').value.trim(),
-        ret: document.getElementById('rev-return').value,
         text: document.getElementById('rev-text').value.trim(),
         permission: document.getElementById('rev-permission').checked
       };
@@ -1435,7 +1495,11 @@ const GOOGLE_SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbzbhrpx_dfrDJ
         const saved = JSON.parse(localStorage.getItem('tarot_evolutivo_reviews') || '[]');
         saved.push(item);
         localStorage.setItem('tarot_evolutivo_reviews', JSON.stringify(saved));
-      } catch (err) {}
+      } catch (error) {
+        console.error('No se pudo guardar la reseña en este dispositivo.', error);
+        showToast('No pudimos guardar tu reseña en este dispositivo');
+        return;
+      }
       e.target.reset();
       renderReviews();
       showToast('¡Gracias! Tu reseña ya quedó visible');
