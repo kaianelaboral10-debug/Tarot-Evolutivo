@@ -883,23 +883,6 @@
           <p>Un primer encuentro gratuito y cuatro caminos para explorar lo que las cartas traen a tu presente.</p>
         </div>
 
-        <article class="lectura-card featured" style="max-width:720px; margin:0 auto;">
-          <button type="button" class="reading-photo-button" data-reading-image="https://upload.wikimedia.org/wikipedia/commons/9/90/RWS_Tarot_00_Fool.jpg" aria-label="Ampliar imagen de la Lectura / Pregunta Gratuita">
-            <img src="https://upload.wikimedia.org/wikipedia/commons/9/90/RWS_Tarot_00_Fool.jpg" alt="Carta El Loco del mazo Rider-Waite-Smith" loading="lazy" />
-            <span class="reading-photo-badges"><span>30 min · cupo semanal limitado</span><span>Rider-Waite-Smith</span></span>
-          </button>
-          <div class="reading-card-topline">
-            <span class="pill">Empezá por acá</span>
-          </div>
-          <h3 class="reading-card-title">Lectura / Pregunta Gratuita</h3>
-          <p class="reading-card-copy">Una primera mirada amable para abrir espacio a lo que hoy busca claridad.</p>
-          <div class="price-box">
-            <div class="price-main">$0 ARS</div>
-            <div class="price-meta">30 min · cupo semanal limitado</div>
-          </div>
-          <a class="btn btn-terracota btn-full" href="https://wa.me/5491127467032?text=Hola%20Kaiane%2C%20quiero%20pedir%20turno%20para%20la%20Lectura%20%2F%20Pregunta%20Gratuita%20(%240%20ARS)." target="_blank" rel="noopener noreferrer">Pedir turno</a>
-        </article>
-
         <div class="lecturas-divider">Otras lecturas disponibles</div>
         <div class="lecturas-grid">
           <article class="lectura-card featured">
@@ -1039,6 +1022,26 @@
             </div>
           </form>
         </div>
+      </div>
+    </section>
+
+    <section id="intercambio" class="block" style="padding-top:20px;">
+      <div class="container">
+        <article class="free-card">
+          <div>
+            <span class="eyebrow" style="margin-bottom:6px;">Un encuentro para la comunidad</span>
+            <h2 style="font-size:clamp(1.55rem, 2.8vw, 2rem); margin-bottom:10px;">Lectura / Pregunta Gratuita</h2>
+            <p style="margin:0; color:var(--tierra-suave); font-size:0.96rem;">
+              Te invito a compartir una pregunta en un espacio de hasta 30 minutos. Es un intercambio con cupos semanales limitados: después de la lectura, podés dejar una reseña honesta sobre tu experiencia.
+            </p>
+          </div>
+          <div class="free-side">
+            <span class="pill">Empezá por acá</span>
+            <div class="free-price">$0 ARS</div>
+            <div style="font-size:0.86rem; color:var(--tierra-suave); margin:4px 0 14px;">30 min · cupo semanal limitado</div>
+            <a class="btn btn-terracota btn-full" href="https://wa.me/5491127467032?text=Hola%20Kaiane%2C%20quiero%20pedir%20turno%20para%20la%20Lectura%20%2F%20Pregunta%20Gratuita%20(%240%20ARS)." target="_blank" rel="noopener noreferrer">Pedir turno</a>
+          </div>
+        </article>
       </div>
     </section>
   </main>
@@ -1206,6 +1209,10 @@
       { id: 'XIX', img: RWS_BASE + '1/17/RWS_Tarot_19_Sun.jpg', name: 'El Sol', kw: 'Claridad y plenitud', text: 'Luz directa, vitalidad y alegría simple: reconocer y disfrutar lo que ya está floreciendo.', syms: ['Sol radiante', 'Girasoles', 'Caballo blanco', 'Bandera'], q: '¿Qué logro o bienestar merece que lo celebres hoy?' },
       { id: 'XX', img: RWS_BASE + 'd/dd/RWS_Tarot_20_Judgement.jpg', name: 'El Juicio', kw: 'Llamado y despertar', text: 'Responder al llamado de tu evolución, perdonando el pasado para asumir tu nueva versión.', syms: ['Trompeta', 'Renacimiento', 'Montañas', 'Bandera'], q: '¿Qué cambio interior ya no podés seguir posponiendo?' },
       { id: 'XXI', img: RWS_BASE + 'f/ff/RWS_Tarot_21_World.jpg', name: 'El Mundo', kw: 'Integración y cierre', text: 'Cierre de ciclo con aprendizaje completo y apertura a un nuevo nivel de expansión.', syms: ['Guirnalda', 'Equilibrio', 'Vara', 'Plenitud'], q: '¿Qué etapa estás cerrando con orgullo y gratitud?' }
+    ];
+    const EXAMPLE_REVIEWS = [
+      { name: 'Ejemplo 1', type: 'Ejemplo ficticio · no es una reseña real', text: 'La lectura me invitó a mirar mi situación desde otro lugar y ordenar lo que estaba sintiendo.' },
+      { name: 'Ejemplo 2', type: 'Ejemplo ficticio · no es una reseña real', text: 'Me llevé preguntas nuevas para reflexionar y más claridad para escucharme.' }
     ];
 
     function showToast(msg) {
@@ -1467,8 +1474,8 @@
     function loadReviews() {
       try {
         const saved = JSON.parse(localStorage.getItem('tarot_evolutivo_reviews') || '[]');
-        return Array.isArray(saved) ? saved : [];
-      } catch (e) { return []; }
+        return Array.isArray(saved) ? [...EXAMPLE_REVIEWS, ...saved] : EXAMPLE_REVIEWS;
+      } catch (e) { return EXAMPLE_REVIEWS; }
     }
     function renderReviews() {
       const list = document.getElementById('reviews-list');
