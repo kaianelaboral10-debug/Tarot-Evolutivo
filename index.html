@@ -874,7 +874,61 @@
       </div>
     </section>
 
-    <!-- 3. LECTURAS -->
+    <!-- Pregunta gratuita, primer paso del recorrido -->
+    <section id="intercambio" class="block" style="padding-top:20px;">
+      <div class="container">
+        <article class="free-card">
+          <div>
+            <span class="eyebrow" style="margin-bottom:6px;">Un encuentro para la comunidad</span>
+            <h2 style="font-size:clamp(1.55rem, 2.8vw, 2rem); margin-bottom:10px;">Lectura / Pregunta Gratuita</h2>
+            <p style="margin:0; color:var(--tierra-suave); font-size:0.96rem;">
+              Te invito a compartir una pregunta en un espacio de hasta 30 minutos. Es un intercambio con cupos semanales limitados: después de la lectura, podés dejar una reseña honesta sobre tu experiencia.
+            </p>
+          </div>
+          <div class="free-side">
+            <span class="pill">Empezá por acá</span>
+            <div class="free-price">$0 ARS</div>
+            <div style="font-size:0.86rem; color:var(--tierra-suave); margin:4px 0 14px;">30 min · cupo semanal limitado</div>
+            <a class="btn btn-terracota btn-full" href="https://wa.me/5491127467032?text=Hola%20Kaiane%2C%20quiero%20pedir%20turno%20para%20la%20Lectura%20%2F%20Pregunta%20Gratuita%20(%240%20ARS)." target="_blank" rel="noopener noreferrer">Pedir turno</a>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- 4. TU MENSAJE DE ESTA SEMANA -->
+    <section id="mensaje-de-hoy" class="block mensaje-section">
+      <div class="container">
+        <div class="section-head">
+          <span class="eyebrow">Mazo Rider-Waite-Smith sin repeticiones</span>
+          <h2>Tu mensaje de esta semana</h2>
+          <p>Elegí una carta de los 22 Arcanos Mayores. Cada vez que sacás una carta, sale una diferente hasta recorrer todo el mazo.</p>
+        </div>
+
+        <div class="mensaje-box">
+          <div style="display:flex; gap:12px; justify-content:center; flex-wrap:wrap;">
+            <button type="button" id="btn-sacar-carta" class="btn btn-oro">Ver mi mensaje de esta semana</button>
+            <button type="button" id="btn-remezclar" class="btn btn-outline">Volver a mezclar</button>
+          </div>
+          <p id="deck-status" class="deck-status"></p>
+
+          <div id="drawn-result" class="drawn-result" role="region" aria-live="polite">
+            <div class="rws-frame">
+              <img id="drawn-img" src="https://upload.wikimedia.org/wikipedia/commons/9/90/RWS_Tarot_00_Fool.jpg" alt="" />
+            </div>
+            <div>
+              <span id="drawn-num" class="eyebrow" style="margin-bottom:4px;"></span>
+              <h3 id="drawn-title" style="font-size:1.7rem; margin-bottom:6px;"></h3>
+              <p id="drawn-kw" style="margin:0 0 10px; font-weight:600; color:var(--salvia); font-size:0.9rem;"></p>
+              <p id="drawn-text" style="margin:0 0 10px; color:var(--tierra-suave); font-size:0.95rem;"></p>
+              <div class="about-quote" id="drawn-q" style="margin:10px 0 16px; font-size:0.93rem;"></div>
+              <button type="button" id="drawn-book" class="btn btn-terracota" style="padding:10px 18px; font-size:0.86rem;">Consultar sobre esta carta</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. LECTURAS PAGAS -->
     <section id="lecturas" class="block" style="padding-top:34px;">
       <div class="container">
         <div class="section-head">
@@ -936,39 +990,6 @@
       </div>
     </section>
 
-    <!-- 4. TU MENSAJE DE ESTA SEMANA (abajo de precios de lectura y antes de Arcanos) -->
-    <section id="mensaje-de-hoy" class="block mensaje-section">
-      <div class="container">
-        <div class="section-head">
-          <span class="eyebrow">Mazo Rider-Waite-Smith sin repeticiones</span>
-          <h2>Tu mensaje de esta semana</h2>
-          <p>Elegí una carta de los 22 Arcanos Mayores. Cada vez que sacás una carta, sale una diferente hasta recorrer todo el mazo.</p>
-        </div>
-
-        <div class="mensaje-box">
-          <div style="display:flex; gap:12px; justify-content:center; flex-wrap:wrap;">
-            <button type="button" id="btn-sacar-carta" class="btn btn-oro">Ver mi mensaje de esta semana</button>
-            <button type="button" id="btn-remezclar" class="btn btn-outline">Volver a mezclar</button>
-          </div>
-          <p id="deck-status" class="deck-status"></p>
-
-          <div id="drawn-result" class="drawn-result" role="region" aria-live="polite">
-            <div class="rws-frame">
-              <img id="drawn-img" src="https://upload.wikimedia.org/wikipedia/commons/9/90/RWS_Tarot_00_Fool.jpg" alt="" />
-            </div>
-            <div>
-              <span id="drawn-num" class="eyebrow" style="margin-bottom:4px;"></span>
-              <h3 id="drawn-title" style="font-size:1.7rem; margin-bottom:6px;"></h3>
-              <p id="drawn-kw" style="margin:0 0 10px; font-weight:600; color:var(--salvia); font-size:0.9rem;"></p>
-              <p id="drawn-text" style="margin:0 0 10px; color:var(--tierra-suave); font-size:0.95rem;"></p>
-              <div class="about-quote" id="drawn-q" style="margin:10px 0 16px; font-size:0.93rem;"></div>
-              <button type="button" id="drawn-book" class="btn btn-terracota" style="padding:10px 18px; font-size:0.86rem;">Consultar sobre esta carta</button>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-
     <!-- 5. ARCANOS (ilustraciones auténticas Rider-Waite-Smith 1909) -->
     <section id="arcanos" class="block">
       <div class="container">
@@ -1022,26 +1043,6 @@
             </div>
           </form>
         </div>
-      </div>
-    </section>
-
-    <section id="intercambio" class="block" style="padding-top:20px;">
-      <div class="container">
-        <article class="free-card">
-          <div>
-            <span class="eyebrow" style="margin-bottom:6px;">Un encuentro para la comunidad</span>
-            <h2 style="font-size:clamp(1.55rem, 2.8vw, 2rem); margin-bottom:10px;">Lectura / Pregunta Gratuita</h2>
-            <p style="margin:0; color:var(--tierra-suave); font-size:0.96rem;">
-              Te invito a compartir una pregunta en un espacio de hasta 30 minutos. Es un intercambio con cupos semanales limitados: después de la lectura, podés dejar una reseña honesta sobre tu experiencia.
-            </p>
-          </div>
-          <div class="free-side">
-            <span class="pill">Empezá por acá</span>
-            <div class="free-price">$0 ARS</div>
-            <div style="font-size:0.86rem; color:var(--tierra-suave); margin:4px 0 14px;">30 min · cupo semanal limitado</div>
-            <a class="btn btn-terracota btn-full" href="https://wa.me/5491127467032?text=Hola%20Kaiane%2C%20quiero%20pedir%20turno%20para%20la%20Lectura%20%2F%20Pregunta%20Gratuita%20(%240%20ARS)." target="_blank" rel="noopener noreferrer">Pedir turno</a>
-          </div>
-        </article>
       </div>
     </section>
   </main>
