@@ -5,8 +5,8 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Tarot Evolutivo | Kaiane Diaz — Lecturas Rider-Waite-Smith</title>
   <meta name="description" content="Lecturas de tarot evolutivo con mazo Rider-Waite-Smith para claridad, vínculos y decisiones. Turnos online y pregunta gratuita semanal de 30 min.">
-  <meta property="og:title" content="Tarot Evolutivo | Kaiane Diaz — Lecturas Rider-Waite-Smith">
-  <meta property="og:description" content="Lecturas de tarot evolutivo con mazo Rider-Waite-Smith para claridad, vínculos y decisiones. Turnos online y pregunta gratuita semanal de 30 min.">
+  <meta property="og:title" content="Tarot Evolutivo | Kaiane Diaz">
+  <meta property="og:description" content="Claridad para tu presente, sin vueltas. Lecturas online con mazo Rider-Waite-Smith y pregunta gratuita semanal.">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://kaianelaboral10-debug.github.io/Tarot-Evolutivo/">
   <meta property="og:image" content="https://kaianelaboral10-debug.github.io/Tarot-Evolutivo/assets/lecturas/mandala-general.jpeg">
@@ -192,8 +192,8 @@
     .btn-terracota:hover { background: var(--terracota-hover); }
     .btn-salvia { background: var(--salvia); color: var(--blanco); }
     .btn-salvia:hover { background: #586c5a; }
-    .btn-oro { background: var(--oro); color: var(--tierra); }
-    .btn-oro:hover { background: #CBA052; color: var(--tierra); }
+    .btn-oro { background: var(--oro); color: #3D291F; }
+    .btn-oro:hover, .btn-oro:focus-visible { background: #CBA052; color: #3D291F; }
     .btn-outline { background: transparent; color: var(--tierra); border: 1.5px solid var(--tierra); }
     .btn-outline:hover { background: rgba(61, 41, 31, 0.06); }
     .btn-full { width: 100%; }
@@ -711,6 +711,20 @@
       text-align: center;
     }
     .wa-confirm-box.show { display: block; }
+    .wa-confirm-box.is-error, .submission-status.is-error {
+      background: var(--crema-oscura);
+      border-color: var(--terracota);
+    }
+    .submission-status {
+      display: none;
+      margin-top: 14px;
+      padding: 16px;
+      border-radius: 14px;
+      background: var(--salvia-suave);
+      border: 1px solid var(--salvia-claro);
+      text-align: center;
+    }
+    .submission-status.show { display: block; }
     .wa-confirm-btn {
       display: inline-block;
       margin-top: 10px;
@@ -1061,6 +1075,10 @@
               <button type="submit" class="btn btn-terracota">Publicar reseña</button>
             </div>
           </form>
+          <div id="review-confirm-wa" class="submission-status" role="status" aria-live="polite">
+            <p id="review-send-status" style="margin:0;"></p>
+            <a id="review-direct-link" class="wa-confirm-btn" href="#" target="_blank" rel="noopener noreferrer">Enviar mi reseña por WhatsApp</a>
+          </div>
         </div>
       </div>
     </section>
@@ -1181,11 +1199,11 @@
           </label>
         </div>
         <div class="field full">
-          <button type="submit" class="btn btn-terracota btn-full">Confirmar y abrir WhatsApp</button>
+          <button type="submit" class="btn btn-terracota btn-full">Enviar solicitud</button>
         </div>
       </form>
       <div id="booking-confirm-wa" class="wa-confirm-box" role="status" aria-live="polite">
-        <p style="margin:0;"><strong>¡Gracias, nos vemos pronto en tu turno!</strong></p>
+        <p style="margin:0;"><strong id="booking-confirm-title">¡Gracias, nos vemos pronto en tu turno!</strong></p>
         <p id="booking-send-status" style="margin:6px 0 0; font-size:0.88rem; color:var(--tierra-suave);"></p>
         <a id="wa-direct-link" class="wa-confirm-btn" href="#" target="_blank" rel="noopener noreferrer">Enviar mi consulta por WhatsApp</a>
         <div style="margin-top:10px;">
@@ -1205,7 +1223,41 @@
   <div id="toast" class="toast" role="status" aria-live="polite"></div>
 
   <script>
-    const APPS_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbzbhrpx_dfrDJwTlZpyTqjtQv1NGjI46gSYzPGfLJzPWjb_yDKDjyMAg0WxX-OgKs6v/exec";
+    const APPS_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbwW8AVyMKtnhZRFzH434uTH0Vedmo76QBV7FlaaIRif7vJVnCw1PCB4oj1QrIyxO4be/exec";
+    async function sendToAppsScript(payload, signal) {
+      const response = await fetch(APPS_SCRIPT_URL, {
+        method: 'POST',
+        headers: { 'Content-Type': 'text/plain;charset=UTF-8' },
+        body: JSON.stringify(payload),
+        signal
+      });
+      if (!response.ok || response.type === 'opaque') {
+        throw new Error(`Apps Script respondió con estado ${response.status}`);
+      }
+
+      const responseText = await response.text();
+      let confirmation;
+      if (['ok', 'success'].includes(responseText.trim().toLowerCase())) {
+        confirmation = responseText.trim();
+      } else {
+        try {
+          confirmation = JSON.parse(responseText);
+        } catch (error) {
+          throw new Error('Apps Script no devolvió una confirmación válida.', { cause: error });
+        }
+      }
+      const confirmed = confirmation === true ||
+        (typeof confirmation === 'string' && ['ok', 'success'].includes(confirmation.trim().toLowerCase())) ||
+        (confirmation && typeof confirmation === 'object' && (
+          confirmation.success === true ||
+          confirmation.ok === true ||
+          [confirmation.status, confirmation.result].some(value =>
+            typeof value === 'string' && ['ok', 'success'].includes(value.trim().toLowerCase())
+          )
+        ));
+      if (!confirmed) throw new Error('Apps Script no confirmó el registro.');
+      return confirmation;
+    }
     const RWS_BASE = 'https://upload.wikimedia.org/wikipedia/commons/';
     const ARCANOS = [
       { id: '0', img: RWS_BASE + '9/90/RWS_Tarot_00_Fool.jpg', name: 'El Loco', kw: 'Salto de fe e inicio', text: 'Animarte a empezar sin tener todas las garantías cerradas, confiando en tu liviandad y soltando el miedo al error.', syms: ['Bolso liviano', 'Rosa blanca', 'Perro', 'Sol'], q: '¿Qué paso venís postergando por esperar sentirte 100% listo/a?' },
@@ -1251,7 +1303,7 @@
         wrap.style.animationDuration = (16 + (i % 5) * 4) + 's';
         wrap.style.animationDelay = -(i * 2.3) + 's';
         wrap.style.setProperty('--c-drift', ((i % 2 === 0 ? 1 : -1) * (20 + (i % 3) * 16)) + 'px');
-        wrap.style.setProperty('--c-op', (0.16 + (i % 3) * 0.05).toFixed(2));
+        wrap.style.setProperty('--c-op', (0.1 + (i % 3) * 0.03).toFixed(2));
         wrap.innerHTML = `<span class="mini-carta-inner" style="animation-duration:${2.9 + (i % 4) * 0.65}s"><img src="${c.img}" alt="" loading="lazy" referrerpolicy="no-referrer" /></span>`;
         layer.appendChild(wrap);
       }
@@ -1461,28 +1513,27 @@
       const urlWa = `https://wa.me/${WHATSAPP_NUMERO}?text=${encodeURIComponent(msg)}`;
       document.getElementById('wa-direct-link').href = urlWa;
       const sendStatus = document.getElementById('booking-send-status');
+      const confirmationTitle = document.getElementById('booking-confirm-title');
       let confirmed = false;
       const controller = new AbortController();
       const timeout = setTimeout(() => controller.abort(), 8000);
       try {
-        const response = await fetch(APPS_SCRIPT_URL, {
-          method: 'POST',
-          headers: { 'Content-Type': 'text/plain;charset=UTF-8' },
-          body: JSON.stringify(payload),
-          signal: controller.signal
-        });
-        if (!response.ok || response.type === 'opaque') throw new Error(`Apps Script respondió con estado ${response.status}`);
+        await sendToAppsScript(payload, controller.signal);
         confirmed = true;
       } catch (error) {
         console.error('No se pudo confirmar el registro en Google Sheets; se ofrece continuar por WhatsApp.', error);
       } finally {
         clearTimeout(timeout);
+        confirmationTitle.textContent = confirmed
+          ? '¡Gracias, nos vemos pronto en tu turno!'
+          : 'No pudimos confirmar tu solicitud todavía.';
         sendStatus.textContent = confirmed
-          ? 'Tus datos quedaron registrados. Tocá el botón verde para enviarme tu consulta por WhatsApp:'
+          ? 'Tus datos quedaron registrados. Si querés, podés continuar la coordinación por WhatsApp:'
           : 'No pudimos confirmar el registro automático. Podés continuar por WhatsApp para que no se pierda tu consulta:';
         form.style.display = 'none';
+        document.getElementById('booking-confirm-wa').classList.toggle('is-error', !confirmed);
         document.getElementById('booking-confirm-wa').classList.add('show');
-        showToast('¡Gracias! Podés continuar por WhatsApp');
+        showToast(confirmed ? '¡Gracias! Tu solicitud quedó registrada' : 'Podés continuar por WhatsApp');
       }
     });
 
@@ -1517,26 +1568,73 @@
         cards[i].querySelector('.review-body').textContent = '“' + r.text + '”';
       });
     }
-    document.getElementById('review-form').addEventListener('submit', e => {
+    document.getElementById('review-form').addEventListener('submit', async e => {
       e.preventDefault();
+      const form = e.currentTarget;
+      const submitButton = form.querySelector('button[type="submit"]');
+      const directLink = document.getElementById('review-direct-link');
+      const confirmation = document.getElementById('review-confirm-wa');
+      const status = document.getElementById('review-send-status');
       const item = {
         name: document.getElementById('rev-name').value.trim(),
         type: document.getElementById('rev-type').value,
         text: document.getElementById('rev-text').value.trim(),
         permission: document.getElementById('rev-permission').checked
       };
+      const payload = {
+        tipo: 'resena',
+        fecha: new Date().toISOString(),
+        nombre: item.name,
+        lectura: item.type,
+        resena: item.text,
+        mensaje: item.text,
+        permisoPublicar: item.permission ? 'Aceptado' : 'No'
+      };
+      const whatsappMessage = [
+        'Hola Kaiane! Quiero compartir mi reseña.',
+        `Nombre: ${item.name}.`,
+        `Lectura: ${item.type}.`,
+        `Reseña: ${item.text}`,
+        `Permiso para publicar: ${payload.permisoPublicar}.`
+      ].join('\n');
+      directLink.href = `https://wa.me/${WHATSAPP_NUMERO}?text=${encodeURIComponent(whatsappMessage)}`;
+      directLink.hidden = false;
+      confirmation.classList.remove('show', 'is-error');
+      submitButton.disabled = true;
+      const originalButtonText = submitButton.textContent;
+      submitButton.textContent = 'Enviando...';
+
+      const controller = new AbortController();
+      const timeout = setTimeout(() => controller.abort(), 8000);
       try {
-        const saved = JSON.parse(localStorage.getItem('tarot_evolutivo_reviews') || '[]');
+        await sendToAppsScript(payload, controller.signal);
+        let localCopySaved = true;
+        let saved = loadReviews();
         saved.push(item);
-        localStorage.setItem('tarot_evolutivo_reviews', JSON.stringify(saved));
+        try {
+          localStorage.setItem('tarot_evolutivo_reviews', JSON.stringify(saved));
+        } catch (error) {
+          localCopySaved = false;
+          console.error('La reseña se envió, pero no se pudo guardar una copia en este dispositivo.', error);
+        }
+        status.textContent = localCopySaved
+          ? '¡Gracias por compartir tu experiencia! Recibimos tu reseña.'
+          : '¡Gracias! Recibimos tu reseña, aunque no pudimos guardar una copia en este dispositivo.';
+        directLink.hidden = true;
+        form.reset();
+        if (localCopySaved) renderReviews();
+        showToast('¡Gracias por compartir tu experiencia!');
       } catch (error) {
-        console.error('No se pudo guardar la reseña en este dispositivo.', error);
-        showToast('No pudimos guardar tu reseña en este dispositivo');
-        return;
+        console.error('No se pudo enviar la reseña; se ofrece continuar por WhatsApp.', error);
+        status.textContent = 'No pudimos enviar tu reseña ahora. Podés mandarla directamente por WhatsApp; el texto ya está preparado.';
+        confirmation.classList.add('is-error');
+        showToast('No pudimos enviar tu reseña');
+      } finally {
+        clearTimeout(timeout);
+        submitButton.disabled = false;
+        submitButton.textContent = originalButtonText;
+        confirmation.classList.add('show');
       }
-      e.target.reset();
-      renderReviews();
-      showToast('¡Gracias! Tu reseña ya quedó visible');
     });
 
     initMiniCartas();
