@@ -1762,19 +1762,20 @@
       ) ? 'Aceptado' : 'No aceptado';
 
       const payload = {
-        tipo: 'reserva',
+        tipo: 'consulta',
         nombre,
-        lectura: currentBooking,
+        tipoConsulta: currentBooking,
         formato,
         dia,
-        hora,
+        horario: hora,
         email,
-        telefono: phone,
-        intencion,
-        networking,
+        whatsapp: phone,
         consulta: note,
-        consentimientosLegales,
-        fechaRegistro: new Date().toLocaleString('es-AR')
+        ...(/gratis|gratuita|\$0/i.test(currentBooking)
+          ? {}
+          : { monto: currentBooking.match(/\$\s?[\d.]+/)?.[0] }),
+        consentimientos: 'Aceptado',
+        networking,
       };
 
       const msg = [
@@ -1842,13 +1843,10 @@
       };
       const payload = {
         tipo: 'resena',
-        fecha: new Date().toISOString(),
-        fechaRegistro: new Date().toLocaleString('es-AR'),
         nombre: item.name,
         lectura: item.type,
         resena: item.text,
-        mensaje: item.text,
-        permisoPublicar: item.permission ? 'Aceptado' : 'No'
+        permisoPublicar: item.permission ? 'Sí' : 'No'
       };
       const whatsappMessage = [
         'Hola Kaiane! Quiero compartir mi reseña.',
