@@ -366,6 +366,13 @@
           </select>
         </div>
 
+        <div class="form-group">
+          <label>
+            <input type="checkbox" id="permisoPublicar" />
+            Doy permiso para publicar mi reseña en la web o redes.
+          </label>
+        </div>
+
         <button type="submit" class="btn btn-primary">Guardar reseña y preparar envío por WhatsApp</button>
       </form>
 
@@ -463,14 +470,10 @@
       };
       const payload = {
         tipo: "resena",
-        fechaRegistro: new Date().toLocaleString("es-AR"),
         nombre: r.nombre,
         lectura: r.tipo,
         resena: `${r.sentimiento}\nHerramienta: ${r.herramienta}\n¿Volvería?: ${r.volveria}`,
-        mensaje: r.sentimiento,
-        herramienta: r.herramienta,
-        volveria: r.volveria,
-        permisoPublicar: "Pendiente de confirmar"
+        permisoPublicar: document.getElementById("permisoPublicar").checked ? "Sí" : "No"
       };
 
       const textoWa = `Hola Kaiane! Soy ${r.nombre} y te dejo mi reseña:\n\n` +
