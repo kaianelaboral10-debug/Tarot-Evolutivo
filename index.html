@@ -1098,7 +1098,7 @@
       <div class="container">
         <div class="section-head">
           <h2>Reseñas de la comunidad</h2>
-          <p>Si ya tuviste una sesión, podés compartir qué te dejó esta experiencia.</p>
+          <p>Si ya tuviste una sesión, podés compartir qué te dejó esta experiencia. Kaiane recibe la reseña para revisarla antes de publicarla.</p>
         </div>
         <div id="reviews-list" class="reviews-grid"></div>
 
@@ -1822,30 +1822,10 @@
     document.addEventListener('keydown', e => { if (e.key === 'Escape') document.querySelectorAll('.modal-backdrop.open').forEach(m => m.classList.remove('open')); });
 
     /* ---- Reseñas ---- */
-    function loadReviews() {
-      try {
-        const saved = JSON.parse(localStorage.getItem('tarot_evolutivo_reviews') || '[]');
-        return Array.isArray(saved) ? saved : [];
-      } catch (e) { return []; }
-    }
     function renderReviews() {
       const list = document.getElementById('reviews-list');
-      const reviews = loadReviews();
-      if (!reviews.length) {
-        list.classList.add('is-empty');
-        list.innerHTML = '<p class="reviews-empty">Este espacio se está estrenando con las primeras lecturas. Si ya tuviste tu sesión, dejá tu experiencia abajo.</p>';
-        return;
-      }
-      list.classList.remove('is-empty');
-      list.innerHTML = reviews.map(() =>
-        `<article class="review-card"><div class="review-head"><span class="review-name"></span><span class="review-type"></span></div><p class="review-body" style="margin:0;font-size:0.95rem;color:var(--tierra-suave);"></p></article>`
-      ).join('');
-      const cards = list.querySelectorAll('.review-card');
-      reviews.forEach((r, i) => {
-        cards[i].querySelector('.review-name').textContent = r.name;
-        cards[i].querySelector('.review-type').textContent = r.type;
-        cards[i].querySelector('.review-body').textContent = '“' + r.text + '”';
-      });
+      list.classList.add('is-empty');
+      list.innerHTML = '<p class="reviews-empty">Las reseñas autorizadas se publicarán después de la revisión de Kaiane.</p>';
     }
     document.getElementById('review-form').addEventListener('submit', async e => {
       e.preventDefault();
@@ -1863,6 +1843,7 @@
       const payload = {
         tipo: 'resena',
         fecha: new Date().toISOString(),
+        fechaRegistro: new Date().toLocaleString('es-AR'),
         nombre: item.name,
         lectura: item.type,
         resena: item.text,
@@ -1887,21 +1868,9 @@
       const timeout = setTimeout(() => controller.abort(), 8000);
       try {
         await sendToAppsScript(payload, controller.signal);
-        let localCopySaved = true;
-        let saved = loadReviews();
-        saved.push(item);
-        try {
-          localStorage.setItem('tarot_evolutivo_reviews', JSON.stringify(saved));
-        } catch (error) {
-          localCopySaved = false;
-          console.error('La reseña se envió, pero no se pudo guardar una copia en este dispositivo.', error);
-        }
-        status.textContent = localCopySaved
-          ? '¡Gracias por compartir tu experiencia! Recibimos tu reseña.'
-          : '¡Gracias! Recibimos tu reseña, aunque no pudimos guardar una copia en este dispositivo.';
+        status.textContent = '¡Gracias! Kaiane recibió tu reseña para revisarla. No se publica automáticamente.';
         directLink.hidden = true;
         form.reset();
-        if (localCopySaved) renderReviews();
         showToast('¡Gracias por compartir tu experiencia!');
       } catch (error) {
         console.error('No se pudo enviar la reseña; se ofrece continuar por WhatsApp.', error);

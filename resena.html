@@ -372,7 +372,7 @@
       <div id="graciasBox" class="gracias-box">
         <h3>¡Muchísimas gracias por tu punto de vista!</h3>
         <p style="font-size:0.93rem;color:var(--tierra-suave);margin-bottom:12px;">
-          Tu comentario quedó agregado abajo en este navegador. Si querés, también podés mandármelo directo por WhatsApp al <strong>1127467032</strong> para tenerlo guardado y pedir permiso para publicarlo.
+        Tu reseña se envía a Kaiane para revisión. No se publica automáticamente. También podés mandarla por WhatsApp al <strong>1127467032</strong>.
         </p>
         <a id="waResenaLink" href="#" target="_blank" rel="noopener" class="btn btn-primary">
           Enviar mi reseña por WhatsApp (1127467032)
@@ -387,14 +387,7 @@
     <section>
       <h2 class="muro-titulo">Reseñas recientes</h2>
       <div id="listaResenas" class="resenas-lista">
-        <div class="resena-item">
-          <div class="resena-meta">
-            <span>Sofía</span>
-            <span>Pregunta gratis (a cambio de reseña)</span>
-          </div>
-          <p>“Me sentí súper escuchada y con mucha claridad. Era una duda que venía dando vueltas y me ayudó a ordenarme sin sentir juicio.”</p>
-          <div class="resena-extra">Herramienta: Ver qué me estaba trabando con claridad • ¿Volvería? Sí, volvería seguro.</div>
-        </div>
+        <p>Las reseñas autorizadas se publicarán después de la revisión de Kaiane.</p>
       </div>
     </section>
 
@@ -402,31 +395,65 @@
 
   <script>
     const WHATSAPP_NUMERO = "5491127467032";
+    const APPS_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbwW8AVyMKtnhZRFzH434uTH0Vedmo76QBV7FlaaIRif7vJVnCw1PCB4oj1QrIyxO4be/exec";
+
+    async function enviarAlRegistro(payload, signal) {
+      const response = await fetch(APPS_SCRIPT_URL, {
+        method: "POST",
+        headers: { "Content-Type": "text/plain;charset=UTF-8" },
+        body: JSON.stringify(payload),
+        signal
+      });
+      if (!response.ok || response.type === "opaque") {
+        throw new Error(`Apps Script respondió con estado ${response.status}`);
+      }
+
+      const responseText = await response.text();
+      let confirmation;
+      if (["ok", "success"].includes(responseText.trim().toLowerCase())) {
+        confirmation = responseText.trim();
+      } else {
+        try {
+          confirmation = JSON.parse(responseText);
+        } catch (error) {
+          throw new Error("Apps Script no devolvió una confirmación válida.", { cause: error });
+        }
+      }
+      const confirmed = confirmation === true ||
+        (typeof confirmation === "string" && ["ok", "success"].includes(confirmation.trim().toLowerCase())) ||
+        (confirmation && typeof confirmation === "object" && (
+          confirmation.success === true ||
+          confirmation.ok === true ||
+          [confirmation.status, confirmation.result].some(value =>
+            typeof value === "string" && ["ok", "success"].includes(value.trim().toLowerCase())
+          )
+        ));
+      if (!confirmed) throw new Error("Apps Script no confirmó el registro.");
+    }
 
     function crearElementoResena(r) {
       const div = document.createElement("div");
       div.className = "resena-item";
-      div.innerHTML = `
-        <div class="resena-meta">
-          <span>${r.nombre}</span>
-          <span>${r.tipo}</span>
-        </div>
-        <p>“${r.sentimiento}”</p>
-        <div class="resena-extra">Herramienta: ${r.herramienta} • ¿Volvería? ${r.volveria}</div>
-      `;
+      const meta = document.createElement("div");
+      meta.className = "resena-meta";
+      const name = document.createElement("span");
+      name.textContent = r.nombre;
+      const type = document.createElement("span");
+      type.textContent = r.tipo;
+      meta.append(name, type);
+      const feeling = document.createElement("p");
+      feeling.textContent = `“${r.sentimiento}”`;
+      const extra = document.createElement("div");
+      extra.className = "resena-extra";
+      extra.textContent = `Herramienta: ${r.herramienta} • ¿Volvería? ${r.volveria}`;
+      div.append(meta, feeling, extra);
       return div;
     }
 
-    function cargarGuardadas() {
-      try {
-        const items = JSON.parse(localStorage.getItem("tarotResenasKaiane") || "[]");
-        const lista = document.getElementById("listaResenas");
-        items.forEach((item) => lista.prepend(crearElementoResena(item)));
-      } catch (e) {}
-    }
-
-    function enviarResena(event) {
+    async function enviarResena(event) {
       event.preventDefault();
+      const form = document.getElementById("formResena");
+      const submitButton = form.querySelector('button[type="submit"]');
       const r = {
         nombre: document.getElementById("nombre").value.trim(),
         tipo: document.getElementById("tipoConsulta").value,
@@ -434,14 +461,17 @@
         herramienta: document.getElementById("herramienta").value,
         volveria: document.getElementById("volveria").value
       };
-
-      document.getElementById("listaResenas").prepend(crearElementoResena(r));
-
-      try {
-        const actuales = JSON.parse(localStorage.getItem("tarotResenasKaiane") || "[]");
-        actuales.push(r);
-        localStorage.setItem("tarotResenasKaiane", JSON.stringify(actuales));
-      } catch (e) {}
+      const payload = {
+        tipo: "resena",
+        fechaRegistro: new Date().toLocaleString("es-AR"),
+        nombre: r.nombre,
+        lectura: r.tipo,
+        resena: `${r.sentimiento}\nHerramienta: ${r.herramienta}\n¿Volvería?: ${r.volveria}`,
+        mensaje: r.sentimiento,
+        herramienta: r.herramienta,
+        volveria: r.volveria,
+        permisoPublicar: "Pendiente de confirmar"
+      };
 
       const textoWa = `Hola Kaiane! Soy ${r.nombre} y te dejo mi reseña:\n\n` +
         `• Qué hice: ${r.tipo}\n` +
@@ -452,8 +482,24 @@
       document.getElementById("waResenaLink").href =
         `https://wa.me/${WHATSAPP_NUMERO}?text=${encodeURIComponent(textoWa)}`;
 
-      document.getElementById("formResena").style.display = "none";
-      document.getElementById("graciasBox").style.display = "block";
+      submitButton.disabled = true;
+      submitButton.textContent = "Enviando...";
+      try {
+        const controller = new AbortController();
+        const timeout = setTimeout(() => controller.abort(), 8000);
+        try {
+          await enviarAlRegistro(payload, controller.signal);
+        } finally {
+          clearTimeout(timeout);
+        }
+        form.style.display = "none";
+        document.getElementById("graciasBox").style.display = "block";
+      } catch (error) {
+        console.error("No se pudo enviar la reseña; se ofrece continuar por WhatsApp.", error);
+        window.alert("No pudimos registrar tu reseña ahora. Podés enviarla directamente por WhatsApp; el texto ya está preparado.");
+        submitButton.disabled = false;
+        submitButton.textContent = "Guardar reseña y preparar envío por WhatsApp";
+      }
     }
 
     function nuevaResena() {
@@ -462,7 +508,6 @@
       document.getElementById("graciasBox").style.display = "none";
     }
 
-    cargarGuardadas();
   </script>
 </body>
 </html>
